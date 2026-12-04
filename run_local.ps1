@@ -9,6 +9,7 @@ and serve the Rinklytics dashboard at http://localhost:8501 (Model Predictions p
   .\run_local.ps1 -Port 8600
   .\run_local.ps1 -FastLLM        # Agent Zamboni on the 3B model (~15-20 s answers) instead of 7B (~30-40 s)
   .\run_local.ps1 -NoLLM          # Agent Zamboni without a model (deterministic answers only)
+  .\run_local.ps1 -NoGoalieWatch  # don't recheck starting goalies every 30 min (outputs\goalie_watch.log)
 
 The fork's GitHub Actions already commit fresh data daily, so the default refresh is `git pull`.
 -FetchApi runs the pullers locally (changes latest/ in your working tree; commit or discard them).
@@ -24,6 +25,7 @@ param(
     [switch]$Lan,
     [switch]$NoLLM,
     [switch]$FastLLM,
+    [switch]$NoGoalieWatch,
     [string]$OllamaDir = "E:\Ollama",
     [int]$Port = 8501
 )
@@ -53,6 +55,21 @@ if (-not $NoRefresh) {
         Write-Host "Pulling latest data from your fork (git pull --ff-only) ..."
         git pull --ff-only
         if ($LASTEXITCODE -ne 0) { Write-Warning "git pull failed (local changes or diverged branch); using existing data" }
+        # The Actions bot commits data to main only; on a feature branch, `git pull` never sees it.
+        $branch = (git rev-parse --abbrev-ref HEAD).Trim()
+        if ($branch -ne "main") {
+            Write-Host "On branch '$branch': merging the daily data from origin/main ..."
+            git fetch origin main
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning "git fetch origin main failed; using existing data"
+            } else {
+                git merge --no-edit origin/main
+                if ($LASTEXITCODE -ne 0) {
+                    git merge --abort 2>$null
+                    Write-Warning "Merging origin/main into '$branch' failed (conflict or local changes in the way); using existing data. Resolve with: git merge origin/main"
+                }
+            }
+        }
     }
     # Safety net: team files from older pullers had shots/hits summed over ~3 players
     & $Py -W ignore src\data\apinhle\repair_box_team.py
@@ -67,6 +84,23 @@ if (-not $NoPredict) {
     Write-Host "Predicting slate for $today ..."
     & $Py -W ignore packages\nhl_model\nhl_model\scripts\predict_tomorrow.py --date $today --out "outputs\predictions_$today.csv"
     Test-Step "predict_tomorrow"
+    if (-not $NoGoalieWatch) {
+        # Recheck Daily Faceoff + ESPN starters every 30 min until the last puck drop; re-run the slate on changes
+        $watchState = Join-Path $Root "outputs\goalie_watch.json"
+        $alive = $false
+        if (Test-Path $watchState) {
+            $w = Get-Content $watchState -Raw | ConvertFrom-Json
+            if ($w.running -and $w.date -eq $today -and $w.pid) { $alive = [bool](Get-Process -Id $w.pid -ErrorAction SilentlyContinue) }
+        }
+        if ($alive) {
+            Write-Host "Goalie watch already running (pid $($w.pid))"
+        } else {
+            Start-Process -FilePath $Py -ArgumentList "-W", "ignore", "packages\nhl_model\nhl_model\scripts\goalie_watch.py", "--date", $today `
+                -WorkingDirectory $Root -WindowStyle Hidden `
+                -RedirectStandardOutput (Join-Path $Root "outputs\goalie_watch.log") -RedirectStandardError (Join-Path $Root "outputs\goalie_watch.err.log")
+            Write-Host "Goalie watch started: checks every 30 min until the last game starts (outputs\goalie_watch.log)"
+        }
+    }
 }
 
 $env:LOCAL_STREAMLIT = "true"
