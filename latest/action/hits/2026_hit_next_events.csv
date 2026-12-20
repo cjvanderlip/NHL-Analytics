@@ -1,37 +1,37 @@
 season,zoneCode,next_category,next_owner_rel,event_count,avg_delta_sec,median_delta_sec,pct_of_zone
-20262027,D,Shot Attempt,Opponent,3022,12.2,7.0,33.54
-20262027,D,Shot Attempt,Hitting Team,1013,22.11,18.0,11.24
-20262027,D,Physical Battle,Opponent,953,14.2,9.0,10.58
-20262027,D,Physical Battle,Hitting Team,939,16.26,12.0,10.42
-20262027,D,Possession Change,Opponent,854,14.47,10.0,9.48
-20262027,D,Possession Change,Hitting Team,784,14.54,10.0,8.7
-20262027,D,Stoppage,Hitting Team,619,15.91,11.0,6.87
-20262027,D,Stoppage,Opponent,517,16.59,12.0,5.74
-20262027,D,Goal,Opponent,125,14.0,8.0,1.39
-20262027,D,Penalty,Hitting Team,74,14.12,9.0,0.82
-20262027,D,Penalty,Opponent,66,16.45,12.0,0.73
-20262027,D,Goal,Hitting Team,45,21.62,18.0,0.5
-20262027,N,Shot Attempt,Opponent,722,15.53,11.0,19.6
-20262027,N,Shot Attempt,Hitting Team,580,20.37,16.0,15.74
-20262027,N,Physical Battle,Opponent,516,13.22,8.0,14.01
-20262027,N,Physical Battle,Hitting Team,418,17.42,14.0,11.35
-20262027,N,Possession Change,Hitting Team,380,13.95,10.0,10.31
-20262027,N,Possession Change,Opponent,354,13.39,10.0,9.61
-20262027,N,Stoppage,Hitting Team,307,14.48,11.0,8.33
-20262027,N,Stoppage,Opponent,290,14.14,10.0,7.87
-20262027,N,Penalty,Opponent,39,15.33,7.0,1.06
-20262027,N,Goal,Opponent,39,20.64,10.0,1.06
-20262027,N,Goal,Hitting Team,21,23.57,20.0,0.57
-20262027,N,Penalty,Hitting Team,18,15.22,15.0,0.49
-20262027,O,Shot Attempt,Hitting Team,2502,15.68,11.0,21.89
-20262027,O,Shot Attempt,Opponent,1874,18.38,13.0,16.4
-20262027,O,Physical Battle,Hitting Team,1547,13.54,9.0,13.54
-20262027,O,Possession Change,Opponent,1311,11.84,7.0,11.47
-20262027,O,Physical Battle,Opponent,1125,16.69,12.0,9.84
-20262027,O,Possession Change,Hitting Team,934,15.78,12.0,8.17
-20262027,O,Stoppage,Opponent,920,15.14,10.0,8.05
-20262027,O,Stoppage,Hitting Team,877,14.83,10.0,7.67
-20262027,O,Goal,Hitting Team,92,17.77,13.5,0.81
-20262027,O,Goal,Opponent,90,18.74,13.0,0.79
-20262027,O,Penalty,Hitting Team,79,13.7,9.0,0.69
-20262027,O,Penalty,Opponent,77,14.05,12.0,0.67
+20262027,D,Shot Attempt,Opponent,3122,12.19,7.0,33.43
+20262027,D,Shot Attempt,Hitting Team,1053,22.11,18.0,11.27
+20262027,D,Physical Battle,Opponent,992,14.2,9.0,10.62
+20262027,D,Physical Battle,Hitting Team,971,16.26,12.0,10.4
+20262027,D,Possession Change,Opponent,896,14.74,10.0,9.59
+20262027,D,Possession Change,Hitting Team,801,14.43,10.0,8.58
+20262027,D,Stoppage,Hitting Team,645,16.18,11.0,6.91
+20262027,D,Stoppage,Opponent,537,16.58,12.0,5.75
+20262027,D,Goal,Opponent,130,14.0,8.5,1.39
+20262027,D,Penalty,Hitting Team,78,15.33,9.5,0.84
+20262027,D,Penalty,Opponent,69,16.22,12.0,0.74
+20262027,D,Goal,Hitting Team,46,21.5,17.0,0.49
+20262027,N,Shot Attempt,Opponent,743,15.52,11.0,19.52
+20262027,N,Shot Attempt,Hitting Team,603,20.22,16.0,15.84
+20262027,N,Physical Battle,Opponent,528,13.19,8.0,13.87
+20262027,N,Physical Battle,Hitting Team,428,17.29,14.0,11.24
+20262027,N,Possession Change,Hitting Team,395,13.95,10.0,10.38
+20262027,N,Possession Change,Opponent,372,13.24,10.0,9.77
+20262027,N,Stoppage,Hitting Team,322,14.21,11.0,8.46
+20262027,N,Stoppage,Opponent,294,14.03,10.0,7.72
+20262027,N,Penalty,Opponent,41,15.27,7.0,1.08
+20262027,N,Goal,Opponent,40,20.27,10.0,1.05
+20262027,N,Goal,Hitting Team,23,22.96,20.0,0.6
+20262027,N,Penalty,Hitting Team,18,15.22,15.0,0.47
+20262027,O,Shot Attempt,Hitting Team,2591,15.64,11.0,21.92
+20262027,O,Shot Attempt,Opponent,1927,18.4,13.0,16.3
+20262027,O,Physical Battle,Hitting Team,1601,13.52,9.0,13.54
+20262027,O,Possession Change,Opponent,1365,11.78,7.0,11.55
+20262027,O,Physical Battle,Opponent,1177,16.65,12.0,9.96
+20262027,O,Possession Change,Hitting Team,963,15.91,12.0,8.15
+20262027,O,Stoppage,Opponent,948,15.02,10.0,8.02
+20262027,O,Stoppage,Hitting Team,898,14.81,10.0,7.6
+20262027,O,Goal,Hitting Team,96,18.88,14.5,0.81
+20262027,O,Goal,Opponent,92,18.66,13.5,0.78
+20262027,O,Penalty,Opponent,81,14.8,12.0,0.69
+20262027,O,Penalty,Hitting Team,81,13.52,9.0,0.69
