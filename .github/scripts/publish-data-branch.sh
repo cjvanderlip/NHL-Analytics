@@ -5,6 +5,16 @@ set -euo pipefail
 : "${GITHUB_SERVER_URL:?GitHub server URL is required}"
 : "${GITHUB_REPOSITORY:?GitHub repository is required}"
 
+push_data_branch() {
+  local expected
+  expected=$(git rev-parse --verify refs/remotes/origin/automation/data 2>/dev/null || true)
+  if [ -n "$expected" ]; then
+    git push --force-with-lease="refs/heads/automation/data:$expected" origin HEAD:refs/heads/automation/data
+  else
+    git push --force-with-lease=refs/heads/automation/data: origin HEAD:refs/heads/automation/data
+  fi
+}
+
 if ! git diff --cached --quiet; then
   git commit -m "$1"
 fi
@@ -24,13 +34,13 @@ fi
 if git diff --quiet origin/main HEAD; then
   branch_ref=$(git ls-remote --heads origin refs/heads/automation/data)
   if [ -n "$branch_ref" ]; then
-    git push origin HEAD:refs/heads/automation/data
+    push_data_branch
   fi
   echo "No data changes to publish"
   exit 0
 fi
 
-git push origin HEAD:refs/heads/automation/data
+push_data_branch
 
 pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head automation/data --base main --state open --json number --jq '.[0].number // empty')
 if [ -n "$pr" ]; then
