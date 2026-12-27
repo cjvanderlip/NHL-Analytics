@@ -229,8 +229,8 @@ def _run_single_generation(
             pad_token_id=pad_id,
             use_cache=True,
         )
-    gen_tokens = outputs[0][inputs["input_ids"].shape[1]:]
-    return tokenizer.decode(gen_tokens, skip_special_tokens=True)
+    generated_ids = outputs[0][inputs["input_ids"].shape[1]:]
+    return tokenizer.decode(generated_ids, skip_special_tokens=True)
 
 
 @spaces.GPU(duration=120)
