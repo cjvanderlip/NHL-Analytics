@@ -1116,7 +1116,8 @@ class NarratorEngine:
     # 5. Publication Markdown Report Compilers
     # =========================================================================
 
-    def format_narrative_engine_badge(self, model_stamp: str) -> str:
+    @staticmethod
+    def format_narrative_engine_badge(model_stamp: str) -> str:
         m = str(model_stamp).lower()
         if "hf-space" in m or "zerogpu" in m:
             clean_name = model_stamp.replace("hf-space/", "").replace("zerogpu/", "").strip()
@@ -1176,8 +1177,9 @@ class NarratorEngine:
 
         return "\n".join(md)
 
-    def generate_slate_markdown(self, slate: AnalyzedSlate) -> str:
-        model_display = self.format_narrative_engine_badge(getattr(slate, "generator_model", ""))
+    @staticmethod
+    def generate_slate_markdown(slate: AnalyzedSlate) -> str:
+        model_display = NarratorEngine.format_narrative_engine_badge(getattr(slate, "generator_model", ""))
         day_title = getattr(slate, "executive_headline", "") or f"NHL Slate Night in Review — {slate.date}"
 
         md = [

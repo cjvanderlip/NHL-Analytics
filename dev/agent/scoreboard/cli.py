@@ -23,8 +23,10 @@ if str(repo_root) not in sys.path:
 
 try:
     from dev.agent.scoreboard.agent import ScoreboardAgent
+    from dev.agent.scoreboard.narrator import NarratorEngine
 except (ImportError, ValueError):
     from agent import ScoreboardAgent
+    from narrator import NarratorEngine
 
 
 def main():
@@ -137,7 +139,7 @@ def main():
 
     if args.print_recap:
         print("\n" + "=" * 70)
-        print(agent.narrator.generate_slate_markdown(slate))
+        print(NarratorEngine.generate_slate_markdown(slate))
         print("=" * 70)
 
 
