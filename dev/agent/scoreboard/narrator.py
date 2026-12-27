@@ -137,7 +137,7 @@ def _pre_download_zerogpu_model(model_id: Optional[str] = None) -> str:
         _ZEROGPU_SNAPSHOT_DIRS[weights_repo] = local_dir
         return local_dir
     except Exception as e:
-        logger.warning("Snapshot pre-download warning for %s: %s", weights_repo, e)
+        logger.warning("Snapshot pre-download failed (%s); falling back to repo id.", type(e).__name__)
         return weights_repo
 
 
