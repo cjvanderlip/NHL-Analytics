@@ -212,11 +212,15 @@ def evaluate_hockey_guardrail(query: str, lang: str = "EN") -> GuardrailDecision
 
     # ── Layer 2: Require Positive Hockey or Rinklytics Methodology Signal ─────
     # Also check meta-questions about how the dashboard/calculations work if they reference metrics/pages
-    methodology_inquiry_patterns = [
-        r"\bhow\s+(?:is|are|do\s+you|does\s+rinklytics)\s+.*(?:calculat|comput|measur|model|formulat|calibrat)",
-        r"\bwhat\s+(?:is|are)\s+the\s+(?:formula|equation|methodology|metric|dataset|table|page)",
-    ]
-    has_methodology_pattern = any(re.search(p, q_low) for p in methodology_inquiry_patterns)
+    # The "how ..." check is split into two linear scans (prefix, then keyword after the earliest prefix)
+    # instead of a single `prefix.*keyword` regex, which rescans the input once per prefix occurrence.
+    how_prefix = re.search(r"\bhow\s+(?:is|are|do\s+you|does\s+rinklytics)\s", q_low)
+    has_methodology_pattern = bool(
+        how_prefix
+        and re.search(r"calculat|comput|measur|model|formulat|calibrat", q_low[how_prefix.end():])
+    ) or bool(
+        re.search(r"\bwhat\s+(?:is|are)\s+the\s+(?:formula|equation|methodology|metric|dataset|table|page)", q_low)
+    )
 
     if len(matched_signals) == 0 and not has_methodology_pattern:
         msg = (
