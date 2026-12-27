@@ -81,7 +81,8 @@ def main():
 
         if args.print_recap:
             print("\n" + "=" * 70)
-            print(agent.narrator.generate_single_game_markdown(game))
+            recap_md = agent.narrator.generate_single_game_markdown(game)
+            sys.stdout.write(f"{recap_md}\n")
             print("=" * 70)
         return
 
