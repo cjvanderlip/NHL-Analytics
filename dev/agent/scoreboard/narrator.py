@@ -166,13 +166,7 @@ def _get_zerogpu_pipeline(model_id: Optional[str] = None, local_model_dir: Optio
 
         device = "cuda" if torch.cuda.is_available() else "cpu"
         dtype = torch.bfloat16 if device == "cuda" else torch.float32
-        logger.info(
-            "Loading ZeroGPU model '%s' (configured: '%s') from '%s' onto %s...",
-            weights_repo,
-            display_model,
-            load_source,
-            device,
-        )
+        logger.info("Loading ZeroGPU model onto %s...", device)
         tokenizer = AutoTokenizer.from_pretrained(load_source, trust_remote_code=True)
         if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
             tokenizer.pad_token_id = tokenizer.eos_token_id
