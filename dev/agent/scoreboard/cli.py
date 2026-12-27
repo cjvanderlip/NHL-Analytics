@@ -137,7 +137,7 @@ def main():
 
     if args.print_recap:
         print("\n" + "=" * 70)
-        print(agent.narrator.generate_slate_markdown(slate, include_model_name=False))
+        print(agent.narrator.generate_slate_markdown(slate))
         print("=" * 70)
 
 

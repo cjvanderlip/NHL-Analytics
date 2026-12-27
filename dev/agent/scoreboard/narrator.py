@@ -1116,16 +1116,8 @@ class NarratorEngine:
     # 5. Publication Markdown Report Compilers
     # =========================================================================
 
-    def format_narrative_engine_badge(self, model_stamp: str, include_model_name: bool = True) -> str:
+    def format_narrative_engine_badge(self, model_stamp: str) -> str:
         m = str(model_stamp).lower()
-        if not include_model_name:
-            if "hf-space" in m or "zerogpu" in m:
-                return "Zamboni • Hugging Face Space"
-            if "lm-studio" in m:
-                return "Zamboni • LM Studio"
-            if "llama" in m:
-                return "Zamboni • Meta-Llama-3.2-3B (Router)"
-            return "Zamboni • Algorithmic Guardrail Engine"
         if "hf-space" in m or "zerogpu" in m:
             clean_name = model_stamp.replace("hf-space/", "").replace("zerogpu/", "").strip()
             return f"Zamboni • Hugging Face Space ({clean_name})"
@@ -1184,10 +1176,8 @@ class NarratorEngine:
 
         return "\n".join(md)
 
-    def generate_slate_markdown(self, slate: AnalyzedSlate, include_model_name: bool = True) -> str:
-        model_display = self.format_narrative_engine_badge(
-            getattr(slate, "generator_model", ""), include_model_name=include_model_name
-        )
+    def generate_slate_markdown(self, slate: AnalyzedSlate) -> str:
+        model_display = self.format_narrative_engine_badge(getattr(slate, "generator_model", ""))
         day_title = getattr(slate, "executive_headline", "") or f"NHL Slate Night in Review — {slate.date}"
 
         md = [
