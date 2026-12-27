@@ -59,6 +59,12 @@ DEFAULT_LLM_MODEL = "meta-llama/Llama-3.2-3B-Instruct"
 DEFAULT_LM_STUDIO_URL = os.environ.get("ZAMBONI_LLM_URL") or "http://127.0.0.1:1234/v1"  # any OpenAI-compatible server (LM Studio, Ollama: http://127.0.0.1:11434/v1)
 DEFAULT_HF_SPACE_URL = "https://jjerlee-rinklytics.hf.space"
 DEFAULT_ZEROGPU_MODEL = "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8"
+KNOWN_PUBLIC_MODELS = (
+    DEFAULT_ZEROGPU_MODEL,
+    "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+    "Qwen/Qwen2.5-3B-Instruct",
+    "meta-llama/Llama-3.2-3B-Instruct",
+)
 
 
 def resolve_zerogpu_model(model_override: Optional[str] = None) -> str:
@@ -1119,8 +1125,12 @@ class NarratorEngine:
     def format_narrative_engine_badge(self, model_stamp: str) -> str:
         m = str(model_stamp).lower()
         if "hf-space" in m or "zerogpu" in m:
+            # The model name may originate from secrets/.env; only echo known public model IDs.
             clean_name = model_stamp.replace("hf-space/", "").replace("zerogpu/", "").strip()
-            return f"Zamboni • Hugging Face Space ({clean_name})"
+            for known in KNOWN_PUBLIC_MODELS:
+                if clean_name == known:
+                    return f"Zamboni • Hugging Face Space ({known})"
+            return "Zamboni • Hugging Face Space (custom model)"
         elif "lm-studio" in m:
             clean_name = model_stamp.replace("lm-studio/", "").split("/")[-1]
             return f"Zamboni • LM Studio ({clean_name})"
