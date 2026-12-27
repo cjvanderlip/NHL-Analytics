@@ -128,7 +128,7 @@ def _pre_download_zerogpu_model(model_id: Optional[str] = None) -> str:
     try:
         from huggingface_hub import snapshot_download
         token = discover_hf_token()
-        logger.info("Pre-caching model snapshot on CPU for ZeroGPU: %s...", weights_repo)
+        logger.info("Pre-caching model snapshot on CPU for ZeroGPU...")
         local_dir = snapshot_download(
             repo_id=weights_repo,
             token=token,
