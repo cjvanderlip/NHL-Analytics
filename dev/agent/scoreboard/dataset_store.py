@@ -496,7 +496,7 @@ class HFScoreboardStore:
                 if incoming_prio < existing_prio:
                     print(
                         f"[HFScoreboardStore] Preserving existing higher-priority LLM slate recap for {target_date_str} "
-                        f"({existing_model}) over incoming algorithmic summary ({actual_model}).",
+                        "over incoming lower-priority summary.",
                         file=sys.stderr,
                     )
                     return
