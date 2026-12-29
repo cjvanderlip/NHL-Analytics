@@ -161,15 +161,27 @@ def _landing_goalies(gid: int, session) -> Dict[str, Dict[Tuple[str, str], int]]
     return out
 
 
-def goalie_directory(players: pd.DataFrame) -> Dict[Tuple[str, str], int]:
-    """name key -> playerId for every goalie in the box-score player files (latest appearance wins)."""
+def goalie_directory(players: pd.DataFrame, active_seasons: int = 2) -> Dict[Tuple[str, str], int]:
+    """name key -> playerId for every goalie in the box-score player files (latest appearance wins).
+
+    A key shared by two goalies who both played in the last `active_seasons` seasons (e.g. ('m', 'murray'):
+    8476899 and 8483575) is left out: a name alone can't tell them apart, so such a starter stays unmapped
+    (projected, no picks) unless the NHL landing page resolves the id. Older namesakes don't block a key."""
     if players is None or "name.default" not in players or players.empty:
         return {}
     g = players[players["position"] == "G"].sort_values("gameid")
+    g = g.assign(_k=g["name.default"].map(name_key), _season=pd.to_numeric(g["gameid"], errors="coerce") // 1_000_000)
+    g = g[g["_k"].notna()]
+    if g.empty:
+        return {}
+    last = g.groupby(["_k", "playerId"], sort=False)["_season"].max().reset_index()
+    recent = last[last["_season"] >= last["_season"].max() - (active_seasons - 1)]
+    ambiguous = set(recent.groupby("_k")["playerId"].nunique().loc[lambda n: n > 1].index)
+    if ambiguous:
+        logging.info("goalie names shared by active goalies, not matched by name: %s", sorted(ambiguous))
     d: Dict[Tuple[str, str], int] = {}
-    for n, pid in zip(g["name.default"], g["playerId"]):
-        k = name_key(n)
-        if k:
+    for k, pid in zip(g["_k"], g["playerId"]):
+        if k not in ambiguous:
             d[k] = int(pid)
     return d
 

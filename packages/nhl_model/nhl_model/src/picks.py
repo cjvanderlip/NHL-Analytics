@@ -7,7 +7,8 @@ disagreements with the market have historically been mostly noise. A side qualif
   * EV = p_blend * decimal_price - 1 >= min_ev (after the bookmaker's margin, which is in the price),
   * the raw model is not 8+ points away from the market (those gaps usually mean missing news),
   * both starting goalies are Confirmed (Daily Faceoff or ESPN) or entered manually,
-  * the game has not started.
+  * the game has not started,
+  * the run's data passed src/health.py (fresh box data, NHL schedule, a model card, no kill switch).
 
 Most slates produce no qualifying side. That is the expected result for a model with no proven edge:
 with a 10% model weight the blend moves the fair price by about a tenth of the model's disagreement,
@@ -130,6 +131,7 @@ def candidates(slate: pd.DataFrame, w_ml: float, w_tot: float, min_ev: float = M
         srcs = [str(r.get(f"goalie_source_{s}", "") or "") for s in ("home", "away")]
         has_src = any(f"goalie_source_{s}" in r for s in ("home", "away"))
         unconfirmed = has_src and any(s not in CONFIRMED for s in srcs)
+        blocked = bool(r.get("picks_blocked", False)) if pd.notna(r.get("picks_blocked", False)) else False
 
         def add(market, pick, price, p_fair, p_model, w):
             dec = float(american_to_decimal(price))
@@ -140,6 +142,8 @@ def candidates(slate: pd.DataFrame, w_ml: float, w_tot: float, min_ev: float = M
                 status = "game already final"
             elif started:
                 status = "game already started"
+            elif blocked:
+                status = "picks paused: data problem (see the banner)"
             elif abs(gap) >= flag_gap:
                 status = f"model {100 * abs(gap):.0f} pts off the market: check news, not a bet"
             elif unconfirmed:

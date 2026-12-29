@@ -332,6 +332,23 @@ df["already_final"] = df["final"]
 df["started"] = df["res_status"].isin(["LIVE", "CRIT"]) | (
     pd.to_datetime(df["game_date"], utc=True, errors="coerce") <= pd.Timestamp.now(tz="UTC"))
 
+# Run health (src/health.py): problems recorded by the prediction run, plus the kill switch and the model
+# card's age checked now, so outputs/PICKS_DISABLED pauses picks without re-running anything.
+H = _import("health")
+now_issues = H.check_kill_switch(OUT_DIR) + H.check_card(CARD)
+run_msgs = [m for m in df.get("data_warnings", pd.Series(dtype=object)).dropna().unique()]
+if any(i["level"] == "block" for i in now_issues):
+    df["picks_blocked"] = True
+if "picks_blocked" not in df:
+    df["picks_blocked"] = False
+df["picks_blocked"] = df["picks_blocked"].fillna(False).astype(bool)
+msgs = [m for r in run_msgs for m in str(r).split(" | ")] + [i["message"] for i in now_issues]
+if df["picks_blocked"].any():
+    st.error("**Picks paused.** " + " ".join(dict.fromkeys(msgs)), icon=":material/block:")
+elif msgs:
+    st.warning(" ".join(dict.fromkeys(msgs)), icon=":material/warning:")
+box_as_of = H.box_data_as_of(BOX)
+
 P = _import("picks")
 cand = P.candidates(df, w_model, w_tot)
 picks = P.top_picks(cand, 5)
@@ -352,7 +369,9 @@ st.caption(
     + f"{market_src}"
     + (f", updated {upd.max().tz_convert('America/New_York').strftime('%I:%M %p').lstrip('0')} ET" if len(upd) else
        " (no line found)")
-    + f" · trained on {int(df['n_train_games'].iloc[0]):,} games · headline = market blended with "
+    + f" · trained on {int(df['n_train_games'].iloc[0]):,} games"
+    + (f" · box data through {box_as_of.tz_convert('America/New_York'):%b %d}" if box_as_of is not None else "")
+    + f" · headline = market blended with "
     f"{w_model:.0%} model weight. The model has shown no edge over the market; see **Model quality**.")
 KPI_W = 165  # fixed card width: the row wraps instead of squeezing labels into "Goa…"
 with st.container(horizontal=True, wrap=True, gap="small"):
@@ -366,7 +385,7 @@ with st.container(horizontal=True, wrap=True, gap="small"):
     st.metric("Check news", int(df["flagged"].sum()), border=True, width=KPI_W,
               help=f"Model {100 * FLAG_GAP:.0f}+ pts from the market: usually missing news, not value")
     st.metric("Goalies confirmed", f"{int((srcs == 'Confirmed').sum())} / {2 * len(df)}", border=True, width=KPI_W,
-              help="Daily Faceoff + ESPN. The goalie watch rechecks every 30 min until the last puck drop and "
+              help="Daily Faceoff + ESPN. The goalie watch rechecks every 30 min (every 10 in the last hour before a game) until the last puck drop and "
                    "re-runs the slate when a starter changes. Picks need both goalies confirmed.")
 
 props_path = os.path.join(OUT_DIR, f"props_{day}.csv")
@@ -819,6 +838,10 @@ with tab_quality:
     if not card:
         st.write("Run `python scripts/backtest.py` from packages/nhl_model/nhl_model to generate model_card.json.")
     else:
+        st.caption(f"Backtest card generated {str(card.get('generated_utc', '?'))[:10]}"
+                   + (f" on data through {card['data_as_of'][:10]}" if card.get("data_as_of") else "")
+                   + ". Seasons up to the current one were used to choose features and settings, so only games "
+                     "after the card's date and the live prediction log are truly out-of-sample.")
         q1, q2 = st.columns(2)
         mg = card.get("market_games", {})
         cov = {str(c["season"]): c for c in card.get("coverage", [])}

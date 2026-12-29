@@ -39,6 +39,7 @@ from src.espn_odds import fetch_espn_market, fetch_espn_props  # noqa: E402
 from src.features import FEATURES, TOTALS_EXTRA, build_features  # noqa: E402
 from src.game_stats import STAT_FEATURES, add_shot_goalie_features, load_player_box  # noqa: E402
 from src.models import MoneylineModel, OverModel, RegModel, TotalsModel  # noqa: E402
+from src import health as H  # noqa: E402
 from src import props as PR  # noqa: E402
 from src.starters import fetch_probables, goalie_directory, resolve_starters  # noqa: E402
 
@@ -52,15 +53,58 @@ LOG_COLS = ["run_utc", "game_pk", "game_date", "away_team", "home_team", "pred_h
             "pred_home_win_prob_blend", "market_home", "dk_home", "dk_away", "odds_updated_utc",
             "pred_total_goals", "ou_line", "p_over_model", "p_over_market",
             "goalie_name_home", "goalie_source_home", "goalie_name_away", "goalie_source_away", "already_final",
-            "odds_source"]
+            "odds_source", "picks_blocked", "data_warnings"]
 
 
 def blend_weight() -> float:
-    """Weight on the model in the logit blend with the market, as fitted by backtest.py."""
+    """Weight on the model in the logit blend with the market, as fitted by backtest.py. Without a card
+    the run still predicts with 0.1, but src/health.py flags it and picks are paused (check_card)."""
     try:
         return float(json.loads(CARD.read_text())["blend_weight_model"])
-    except Exception:
+    except Exception as exc:
+        print(f"WARNING: no blend weight in {CARD.name} ({type(exc).__name__}); using 0.1 and pausing picks")
         return 0.1
+
+
+def write_atomic(df: pd.DataFrame, path) -> None:
+    """Write a CSV via a temp file + rename, so a reader (the page) or a second run never sees half a file."""
+    path = Path(path)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    df.to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
+class RunLock:
+    """One prediction run per output directory at a time (the goalie watch and the page's Run button can
+    otherwise interleave writes to the same files). Stale locks (> max_age s, a crashed run) are taken over."""
+
+    def __init__(self, out_dir, max_age: float = 1800.0, wait: float = 900.0):
+        self.path = Path(out_dir) / ".predict.lock"
+        self.max_age, self.wait = max_age, wait
+
+    def __enter__(self):
+        import time
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
+        while True:
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > self.max_age:
+                        self.path.unlink(missing_ok=True)
+                        continue
+                except FileNotFoundError:
+                    continue
+                if time.time() - t0 > self.wait:
+                    raise RuntimeError(f"another prediction run holds {self.path}")
+                time.sleep(2)
+
+    def __exit__(self, *exc):
+        self.path.unlink(missing_ok=True)
 
 
 def live_market(slate: pd.DataFrame, target_day: pd.Timestamp) -> pd.DataFrame:
@@ -71,7 +115,9 @@ def live_market(slate: pd.DataFrame, target_day: pd.Timestamp) -> pd.DataFrame:
     frames = []
     try:
         nhl = fetch_live_market("US")
-        frames.append(nhl[nhl["game_pk"].isin(slate["game_pk"])].assign(odds_source="NHL feed (DraftKings)"))
+        nhl = nhl[nhl["game_pk"].isin(slate["game_pk"])]
+        partner = nhl["bettingPartner"].fillna("unknown book") if "bettingPartner" in nhl else "unknown book"
+        frames.append(nhl.assign(odds_source="NHL feed (" + partner + ")"))
     except Exception as exc:
         print(f"WARNING: NHL odds feed failed ({exc})")
     have = set(frames[0]["game_pk"]) if frames else set()
@@ -130,7 +176,7 @@ def append_log(slate: pd.DataFrame, path) -> None:
             header = f.readline().strip().split(",")
         if header != LOG_COLS:  # columns changed since the log was started: rewrite it with the new header
             old = pd.read_csv(path)
-            pd.concat([old.reindex(columns=LOG_COLS), log], ignore_index=True).to_csv(path, index=False)
+            write_atomic(pd.concat([old.reindex(columns=LOG_COLS), log], ignore_index=True), path)
             return
     log.to_csv(path, mode="a", header=not path.exists(), index=False)
 
@@ -173,7 +219,7 @@ def write_props(slate: pd.DataFrame, target_day: pd.Timestamp, out_path, frozen:
         if frozen and path.exists():
             prev = pd.read_csv(path)
             props = pd.concat([prev[prev["game_pk"].isin(frozen)], props], ignore_index=True)
-        props.to_csv(path, index=False)
+        write_atomic(props, path)
         n_g = int((props["position"] == "G").sum())
         print(f"Wrote {path} ({len(props) - n_g} skaters, {n_g} goalies)")
         write_prop_prices(fresh, todo, target_day, out_path, frozen, log_path)
@@ -200,7 +246,7 @@ def write_prop_prices(props: pd.DataFrame, todo: pd.DataFrame, target_day: pd.Ti
     if frozen and path.exists():
         prev = pd.read_csv(path)
         priced = pd.concat([prev[prev["game_pk"].isin(frozen)], priced], ignore_index=True)
-    priced.to_csv(path, index=False)
+    write_atomic(priced, path)
     print(f"Wrote {path} ({len(priced)} prices for {priced['playerId'].nunique() if len(priced) else 0} players; "
           f"{len(book)} offered)")
 
@@ -316,15 +362,22 @@ def main(argv=None):
             slate[f"goalie_{col}_{side}"] = slate["game_pk"].map(src[col]) if len(src) and col in src else None
     if not args.no_market:
         slate = add_market(slate, target_day)
-    slate, frozen = freeze_started(slate, args.out)
-    if frozen:
-        print(f"Kept the earlier pre-game rows for {len(frozen)} game(s) already under way")
+    issues = (H.check_schedule_source(api) + H.check_box_freshness(H.box_data_as_of(BOX_DIR), api, target_day)
+              + H.check_card(CARD) + H.check_kill_switch(os.path.dirname(args.out) or "."))
+    for i in issues:
+        print(f"{'PICKS PAUSED' if i['level'] == 'block' else 'WARNING'}: {i['message']}")
+    for k, v in H.summarize(issues).items():
+        slate[k] = v
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    slate.to_csv(args.out, index=False)
-    if args.log:
-        append_log(slate[~slate["game_pk"].isin(frozen)], args.log)
-    if not args.no_props:
-        write_props(slate, target_day, args.out, frozen, args.log)
+    with RunLock(os.path.dirname(args.out) or "."):
+        slate, frozen = freeze_started(slate, args.out)
+        if frozen:
+            print(f"Kept the earlier pre-game rows for {len(frozen)} game(s) already under way")
+        write_atomic(slate, args.out)
+        if args.log:
+            append_log(slate[~slate["game_pk"].isin(frozen)], args.log)
+        if not args.no_props:
+            write_props(slate, target_day, args.out, frozen, args.log)
     show = slate[[c for c in ["game_pk", "away_team", "home_team", "pred_home_win_prob", "market_home",
                               "pred_home_win_prob_blend", "pred_total_goals", "ou_line",
                   "goalie_name_home", "goalie_source_home", "goalie_name_away", "goalie_source_away", "already_final",

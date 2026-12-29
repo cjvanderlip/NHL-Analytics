@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from odds_parse import DRAW, game_rows  # noqa: E402
 from src.data import combine_history  # noqa: E402
-from src.features import build_features  # noqa: E402
+from src.features import FEATURES, build_features  # noqa: E402
 from src.injuries import parse_injuries  # noqa: E402
 from src.market import wide, load_market  # noqa: E402
 from src.models import OverModel  # noqa: E402
@@ -91,6 +91,23 @@ def test_league_goals_rate_is_prior_only():
     pk = df.loc[300, "game_pk"]
     assert a.loc[pk] == b.loc[pk]
     assert not np.allclose(a.loc[pk + 1:], b.loc[pk + 1:])
+
+
+def test_league_goals_rate_ignores_same_day_results():
+    """Hiding every result from day D on must not change any day-D feature (the live run cannot see them)."""
+    df = synthetic_schedule()
+    day = pd.to_datetime(df["game_date"], utc=True).dt.tz_convert("America/New_York").dt.date
+    d0 = day.iloc[300]
+    same_day = day == d0
+    assert same_day.sum() >= 2, "fixture needs several games on one day"
+    masked = df.copy()
+    masked.loc[day >= d0, ["home_score", "away_score"]] = np.nan
+    full = build_features(df).set_index("game_pk")
+    hid = build_features(masked).set_index("game_pk")
+    pks = df.loc[same_day, "game_pk"]
+    for col in ["league_goals_rate"] + [c for c in FEATURES if c in full]:
+        np.testing.assert_allclose(full.loc[pks, col].to_numpy(float), hid.loc[pks, col].to_numpy(float),
+                                   err_msg=col)
 
 
 def test_over_model_is_monotone_in_the_line():

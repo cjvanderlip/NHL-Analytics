@@ -86,6 +86,11 @@ def fetch_schedule_nhle(start_date: str, end_date: str) -> dict:
                                 gid = g.get("id") or g.get("gameId") or g.get("gamePk")
                                 if gid in seen or g.get("gameType") not in (2, 3):
                                     continue
+                                if g.get("gameScheduleState") not in (None, "OK"):
+                                    # PPD / CNCL / SUSP: not played on this date. Predicting it would publish
+                                    # a game that won't happen, and its date would skew teams' rest days.
+                                    logging.info("Skipping game %s: schedule state %s", gid, g.get("gameScheduleState"))
+                                    continue
                                 seen.add(gid)
                                 games.append(_adapt_nhle_game(g, gid))
                             combined["dates"].append({"date": date_key, "games": games})

@@ -117,6 +117,24 @@ class DataBranchTests(unittest.TestCase):
         self.prepare(third)
         self.assertEqual((third / "latest" / "data.csv").read_text(), "second update\n")
 
+    def test_merged_branch_does_not_overwrite_fixes_on_main(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "data.csv").write_text("collected\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
+        self.publish(first)
+
+        # main merges the data branch (merge commit), then fixes the data by hand
+        self.run_cmd(self.seed, "git", "fetch", "origin", "automation/data")
+        self.run_cmd(self.seed, "git", "merge", "--no-ff", "-m", "Merge data", "FETCH_HEAD")
+        (self.seed / "latest" / "data.csv").write_text("repaired on main\n")
+        self.run_cmd(self.seed, "git", "commit", "-am", "Repair data")
+        self.run_cmd(self.seed, "git", "push")
+
+        second = self.checkout("second")
+        self.prepare(second)
+        self.assertEqual((second / "latest" / "data.csv").read_text(), "repaired on main\n")
+
     def test_force_with_lease_rejects_concurrent_branch_update(self):
         first = self.checkout("first")
         self.prepare(first)

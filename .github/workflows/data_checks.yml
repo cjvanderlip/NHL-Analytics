@@ -1,0 +1,64 @@
+name: Data checks
+
+# Data contracts on latest/box (src/data/apinhle/check_data.py) for every data PR and push to main, and a
+# daily check that the automated data PR is not sitting unmerged (Dec 2026: PR #11 waited 8 days while the
+# collectors reported success, and the public predictions ran on stale data). A failed scheduled run
+# emails the repository owner.
+
+on:
+  pull_request:
+    paths:
+      - 'latest/**'
+      - 'src/data/apinhle/**'
+      - '.github/workflows/data_checks.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'latest/**'
+  schedule:
+    - cron: '0 15 * 1-6,9-12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - run: python -m pip install pandas
+    - name: Current season
+      run: python src/data/apinhle/check_data.py
+    - name: Previous season
+      run: |
+        y=$(date -u +%Y); m=$((10#$(date -u +%m)))
+        if [ "$m" -ge 8 ]; then prev=$((y - 1)); else prev=$((y - 2)); fi
+        python src/data/apinhle/check_data.py --season "$prev"
+
+  data-pr-age:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Automated data PR merged within 48 h
+      env:
+        GH_TOKEN: ${{ github.token }}
+        MAX_HOURS: '48'
+      run: |
+        created=$(gh pr list --repo "$GITHUB_REPOSITORY" --head automation/data --base main --state open \
+          --json createdAt --jq '.[0].createdAt // empty')
+        if [ -z "$created" ]; then
+          echo "No open data PR"
+          exit 0
+        fi
+        age=$(( ($(date -u +%s) - $(date -u -d "$created" +%s)) / 3600 ))
+        echo "Open data PR created $created (${age} h ago)"
+        if [ "$age" -gt "$MAX_HOURS" ]; then
+          echo "::error::The automated data PR has been open ${age} h. main (and everything built from it, including the Hugging Face sync and local runs) is missing that data. Review and merge it."
+          exit 1
+        fi

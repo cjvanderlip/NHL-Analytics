@@ -3275,630 +3275,630 @@ season,hit_zone,event_step,event_owner,event_category,event_type,count,avg_delta
 20252026,O,4,Opponent,Stoppage,period-end,97,54.54,0.355
 20252026,O,4,Opponent,Other,game-end,23,50.48,0.084
 20252026,O,4,Hitting Team,Other,game-end,22,56.27,0.081
-20262027,D,1,Opponent,Shot Attempt,shot-on-goal,1361,12.68,14.161
-20262027,D,1,Opponent,Physical Battle,hit,1017,14.2,10.582
-20262027,D,1,Hitting Team,Physical Battle,hit,1004,16.23,10.446
-20262027,D,1,Opponent,Shot Attempt,blocked-shot,971,11.84,10.103
-20262027,D,1,Opponent,Shot Attempt,missed-shot,886,12.01,9.219
-20262027,D,1,Opponent,Possession Change,giveaway,765,14.7,7.96
-20262027,D,1,Hitting Team,Possession Change,giveaway,609,15.04,6.336
-20262027,D,1,Hitting Team,Shot Attempt,shot-on-goal,527,21.36,5.483
-20262027,D,1,Hitting Team,Stoppage,stoppage,523,16.48,5.442
-20262027,D,1,Opponent,Stoppage,stoppage,432,16.75,4.495
-20262027,D,1,Hitting Team,Shot Attempt,missed-shot,307,22.2,3.194
-20262027,D,1,Hitting Team,Shot Attempt,blocked-shot,258,23.64,2.684
-20262027,D,1,Hitting Team,Possession Change,takeaway,211,12.68,2.195
-20262027,D,1,Opponent,Possession Change,takeaway,146,14.8,1.519
-20262027,D,1,Opponent,Goal,goal,132,14.23,1.373
-20262027,D,1,Hitting Team,Stoppage,faceoff,95,13.35,0.988
-20262027,D,1,Opponent,Stoppage,faceoff,72,16.18,0.749
-20262027,D,1,Hitting Team,Other,delayed-penalty,68,16.59,0.708
-20262027,D,1,Opponent,Other,delayed-penalty,60,17.88,0.624
-20262027,D,1,Hitting Team,Goal,goal,51,21.41,0.531
-20262027,D,1,Opponent,Stoppage,period-end,47,14.98,0.489
-20262027,D,1,Hitting Team,Stoppage,period-end,39,17.49,0.406
-20262027,D,1,Hitting Team,Stoppage,penalty,12,6.58,0.125
-20262027,D,1,Opponent,Stoppage,penalty,11,7.45,0.114
-20262027,D,1,Hitting Team,Other,game-end,6,22.17,0.062
+20262027,D,1,Opponent,Shot Attempt,shot-on-goal,1456,12.71,14.217
+20262027,D,1,Opponent,Physical Battle,hit,1077,14.37,10.517
+20262027,D,1,Hitting Team,Physical Battle,hit,1066,16.06,10.409
+20262027,D,1,Opponent,Shot Attempt,blocked-shot,1038,11.68,10.136
+20262027,D,1,Opponent,Shot Attempt,missed-shot,936,12.06,9.14
+20262027,D,1,Opponent,Possession Change,giveaway,805,14.58,7.861
+20262027,D,1,Hitting Team,Possession Change,giveaway,645,15.42,6.298
+20262027,D,1,Hitting Team,Shot Attempt,shot-on-goal,575,21.95,5.615
+20262027,D,1,Hitting Team,Stoppage,stoppage,556,16.54,5.429
+20262027,D,1,Opponent,Stoppage,stoppage,460,16.83,4.492
+20262027,D,1,Hitting Team,Shot Attempt,missed-shot,336,22.73,3.281
+20262027,D,1,Hitting Team,Shot Attempt,blocked-shot,277,24.27,2.705
+20262027,D,1,Hitting Team,Possession Change,takeaway,223,12.72,2.178
+20262027,D,1,Opponent,Possession Change,takeaway,156,15.15,1.523
+20262027,D,1,Opponent,Goal,goal,137,14.12,1.338
+20262027,D,1,Hitting Team,Stoppage,faceoff,97,13.11,0.947
+20262027,D,1,Opponent,Stoppage,faceoff,78,15.86,0.762
+20262027,D,1,Hitting Team,Other,delayed-penalty,72,17.08,0.703
+20262027,D,1,Opponent,Other,delayed-penalty,64,17.39,0.625
+20262027,D,1,Hitting Team,Goal,goal,55,21.31,0.537
+20262027,D,1,Opponent,Stoppage,period-end,51,15.43,0.498
+20262027,D,1,Hitting Team,Stoppage,period-end,43,17.19,0.42
+20262027,D,1,Hitting Team,Stoppage,penalty,18,7.44,0.176
+20262027,D,1,Opponent,Stoppage,penalty,13,9.62,0.127
+20262027,D,1,Hitting Team,Other,game-end,6,22.17,0.059
 20262027,D,1,Opponent,Other,game-end,1,23.0,0.01
-20262027,D,2,Opponent,Shot Attempt,shot-on-goal,865,27.9,9.068
-20262027,D,2,Hitting Team,Stoppage,stoppage,770,23.45,8.072
-20262027,D,2,Opponent,Physical Battle,hit,763,28.37,7.999
-20262027,D,2,Opponent,Stoppage,stoppage,755,24.64,7.915
-20262027,D,2,Hitting Team,Physical Battle,hit,754,29.92,7.904
-20262027,D,2,Hitting Team,Stoppage,faceoff,691,16.84,7.244
-20262027,D,2,Opponent,Stoppage,faceoff,662,19.23,6.94
-20262027,D,2,Hitting Team,Shot Attempt,shot-on-goal,592,32.83,6.206
-20262027,D,2,Opponent,Shot Attempt,blocked-shot,580,25.71,6.08
-20262027,D,2,Hitting Team,Possession Change,giveaway,561,28.48,5.881
-20262027,D,2,Opponent,Shot Attempt,missed-shot,554,26.55,5.808
-20262027,D,2,Opponent,Possession Change,giveaway,492,29.41,5.158
-20262027,D,2,Hitting Team,Shot Attempt,missed-shot,340,35.52,3.564
-20262027,D,2,Hitting Team,Shot Attempt,blocked-shot,325,34.65,3.407
-20262027,D,2,Opponent,Possession Change,takeaway,137,31.85,1.436
-20262027,D,2,Opponent,Goal,goal,131,29.11,1.373
-20262027,D,2,Hitting Team,Possession Change,takeaway,123,33.17,1.289
-20262027,D,2,Hitting Team,Stoppage,penalty,91,11.99,0.954
-20262027,D,2,Opponent,Stoppage,penalty,81,18.31,0.849
-20262027,D,2,Hitting Team,Goal,goal,75,32.37,0.786
-20262027,D,2,Opponent,Other,delayed-penalty,50,28.36,0.524
-20262027,D,2,Hitting Team,Stoppage,period-end,48,31.42,0.503
-20262027,D,2,Hitting Team,Other,delayed-penalty,48,29.38,0.503
-20262027,D,2,Opponent,Stoppage,period-end,37,27.7,0.388
-20262027,D,2,Opponent,Other,game-end,8,19.63,0.084
-20262027,D,2,Hitting Team,Other,game-end,6,42.33,0.063
-20262027,D,3,Hitting Team,Stoppage,faceoff,952,25.76,10.072
-20262027,D,3,Opponent,Stoppage,faceoff,905,26.44,9.575
-20262027,D,3,Opponent,Shot Attempt,shot-on-goal,747,40.74,7.903
-20262027,D,3,Hitting Team,Stoppage,stoppage,745,34.62,7.882
-20262027,D,3,Opponent,Stoppage,stoppage,733,37.08,7.755
-20262027,D,3,Hitting Team,Physical Battle,hit,664,41.19,7.025
-20262027,D,3,Opponent,Physical Battle,hit,659,42.68,6.972
-20262027,D,3,Hitting Team,Shot Attempt,shot-on-goal,573,45.48,6.062
-20262027,D,3,Opponent,Shot Attempt,blocked-shot,501,40.06,5.3
-20262027,D,3,Opponent,Possession Change,giveaway,489,42.42,5.174
-20262027,D,3,Hitting Team,Possession Change,giveaway,459,42.59,4.856
-20262027,D,3,Opponent,Shot Attempt,missed-shot,459,39.99,4.856
-20262027,D,3,Hitting Team,Shot Attempt,blocked-shot,363,46.34,3.84
-20262027,D,3,Hitting Team,Shot Attempt,missed-shot,346,45.75,3.661
-20262027,D,3,Opponent,Stoppage,penalty,137,21.0,1.449
-20262027,D,3,Hitting Team,Stoppage,penalty,127,20.89,1.344
-20262027,D,3,Hitting Team,Possession Change,takeaway,122,44.31,1.291
-20262027,D,3,Opponent,Possession Change,takeaway,122,41.7,1.291
-20262027,D,3,Opponent,Goal,goal,100,36.23,1.058
-20262027,D,3,Hitting Team,Goal,goal,75,45.73,0.793
-20262027,D,3,Hitting Team,Other,delayed-penalty,49,40.16,0.518
-20262027,D,3,Hitting Team,Stoppage,period-end,44,41.07,0.466
-20262027,D,3,Opponent,Other,delayed-penalty,36,37.86,0.381
-20262027,D,3,Opponent,Stoppage,period-end,36,47.64,0.381
-20262027,D,3,Hitting Team,Other,game-end,5,37.4,0.053
-20262027,D,3,Opponent,Other,game-end,4,19.75,0.042
-20262027,D,4,Opponent,Stoppage,faceoff,847,38.64,9.037
-20262027,D,4,Hitting Team,Stoppage,faceoff,835,39.25,8.909
-20262027,D,4,Hitting Team,Stoppage,stoppage,752,45.55,8.023
-20262027,D,4,Opponent,Shot Attempt,shot-on-goal,749,50.75,7.991
-20262027,D,4,Opponent,Stoppage,stoppage,704,48.65,7.511
-20262027,D,4,Hitting Team,Physical Battle,hit,703,52.95,7.5
-20262027,D,4,Hitting Team,Shot Attempt,shot-on-goal,671,54.0,7.159
-20262027,D,4,Opponent,Physical Battle,hit,661,52.62,7.052
-20262027,D,4,Opponent,Shot Attempt,blocked-shot,514,49.68,5.484
-20262027,D,4,Hitting Team,Possession Change,giveaway,484,55.81,5.164
-20262027,D,4,Opponent,Shot Attempt,missed-shot,472,51.42,5.036
-20262027,D,4,Opponent,Possession Change,giveaway,424,52.38,4.524
-20262027,D,4,Hitting Team,Shot Attempt,missed-shot,398,52.62,4.246
-20262027,D,4,Hitting Team,Shot Attempt,blocked-shot,370,55.81,3.948
-20262027,D,4,Hitting Team,Stoppage,penalty,137,27.18,1.462
-20262027,D,4,Opponent,Stoppage,penalty,125,32.33,1.334
-20262027,D,4,Hitting Team,Possession Change,takeaway,119,55.5,1.27
-20262027,D,4,Opponent,Possession Change,takeaway,100,51.72,1.067
-20262027,D,4,Opponent,Goal,goal,98,51.4,1.046
-20262027,D,4,Hitting Team,Goal,goal,59,57.25,0.629
-20262027,D,4,Opponent,Stoppage,period-end,46,57.3,0.491
-20262027,D,4,Hitting Team,Other,delayed-penalty,33,55.73,0.352
-20262027,D,4,Opponent,Other,delayed-penalty,32,53.34,0.341
-20262027,D,4,Hitting Team,Stoppage,period-end,26,56.08,0.277
-20262027,D,4,Opponent,Other,game-end,8,56.13,0.085
-20262027,D,4,Hitting Team,Other,game-end,6,54.5,0.064
-20262027,N,1,Opponent,Physical Battle,hit,541,13.1,13.826
-20262027,N,1,Hitting Team,Physical Battle,hit,434,17.19,11.091
-20262027,N,1,Opponent,Shot Attempt,shot-on-goal,355,14.55,9.072
-20262027,N,1,Hitting Team,Possession Change,giveaway,320,14.03,8.178
-20262027,N,1,Opponent,Possession Change,giveaway,311,13.22,7.948
-20262027,N,1,Hitting Team,Shot Attempt,shot-on-goal,298,19.45,7.616
-20262027,N,1,Hitting Team,Stoppage,stoppage,281,13.39,7.181
-20262027,N,1,Opponent,Stoppage,stoppage,252,12.94,6.44
-20262027,N,1,Opponent,Shot Attempt,blocked-shot,230,16.7,5.878
-20262027,N,1,Opponent,Shot Attempt,missed-shot,180,15.92,4.6
-20262027,N,1,Hitting Team,Shot Attempt,blocked-shot,168,22.34,4.293
-20262027,N,1,Hitting Team,Shot Attempt,missed-shot,152,19.36,3.884
-20262027,N,1,Hitting Team,Possession Change,takeaway,83,14.19,2.121
-20262027,N,1,Opponent,Possession Change,takeaway,77,12.77,1.968
-20262027,N,1,Opponent,Goal,goal,41,20.05,1.048
-20262027,N,1,Opponent,Stoppage,faceoff,36,17.86,0.92
-20262027,N,1,Hitting Team,Stoppage,faceoff,33,13.39,0.843
-20262027,N,1,Opponent,Other,delayed-penalty,28,18.21,0.716
-20262027,N,1,Hitting Team,Goal,goal,23,22.96,0.588
-20262027,N,1,Hitting Team,Stoppage,period-end,20,22.55,0.511
-20262027,N,1,Hitting Team,Other,delayed-penalty,15,13.33,0.383
-20262027,N,1,Opponent,Stoppage,period-end,14,24.43,0.358
-20262027,N,1,Opponent,Stoppage,penalty,14,8.36,0.358
-20262027,N,1,Hitting Team,Stoppage,penalty,3,24.67,0.077
-20262027,N,1,Opponent,Other,game-end,3,26.33,0.077
-20262027,N,1,Hitting Team,Other,game-end,1,15.0,0.026
-20262027,N,2,Hitting Team,Physical Battle,hit,367,31.1,9.449
-20262027,N,2,Hitting Team,Stoppage,faceoff,342,15.5,8.805
-20262027,N,2,Opponent,Stoppage,faceoff,333,14.9,8.574
-20262027,N,2,Opponent,Physical Battle,hit,316,27.28,8.136
-20262027,N,2,Opponent,Stoppage,stoppage,297,24.96,7.647
-20262027,N,2,Opponent,Shot Attempt,shot-on-goal,292,28.55,7.518
-20262027,N,2,Hitting Team,Stoppage,stoppage,277,26.14,7.132
-20262027,N,2,Hitting Team,Shot Attempt,shot-on-goal,268,31.99,6.9
-20262027,N,2,Hitting Team,Possession Change,giveaway,231,29.83,5.947
-20262027,N,2,Opponent,Shot Attempt,missed-shot,188,31.43,4.84
-20262027,N,2,Opponent,Possession Change,giveaway,187,34.88,4.815
-20262027,N,2,Opponent,Shot Attempt,blocked-shot,179,31.66,4.609
-20262027,N,2,Hitting Team,Shot Attempt,blocked-shot,147,33.76,3.785
-20262027,N,2,Hitting Team,Shot Attempt,missed-shot,140,32.45,3.605
-20262027,N,2,Hitting Team,Possession Change,takeaway,50,31.22,1.287
-20262027,N,2,Opponent,Possession Change,takeaway,47,32.04,1.21
-20262027,N,2,Opponent,Goal,goal,41,32.05,1.056
-20262027,N,2,Hitting Team,Goal,goal,36,32.14,0.927
-20262027,N,2,Opponent,Stoppage,penalty,34,17.56,0.875
-20262027,N,2,Hitting Team,Stoppage,penalty,31,12.48,0.798
-20262027,N,2,Hitting Team,Other,delayed-penalty,23,33.83,0.592
-20262027,N,2,Hitting Team,Stoppage,period-end,19,30.11,0.489
-20262027,N,2,Opponent,Other,delayed-penalty,18,27.0,0.463
-20262027,N,2,Opponent,Stoppage,period-end,15,27.13,0.386
-20262027,N,2,Hitting Team,Other,game-end,6,32.33,0.154
-20262027,N,3,Opponent,Stoppage,faceoff,364,28.95,9.457
-20262027,N,3,Hitting Team,Stoppage,faceoff,343,27.56,8.911
-20262027,N,3,Opponent,Physical Battle,hit,314,43.44,8.158
-20262027,N,3,Hitting Team,Physical Battle,hit,312,41.15,8.106
-20262027,N,3,Opponent,Stoppage,stoppage,298,38.46,7.742
-20262027,N,3,Hitting Team,Stoppage,stoppage,291,36.41,7.56
-20262027,N,3,Opponent,Shot Attempt,shot-on-goal,272,43.76,7.067
-20262027,N,3,Hitting Team,Shot Attempt,shot-on-goal,258,42.0,6.703
-20262027,N,3,Opponent,Possession Change,giveaway,198,41.54,5.144
-20262027,N,3,Hitting Team,Possession Change,giveaway,191,38.08,4.962
-20262027,N,3,Opponent,Shot Attempt,blocked-shot,176,44.09,4.573
-20262027,N,3,Hitting Team,Shot Attempt,blocked-shot,172,46.95,4.469
-20262027,N,3,Hitting Team,Shot Attempt,missed-shot,164,46.66,4.261
-20262027,N,3,Opponent,Shot Attempt,missed-shot,164,39.9,4.261
-20262027,N,3,Opponent,Stoppage,penalty,55,20.35,1.429
-20262027,N,3,Hitting Team,Stoppage,penalty,49,20.27,1.273
-20262027,N,3,Opponent,Possession Change,takeaway,46,37.83,1.195
-20262027,N,3,Hitting Team,Goal,goal,41,43.02,1.065
-20262027,N,3,Hitting Team,Possession Change,takeaway,39,47.21,1.013
-20262027,N,3,Opponent,Goal,goal,34,41.71,0.883
-20262027,N,3,Opponent,Stoppage,period-end,18,43.17,0.468
-20262027,N,3,Hitting Team,Other,delayed-penalty,16,32.75,0.416
-20262027,N,3,Hitting Team,Stoppage,period-end,16,49.31,0.416
-20262027,N,3,Opponent,Other,delayed-penalty,15,47.87,0.39
-20262027,N,3,Hitting Team,Other,game-end,2,59.0,0.052
-20262027,N,3,Opponent,Other,game-end,1,22.0,0.026
-20262027,N,4,Hitting Team,Stoppage,faceoff,346,39.63,9.069
-20262027,N,4,Opponent,Stoppage,faceoff,328,41.65,8.598
-20262027,N,4,Opponent,Stoppage,stoppage,300,48.39,7.864
-20262027,N,4,Opponent,Physical Battle,hit,299,53.23,7.837
-20262027,N,4,Hitting Team,Stoppage,stoppage,292,48.44,7.654
-20262027,N,4,Hitting Team,Physical Battle,hit,289,54.98,7.575
-20262027,N,4,Opponent,Shot Attempt,shot-on-goal,289,51.52,7.575
-20262027,N,4,Hitting Team,Shot Attempt,shot-on-goal,273,56.4,7.156
-20262027,N,4,Opponent,Possession Change,giveaway,196,54.88,5.138
-20262027,N,4,Opponent,Shot Attempt,blocked-shot,195,52.62,5.111
-20262027,N,4,Opponent,Shot Attempt,missed-shot,173,50.05,4.535
-20262027,N,4,Hitting Team,Shot Attempt,blocked-shot,171,51.8,4.482
-20262027,N,4,Hitting Team,Possession Change,giveaway,165,56.95,4.325
-20262027,N,4,Hitting Team,Shot Attempt,missed-shot,164,53.43,4.299
-20262027,N,4,Opponent,Stoppage,penalty,64,30.92,1.678
-20262027,N,4,Opponent,Possession Change,takeaway,50,52.3,1.311
-20262027,N,4,Hitting Team,Stoppage,penalty,49,29.63,1.284
-20262027,N,4,Hitting Team,Possession Change,takeaway,49,52.59,1.284
-20262027,N,4,Opponent,Goal,goal,33,51.0,0.865
-20262027,N,4,Hitting Team,Goal,goal,27,46.33,0.708
-20262027,N,4,Opponent,Other,delayed-penalty,18,53.89,0.472
-20262027,N,4,Hitting Team,Stoppage,period-end,17,53.24,0.446
-20262027,N,4,Hitting Team,Other,delayed-penalty,14,58.21,0.367
-20262027,N,4,Opponent,Stoppage,period-end,10,67.8,0.262
-20262027,N,4,Opponent,Other,game-end,3,39.33,0.079
-20262027,N,4,Hitting Team,Other,game-end,1,54.0,0.026
-20262027,O,1,Hitting Team,Physical Battle,hit,1630,13.53,13.472
-20262027,O,1,Opponent,Physical Battle,hit,1210,16.59,10.001
-20262027,O,1,Opponent,Possession Change,giveaway,1204,10.87,9.951
-20262027,O,1,Hitting Team,Shot Attempt,shot-on-goal,1202,15.86,9.935
-20262027,O,1,Opponent,Shot Attempt,shot-on-goal,963,17.25,7.959
-20262027,O,1,Hitting Team,Shot Attempt,blocked-shot,794,14.85,6.563
-20262027,O,1,Opponent,Stoppage,stoppage,793,14.67,6.554
-20262027,O,1,Hitting Team,Stoppage,stoppage,758,14.55,6.265
-20262027,O,1,Hitting Team,Possession Change,giveaway,721,17.17,5.959
-20262027,O,1,Hitting Team,Shot Attempt,missed-shot,671,16.15,5.546
-20262027,O,1,Opponent,Shot Attempt,missed-shot,503,18.39,4.157
-20262027,O,1,Opponent,Shot Attempt,blocked-shot,499,20.47,4.124
-20262027,O,1,Hitting Team,Possession Change,takeaway,272,12.71,2.248
-20262027,O,1,Opponent,Possession Change,takeaway,190,17.96,1.57
-20262027,O,1,Opponent,Stoppage,faceoff,116,13.77,0.959
-20262027,O,1,Hitting Team,Goal,goal,98,18.62,0.81
-20262027,O,1,Hitting Team,Stoppage,faceoff,92,12.41,0.76
-20262027,O,1,Opponent,Goal,goal,92,18.66,0.76
-20262027,O,1,Hitting Team,Other,delayed-penalty,66,14.02,0.545
-20262027,O,1,Opponent,Other,delayed-penalty,63,16.03,0.521
-20262027,O,1,Hitting Team,Stoppage,period-end,61,19.15,0.504
-20262027,O,1,Opponent,Stoppage,period-end,54,19.89,0.446
-20262027,O,1,Opponent,Stoppage,penalty,19,11.42,0.157
-20262027,O,1,Hitting Team,Stoppage,penalty,15,11.33,0.124
-20262027,O,1,Hitting Team,Other,game-end,7,39.57,0.058
-20262027,O,1,Opponent,Other,game-end,6,21.5,0.05
-20262027,O,2,Hitting Team,Physical Battle,hit,1061,28.03,8.839
-20262027,O,2,Hitting Team,Stoppage,faceoff,1005,16.01,8.373
-20262027,O,2,Opponent,Stoppage,faceoff,981,16.52,8.173
-20262027,O,2,Opponent,Physical Battle,hit,976,28.94,8.131
-20262027,O,2,Hitting Team,Shot Attempt,shot-on-goal,975,28.72,8.123
-20262027,O,2,Opponent,Stoppage,stoppage,931,25.59,7.756
-20262027,O,2,Hitting Team,Stoppage,stoppage,896,25.26,7.465
-20262027,O,2,Opponent,Shot Attempt,shot-on-goal,826,32.15,6.882
-20262027,O,2,Hitting Team,Possession Change,giveaway,638,30.4,5.315
-20262027,O,2,Hitting Team,Shot Attempt,blocked-shot,631,28.93,5.257
-20262027,O,2,Opponent,Possession Change,giveaway,590,28.27,4.915
-20262027,O,2,Hitting Team,Shot Attempt,missed-shot,583,27.55,4.857
-20262027,O,2,Opponent,Shot Attempt,blocked-shot,493,33.93,4.107
-20262027,O,2,Opponent,Shot Attempt,missed-shot,457,33.92,3.807
-20262027,O,2,Opponent,Possession Change,takeaway,178,28.84,1.483
-20262027,O,2,Hitting Team,Possession Change,takeaway,173,30.16,1.441
-20262027,O,2,Opponent,Goal,goal,100,29.18,0.833
-20262027,O,2,Hitting Team,Stoppage,penalty,100,14.95,0.833
-20262027,O,2,Opponent,Stoppage,penalty,99,13.3,0.825
-20262027,O,2,Hitting Team,Goal,goal,98,31.93,0.816
-20262027,O,2,Opponent,Other,delayed-penalty,56,27.09,0.467
-20262027,O,2,Hitting Team,Other,delayed-penalty,48,24.52,0.4
-20262027,O,2,Opponent,Stoppage,period-end,48,29.71,0.4
-20262027,O,2,Hitting Team,Stoppage,period-end,42,32.38,0.35
-20262027,O,2,Hitting Team,Other,game-end,12,22.75,0.1
-20262027,O,2,Opponent,Other,game-end,6,47.83,0.05
-20262027,O,3,Opponent,Stoppage,faceoff,1127,27.49,9.464
-20262027,O,3,Hitting Team,Stoppage,faceoff,1070,26.55,8.986
-20262027,O,3,Opponent,Stoppage,stoppage,941,35.95,7.902
-20262027,O,3,Hitting Team,Physical Battle,hit,927,40.98,7.785
-20262027,O,3,Hitting Team,Shot Attempt,shot-on-goal,922,40.56,7.743
-20262027,O,3,Hitting Team,Stoppage,stoppage,907,36.5,7.617
-20262027,O,3,Opponent,Physical Battle,hit,876,41.07,7.356
-20262027,O,3,Opponent,Shot Attempt,shot-on-goal,786,41.88,6.601
-20262027,O,3,Hitting Team,Shot Attempt,blocked-shot,643,38.84,5.4
-20262027,O,3,Opponent,Possession Change,giveaway,607,42.76,5.097
-20262027,O,3,Hitting Team,Shot Attempt,missed-shot,583,40.77,4.896
-20262027,O,3,Hitting Team,Possession Change,giveaway,578,42.64,4.854
-20262027,O,3,Opponent,Shot Attempt,blocked-shot,490,41.82,4.115
-20262027,O,3,Opponent,Shot Attempt,missed-shot,458,43.11,3.846
-20262027,O,3,Opponent,Possession Change,takeaway,163,44.77,1.369
-20262027,O,3,Hitting Team,Stoppage,penalty,159,19.49,1.335
-20262027,O,3,Opponent,Stoppage,penalty,150,21.51,1.26
-20262027,O,3,Hitting Team,Possession Change,takeaway,138,46.34,1.159
-20262027,O,3,Hitting Team,Goal,goal,100,40.54,0.84
-20262027,O,3,Opponent,Goal,goal,83,46.94,0.697
-20262027,O,3,Opponent,Other,delayed-penalty,52,41.35,0.437
-20262027,O,3,Hitting Team,Stoppage,period-end,50,38.94,0.42
-20262027,O,3,Hitting Team,Other,delayed-penalty,48,44.1,0.403
-20262027,O,3,Opponent,Stoppage,period-end,36,36.0,0.302
-20262027,O,3,Hitting Team,Other,game-end,7,55.57,0.059
-20262027,O,3,Opponent,Other,game-end,7,44.29,0.059
-20262027,O,4,Opponent,Stoppage,faceoff,1043,40.18,8.819
-20262027,O,4,Hitting Team,Stoppage,faceoff,1041,38.39,8.802
-20262027,O,4,Opponent,Stoppage,stoppage,938,47.14,7.931
-20262027,O,4,Hitting Team,Stoppage,stoppage,920,47.23,7.779
-20262027,O,4,Hitting Team,Physical Battle,hit,919,52.05,7.77
-20262027,O,4,Hitting Team,Shot Attempt,shot-on-goal,913,51.51,7.72
-20262027,O,4,Opponent,Physical Battle,hit,854,53.73,7.221
-20262027,O,4,Opponent,Shot Attempt,shot-on-goal,835,52.27,7.06
-20262027,O,4,Hitting Team,Shot Attempt,blocked-shot,616,51.84,5.208
-20262027,O,4,Hitting Team,Possession Change,giveaway,569,52.35,4.811
-20262027,O,4,Opponent,Possession Change,giveaway,567,51.78,4.794
-20262027,O,4,Hitting Team,Shot Attempt,missed-shot,539,51.58,4.557
-20262027,O,4,Opponent,Shot Attempt,missed-shot,520,52.7,4.397
-20262027,O,4,Opponent,Shot Attempt,blocked-shot,511,52.63,4.321
-20262027,O,4,Opponent,Stoppage,penalty,175,27.45,1.48
-20262027,O,4,Hitting Team,Stoppage,penalty,156,29.78,1.319
-20262027,O,4,Hitting Team,Possession Change,takeaway,136,50.51,1.15
-20262027,O,4,Opponent,Possession Change,takeaway,133,52.53,1.125
-20262027,O,4,Opponent,Goal,goal,112,56.96,0.947
-20262027,O,4,Hitting Team,Goal,goal,108,53.68,0.913
-20262027,O,4,Hitting Team,Other,delayed-penalty,61,52.07,0.516
-20262027,O,4,Opponent,Other,delayed-penalty,58,53.55,0.49
-20262027,O,4,Opponent,Stoppage,period-end,43,53.44,0.364
-20262027,O,4,Hitting Team,Stoppage,period-end,42,53.48,0.355
-20262027,O,4,Hitting Team,Other,game-end,13,55.31,0.11
-20262027,O,4,Opponent,Other,game-end,5,36.6,0.042
-ALL,D,1,Hitting Team,Goal,goal,1055,19.420833333333334,0.3462365238509378
-ALL,D,1,Hitting Team,Other,delayed-penalty,989,14.1725,0.3245762294678459
-ALL,D,1,Hitting Team,Other,game-end,6,22.17,0.0019691176711901675
-ALL,D,1,Hitting Team,Physical Battle,hit,33270,16.189166666666665,10.91875748674948
-ALL,D,1,Hitting Team,Possession Change,giveaway,13604,15.888333333333334,4.464646133145173
-ALL,D,1,Hitting Team,Possession Change,takeaway,8982,16.639166666666664,2.947769153771681
-ALL,D,1,Hitting Team,Shot Attempt,blocked-shot,9610,21.738333333333333,3.153870136689585
-ALL,D,1,Hitting Team,Shot Attempt,missed-shot,8573,20.830833333333334,2.813540965852218
-ALL,D,1,Hitting Team,Shot Attempt,shot-on-goal,21522,19.014166666666668,7.0632250865591315
-ALL,D,1,Hitting Team,Stoppage,faceoff,7767,13.934166666666668,2.5490228253556717
-ALL,D,1,Hitting Team,Stoppage,penalty,1816,11.098333333333334,0.5959862818135574
-ALL,D,1,Hitting Team,Stoppage,period-end,1401,14.796666666666667,0.4597889762229041
-ALL,D,1,Hitting Team,Stoppage,stoppage,13121,14.926666666666668,4.306132160614365
-ALL,D,1,Opponent,Goal,goal,2222,12.780833333333334,0.7292299108974254
-ALL,D,1,Opponent,Other,delayed-penalty,854,15.885,0.2802710818660672
-ALL,D,1,Opponent,Other,game-end,2,18.0,0.0006563725570633892
-ALL,D,1,Opponent,Physical Battle,hit,35186,14.906666666666666,11.547562396416206
-ALL,D,1,Opponent,Possession Change,giveaway,12875,16.946666666666665,4.225398336095568
-ALL,D,1,Opponent,Possession Change,takeaway,8952,16.145,2.9379235654157303
-ALL,D,1,Opponent,Shot Attempt,blocked-shot,29938,12.25,9.825240806681872
-ALL,D,1,Opponent,Shot Attempt,missed-shot,24333,12.280000000000001,7.985756715511724
-ALL,D,1,Opponent,Shot Attempt,shot-on-goal,44869,12.7325,14.725390131438603
-ALL,D,1,Opponent,Stoppage,faceoff,7839,14.194166666666666,2.5726522374099536
-ALL,D,1,Opponent,Stoppage,penalty,1458,11.726666666666667,0.47849559409921066
-ALL,D,1,Opponent,Stoppage,period-end,1464,14.648333333333333,0.48046471177040084
-ALL,D,1,Opponent,Stoppage,stoppage,12997,14.945833333333333,4.265437062076435
-ALL,D,2,Hitting Team,Goal,goal,2152,25.6375,0.7116660989652401
-ALL,D,2,Hitting Team,Other,delayed-penalty,840,26.52125,0.2777878824957257
-ALL,D,2,Hitting Team,Other,game-end,230,21.50583333333333,0.07606096782621061
-ALL,D,2,Hitting Team,Physical Battle,hit,26448,30.031666666666666,8.746349900293993
-ALL,D,2,Hitting Team,Possession Change,giveaway,10129,30.385,3.3496588830942926
-ALL,D,2,Hitting Team,Possession Change,takeaway,6691,32.94583333333333,2.212712764022501
-ALL,D,2,Hitting Team,Shot Attempt,blocked-shot,10982,34.11416666666667,3.6317458637714997
-ALL,D,2,Hitting Team,Shot Attempt,missed-shot,9469,33.274166666666666,3.13139697541908
-ALL,D,2,Hitting Team,Shot Attempt,shot-on-goal,21994,31.655,7.273412723346418
-ALL,D,2,Hitting Team,Stoppage,faceoff,23408,18.395,7.741022325547556
-ALL,D,2,Hitting Team,Stoppage,penalty,3696,15.394166666666665,1.222266682981193
-ALL,D,2,Hitting Team,Stoppage,period-end,1246,27.5525,0.4120520257019931
-ALL,D,2,Hitting Team,Stoppage,stoppage,22331,21.73,7.384858576204822
-ALL,D,2,Opponent,Goal,goal,3564,19.9725,1.1786143014461505
-ALL,D,2,Opponent,Other,delayed-penalty,678,29.845,0.22421450515726435
-ALL,D,2,Opponent,Other,game-end,266,17.462500000000002,0.08796616279031313
-ALL,D,2,Opponent,Physical Battle,hit,25929,29.9475,8.574716672894848
-ALL,D,2,Opponent,Possession Change,giveaway,10013,31.94333333333333,3.311297699321073
-ALL,D,2,Opponent,Possession Change,takeaway,6480,31.505,2.1429350935384552
-ALL,D,2,Opponent,Shot Attempt,blocked-shot,18159,27.1825,6.005178759809385
-ALL,D,2,Opponent,Shot Attempt,missed-shot,14878,27.656666666666666,4.920152518775485
-ALL,D,2,Opponent,Shot Attempt,shot-on-goal,32333,26.698333333333334,10.692518577064641
-ALL,D,2,Opponent,Stoppage,faceoff,24274,18.629166666666666,8.027408404406245
-ALL,D,2,Opponent,Stoppage,penalty,3078,17.9575,1.0178941694307664
-ALL,D,2,Opponent,Stoppage,period-end,1217,28.248333333333335,0.4024617297586883
-ALL,D,2,Opponent,Stoppage,stoppage,21904,22.0725,7.243649735936161
-ALL,D,3,Hitting Team,Goal,goal,2205,38.0675,0.7352352752880922
-ALL,D,3,Hitting Team,Other,delayed-penalty,691,40.20125,0.23040706359368332
-ALL,D,3,Hitting Team,Other,failed-shot-attempt,1,7.0,0.00033344003414425953
-ALL,D,3,Hitting Team,Other,game-end,219,34.19416666666667,0.07302336747759283
-ALL,D,3,Hitting Team,Physical Battle,hit,24122,42.81,8.043240503627826
-ALL,D,3,Hitting Team,Possession Change,giveaway,9367,43.09166666666667,3.123332799829279
-ALL,D,3,Hitting Team,Possession Change,takeaway,6206,44.846666666666664,2.0693288518992747
-ALL,D,3,Hitting Team,Shot Attempt,blocked-shot,11452,45.675000000000004,3.8185552710200596
-ALL,D,3,Hitting Team,Shot Attempt,missed-shot,9593,45.1025,3.1986902475458816
-ALL,D,3,Hitting Team,Shot Attempt,shot-on-goal,22111,43.6875,7.372692594963722
-ALL,D,3,Hitting Team,Stoppage,faceoff,29098,26.78,9.702438113529663
-ALL,D,3,Hitting Team,Stoppage,penalty,4150,24.0275,1.383776141698677
-ALL,D,3,Hitting Team,Stoppage,period-end,1234,41.61416666666667,0.4114650021340162
-ALL,D,3,Hitting Team,Stoppage,stoppage,23860,32.22083333333333,7.955879214682031
-ALL,D,3,Opponent,Goal,goal,3055,32.39083333333333,1.0186593043107128
-ALL,D,3,Opponent,Other,delayed-penalty,619,42.45375,0.20639938113529663
-ALL,D,3,Opponent,Other,game-end,214,30.810833333333335,0.07135616730687153
-ALL,D,3,Opponent,Physical Battle,hit,23046,42.76916666666667,7.684459026888605
-ALL,D,3,Opponent,Possession Change,giveaway,9412,43.97833333333333,3.1383376013657704
-ALL,D,3,Opponent,Possession Change,takeaway,5938,44.553333333333335,1.979966922748613
-ALL,D,3,Opponent,Shot Attempt,blocked-shot,15457,40.145833333333336,5.153982607767818
-ALL,D,3,Opponent,Shot Attempt,missed-shot,12483,40.875,4.162331946222792
-ALL,D,3,Opponent,Shot Attempt,shot-on-goal,27728,39.87916666666667,9.245625266752027
-ALL,D,3,Opponent,Stoppage,faceoff,29181,27.015833333333333,9.730113636363637
-ALL,D,3,Opponent,Stoppage,penalty,3893,25.760833333333334,1.2980820529236021
-ALL,D,3,Opponent,Stoppage,period-end,1301,40.344166666666666,0.43380548442168165
-ALL,D,3,Opponent,Stoppage,stoppage,23268,32.6025,7.75848271446863
-ALL,D,4,Hitting Team,Goal,goal,2240,48.27333333333333,0.7532348747747021
-ALL,D,4,Hitting Team,Other,delayed-penalty,637,52.6025,0.2142011675140559
-ALL,D,4,Hitting Team,Other,failed-shot-attempt,1,9.0,0.00033626556909584915
-ALL,D,4,Hitting Team,Other,game-end,227,48.869166666666665,0.07633228418475775
-ALL,D,4,Hitting Team,Physical Battle,hit,24218,53.4975,8.143679552363274
-ALL,D,4,Hitting Team,Possession Change,giveaway,9773,53.123333333333335,3.2863234067737332
-ALL,D,4,Hitting Team,Possession Change,takeaway,6422,55.175000000000004,2.159497484733543
-ALL,D,4,Hitting Team,Shot Attempt,blocked-shot,12486,54.32666666666666,4.198611895730772
-ALL,D,4,Hitting Team,Shot Attempt,missed-shot,10478,54.530833333333334,3.523390632986307
-ALL,D,4,Hitting Team,Shot Attempt,shot-on-goal,23533,53.54833333333334,7.913337637532618
-ALL,D,4,Hitting Team,Stoppage,faceoff,26674,40.15833333333333,8.96954779006268
-ALL,D,4,Hitting Team,Stoppage,penalty,4122,34.42583333333334,1.38608667581309
-ALL,D,4,Hitting Team,Stoppage,period-end,1237,51.6175,0.41596050897156533
-ALL,D,4,Hitting Team,Stoppage,stoppage,22435,44.63583333333333,7.544118042665375
-ALL,D,4,Opponent,Goal,goal,2825,45.3725,0.9499502326957738
-ALL,D,4,Opponent,Other,delayed-penalty,626,53.4875,0.21050224625400157
-ALL,D,4,Opponent,Other,game-end,250,45.9925,0.08406639227396229
-ALL,D,4,Opponent,Physical Battle,hit,23617,53.555,7.941583945336669
-ALL,D,4,Opponent,Possession Change,giveaway,9530,54.4025,3.2046108734834426
-ALL,D,4,Opponent,Possession Change,takeaway,6091,54.35916666666666,2.048193581362817
-ALL,D,4,Opponent,Shot Attempt,blocked-shot,15839,49.81,5.326110348909154
-ALL,D,4,Opponent,Shot Attempt,missed-shot,12815,50.607499999999995,4.309243267963306
-ALL,D,4,Opponent,Shot Attempt,shot-on-goal,27323,50.1025,9.187784144405885
-ALL,D,4,Opponent,Stoppage,faceoff,26854,40.0825,9.030075592499932
-ALL,D,4,Opponent,Stoppage,penalty,3969,36.15416666666667,1.3346380437414251
-ALL,D,4,Opponent,Stoppage,period-end,1237,52.45666666666667,0.41596050897156533
-ALL,D,4,Opponent,Stoppage,stoppage,21925,44.89416666666667,7.3726226024264925
-ALL,N,1,Hitting Team,Goal,goal,347,17.605833333333333,0.39985250397547883
-ALL,N,1,Hitting Team,Other,delayed-penalty,224,15.76875,0.25811804291212465
-ALL,N,1,Hitting Team,Other,game-end,1,15.0,0.001152312691571985
-ALL,N,1,Hitting Team,Physical Battle,hit,10285,17.135833333333334,11.851536032817865
-ALL,N,1,Hitting Team,Possession Change,giveaway,4438,16.513333333333332,5.113963725196469
-ALL,N,1,Hitting Team,Possession Change,takeaway,2400,18.243333333333332,2.765550459772764
-ALL,N,1,Hitting Team,Shot Attempt,blocked-shot,3787,20.150833333333335,4.363808162983107
-ALL,N,1,Hitting Team,Shot Attempt,missed-shot,3298,19.206666666666667,3.800327256804407
-ALL,N,1,Hitting Team,Shot Attempt,shot-on-goal,7629,18.153333333333332,8.790993524002673
-ALL,N,1,Hitting Team,Stoppage,faceoff,2583,13.706666666666665,2.976423682330437
-ALL,N,1,Hitting Team,Stoppage,penalty,496,13.030833333333334,0.5715470950197046
-ALL,N,1,Hitting Team,Stoppage,period-end,475,14.5875,0.5473485284966929
-ALL,N,1,Hitting Team,Stoppage,stoppage,4791,12.9125,5.52073010532138
-ALL,N,1,Opponent,Goal,goal,436,17.609166666666667,0.5024083335253855
-ALL,N,1,Opponent,Other,delayed-penalty,305,15.370000000000001,0.35145537092945545
-ALL,N,1,Opponent,Other,game-end,3,26.33,0.003456938074715955
-ALL,N,1,Opponent,Physical Battle,hit,12451,14.585833333333333,14.347445322762786
-ALL,N,1,Opponent,Possession Change,giveaway,3774,18.0025,4.348828097992671
-ALL,N,1,Opponent,Possession Change,takeaway,2690,17.038333333333334,3.0997211403286395
-ALL,N,1,Opponent,Shot Attempt,blocked-shot,4729,17.313333333333333,5.4492867184439175
-ALL,N,1,Opponent,Shot Attempt,missed-shot,4087,16.825833333333332,4.709501970454703
-ALL,N,1,Opponent,Shot Attempt,shot-on-goal,8789,15.516666666666666,10.127676246226176
-ALL,N,1,Opponent,Stoppage,faceoff,2599,13.780000000000001,2.994860685395589
-ALL,N,1,Opponent,Stoppage,penalty,493,10.58,0.5680901569449887
-ALL,N,1,Opponent,Stoppage,period-end,510,15.805,0.5876794727017123
-ALL,N,1,Opponent,Stoppage,stoppage,5162,12.723333333333334,5.948238113894586
-ALL,N,2,Hitting Team,Goal,goal,620,25.140833333333333,0.7212573143634904
-ALL,N,2,Hitting Team,Other,delayed-penalty,202,31.53625,0.23499028629262106
-ALL,N,2,Hitting Team,Other,game-end,79,20.625,0.09190214166889636
-ALL,N,2,Hitting Team,Physical Battle,hit,7787,30.739166666666666,9.058759204755646
-ALL,N,2,Hitting Team,Possession Change,giveaway,2902,31.618333333333336,3.375949558520724
-ALL,N,2,Hitting Team,Possession Change,takeaway,1784,33.891666666666666,2.075359756168495
-ALL,N,2,Hitting Team,Shot Attempt,blocked-shot,3665,32.791666666666664,4.263561382487406
-ALL,N,2,Hitting Team,Shot Attempt,missed-shot,2943,32.7975,3.4236456067286327
-ALL,N,2,Hitting Team,Shot Attempt,shot-on-goal,6931,30.81833333333333,8.06295878363444
-ALL,N,2,Hitting Team,Stoppage,faceoff,7631,16.968333333333334,8.877281557915799
-ALL,N,2,Hitting Team,Stoppage,penalty,967,15.984166666666667,1.1249287467572504
-ALL,N,2,Hitting Team,Stoppage,period-end,322,29.935833333333335,0.3745884761694257
-ALL,N,2,Hitting Team,Stoppage,stoppage,6328,22.218333333333334,7.361477879503496
-ALL,N,2,Opponent,Goal,goal,741,24.544166666666666,0.8620188224892683
-ALL,N,2,Opponent,Other,delayed-penalty,202,28.9475,0.23499028629262106
-ALL,N,2,Opponent,Other,game-end,71,21.316363636363636,0.08259559567710939
-ALL,N,2,Opponent,Physical Battle,hit,7771,30.183333333333334,9.04014611277207
-ALL,N,2,Opponent,Possession Change,giveaway,2915,33.25416666666667,3.3910726957573787
-ALL,N,2,Opponent,Possession Change,takeaway,1628,33.7575,1.893882109328649
-ALL,N,2,Opponent,Shot Attempt,blocked-shot,4089,30.900833333333335,4.756808320052117
-ALL,N,2,Opponent,Shot Attempt,missed-shot,3384,30.458333333333332,3.9366689545258895
-ALL,N,2,Opponent,Shot Attempt,shot-on-goal,7303,29.77916666666667,8.495713172252534
-ALL,N,2,Opponent,Stoppage,faceoff,7603,17.206666666666667,8.844708646944545
-ALL,N,2,Opponent,Stoppage,penalty,1066,16.287499999999998,1.240097253405614
-ALL,N,2,Opponent,Stoppage,period-end,346,28.339166666666667,0.4025081141447866
-ALL,N,2,Opponent,Stoppage,stoppage,6681,22.2675,7.772129221391095
-ALL,N,3,Hitting Team,Goal,goal,625,38.29333333333333,0.7330690375096766
-ALL,N,3,Hitting Team,Other,delayed-penalty,208,40.975,0.24396537568322035
-ALL,N,3,Hitting Team,Other,game-end,50,36.57833333333333,0.05864552300077412
-ALL,N,3,Hitting Team,Physical Battle,hit,7321,42.02,8.586877477773347
-ALL,N,3,Hitting Team,Possession Change,giveaway,2859,43.38333333333333,3.3533510051842645
-ALL,N,3,Hitting Team,Possession Change,takeaway,1687,45.42333333333334,1.978699946046119
-ALL,N,3,Hitting Team,Shot Attempt,blocked-shot,3760,43.498333333333335,4.410143329658213
-ALL,N,3,Hitting Team,Shot Attempt,missed-shot,3175,43.195,3.723990710549157
-ALL,N,3,Hitting Team,Shot Attempt,shot-on-goal,6728,42.425000000000004,7.891341574984166
-ALL,N,3,Hitting Team,Stoppage,faceoff,8057,28.390833333333333,9.450139576344743
-ALL,N,3,Hitting Team,Stoppage,penalty,1121,24.706666666666667,1.3148326256773557
-ALL,N,3,Hitting Team,Stoppage,period-end,365,40.19166666666667,0.4281123179056511
-ALL,N,3,Hitting Team,Stoppage,stoppage,6321,33.11416666666667,7.413967017757864
-ALL,N,3,Opponent,Goal,goal,731,34.95166666666667,0.8573975462713176
-ALL,N,3,Opponent,Other,delayed-penalty,194,43.3075,0.2275446292430036
-ALL,N,3,Opponent,Other,game-end,50,35.98583333333333,0.05864552300077412
-ALL,N,3,Opponent,Physical Battle,hit,7272,42.405833333333334,8.52940486523259
-ALL,N,3,Opponent,Possession Change,giveaway,2748,43.623333333333335,3.2231579441225455
-ALL,N,3,Opponent,Possession Change,takeaway,1633,43.846666666666664,1.9153627812052827
-ALL,N,3,Opponent,Shot Attempt,blocked-shot,4047,42.105,4.746768631682658
-ALL,N,3,Opponent,Shot Attempt,missed-shot,3233,41.56,3.7920195172300546
-ALL,N,3,Opponent,Shot Attempt,shot-on-goal,7020,41.95083333333333,8.233831429308687
-ALL,N,3,Opponent,Stoppage,faceoff,7842,28.75583333333333,9.197963827441413
-ALL,N,3,Opponent,Stoppage,penalty,1219,23.79416666666667,1.429777850758873
-ALL,N,3,Opponent,Stoppage,period-end,351,40.64333333333334,0.41169157146543434
-ALL,N,3,Opponent,Stoppage,stoppage,6641,33.660833333333336,7.789298364962819
-ALL,N,4,Hitting Team,Goal,goal,640,46.68666666666667,0.7568769365405993
-ALL,N,4,Hitting Team,Other,delayed-penalty,191,55.29625,0.22588046074883514
-ALL,N,4,Hitting Team,Other,game-end,47,39.649166666666666,0.05558315002720027
-ALL,N,4,Hitting Team,Physical Battle,hit,7128,52.905833333333334,8.429716880720925
-ALL,N,4,Hitting Team,Possession Change,giveaway,2811,54.48333333333333,3.3243454197119138
-ALL,N,4,Hitting Team,Possession Change,takeaway,1790,55.42916666666667,2.1168901818869887
-ALL,N,4,Hitting Team,Shot Attempt,blocked-shot,4010,52.678333333333335,4.7423070555121924
-ALL,N,4,Hitting Team,Shot Attempt,missed-shot,3319,52.607499999999995,3.9251164880910143
-ALL,N,4,Hitting Team,Shot Attempt,shot-on-goal,7175,53.26833333333334,8.485300030748126
-ALL,N,4,Hitting Team,Stoppage,faceoff,7359,40.9125,8.702902150003549
-ALL,N,4,Hitting Team,Stoppage,penalty,1204,34.88916666666667,1.4238747368670024
-ALL,N,4,Hitting Team,Stoppage,period-end,326,51.2825,0.38553418955036783
-ALL,N,4,Hitting Team,Stoppage,stoppage,6033,45.333333333333336,7.134747747108494
-ALL,N,4,Opponent,Goal,goal,676,46.8475,0.7994512642210081
-ALL,N,4,Opponent,Other,delayed-penalty,193,56.573750000000004,0.2282457011755245
-ALL,N,4,Opponent,Other,game-end,67,43.035833333333336,0.079235554294094
-ALL,N,4,Opponent,Physical Battle,hit,7048,53.425000000000004,8.33510726365335
-ALL,N,4,Opponent,Possession Change,giveaway,2909,53.63333333333333,3.440242200619693
-ALL,N,4,Opponent,Possession Change,takeaway,1661,54.62083333333334,1.9643321743655244
-ALL,N,4,Opponent,Shot Attempt,blocked-shot,4038,51.16583333333333,4.775420421485844
-ALL,N,4,Opponent,Shot Attempt,missed-shot,3391,51.178333333333335,4.010265143451832
-ALL,N,4,Opponent,Shot Attempt,shot-on-goal,6979,51.8525,8.253506468932567
-ALL,N,4,Opponent,Stoppage,faceoff,7468,40.99666666666666,8.831807753258119
-ALL,N,4,Opponent,Stoppage,penalty,1200,33.9,1.4191442560136238
-ALL,N,4,Opponent,Stoppage,period-end,352,52.784166666666664,0.41628231509732966
-ALL,N,4,Opponent,Stoppage,stoppage,6543,45.9275,7.737884055914283
-ALL,O,1,Hitting Team,Goal,goal,1480,15.749166666666667,0.4978421234984846
-ALL,O,1,Hitting Team,Other,delayed-penalty,859,16.0,0.28895025951702585
-ALL,O,1,Hitting Team,Other,game-end,7,39.57,0.0023546586922225626
-ALL,O,1,Hitting Team,Physical Battle,hit,40579,14.435,13.649956438814193
-ALL,O,1,Hitting Team,Possession Change,giveaway,12108,18.0675,4.072886777918684
-ALL,O,1,Hitting Team,Possession Change,takeaway,9644,14.300833333333335,3.2440469182563416
-ALL,O,1,Hitting Team,Shot Attempt,blocked-shot,20167,14.2975,6.783771692293201
-ALL,O,1,Hitting Team,Shot Attempt,missed-shot,16976,14.171666666666667,5.710383708452889
-ALL,O,1,Hitting Team,Shot Attempt,shot-on-goal,33098,14.748333333333333,11.133499056454625
-ALL,O,1,Hitting Team,Stoppage,faceoff,8404,13.389166666666666,2.8269359499197733
-ALL,O,1,Hitting Team,Stoppage,penalty,1524,12.410000000000002,0.5126428352781692
-ALL,O,1,Hitting Team,Stoppage,period-end,1516,13.5475,0.509951796772772
-ALL,O,1,Hitting Team,Stoppage,stoppage,14423,13.235,4.851606045418003
-ALL,O,1,Opponent,Goal,goal,1317,15.159999999999998,0.44301221395101636
-ALL,O,1,Opponent,Other,delayed-penalty,881,14.8875,0.2963506154068682
-ALL,O,1,Opponent,Other,game-end,7,36.25,0.0023546586922225626
-ALL,O,1,Opponent,Other,period-start,1,0.0,0.0003363798131746518
-ALL,O,1,Opponent,Physical Battle,hit,32922,16.548333333333332,11.074296209335884
-ALL,O,1,Opponent,Possession Change,giveaway,16467,13.698333333333332,5.539166383546991
-ALL,O,1,Opponent,Possession Change,takeaway,7582,18.465833333333332,2.5504317434902095
-ALL,O,1,Opponent,Shot Attempt,blocked-shot,12696,18.846666666666668,4.270678108065379
-ALL,O,1,Opponent,Shot Attempt,missed-shot,11137,18.124166666666667,3.7462619793260967
-ALL,O,1,Opponent,Shot Attempt,shot-on-goal,26216,16.76,8.81853318218667
-ALL,O,1,Opponent,Stoppage,faceoff,8173,13.68,2.7492322130764286
-ALL,O,1,Opponent,Stoppage,penalty,1605,11.508333333333333,0.5398896001453161
-ALL,O,1,Opponent,Stoppage,period-end,1640,13.74,0.5516628936064288
-ALL,O,1,Opponent,Stoppage,stoppage,15854,13.335,5.332965558070929
-ALL,O,2,Hitting Team,Goal,goal,2704,21.766666666666666,0.9175401508647749
-ALL,O,2,Hitting Team,Other,delayed-penalty,734,27.8625,0.24906600249066002
-ALL,O,2,Hitting Team,Other,game-end,270,18.088333333333335,0.09161828429492944
-ALL,O,2,Hitting Team,Physical Battle,hit,27162,29.27416666666667,9.2167994000699
-ALL,O,2,Hitting Team,Possession Change,giveaway,9995,31.732499999999998,3.3915731538067395
-ALL,O,2,Hitting Team,Possession Change,takeaway,6046,31.968333333333334,2.0515709142486793
-ALL,O,2,Hitting Team,Shot Attempt,blocked-shot,15191,28.459999999999997,5.154716136015827
-ALL,O,2,Hitting Team,Shot Attempt,missed-shot,12553,28.295833333333334,4.259571565756478
-ALL,O,2,Hitting Team,Shot Attempt,shot-on-goal,27325,27.896666666666665,9.272109697625728
-ALL,O,2,Hitting Team,Stoppage,faceoff,24978,17.204166666666666,8.475709278217582
-ALL,O,2,Hitting Team,Stoppage,penalty,3176,17.250833333333333,1.0777024848914663
-ALL,O,2,Hitting Team,Stoppage,period-end,1141,27.391666666666666,0.3871720828907944
-ALL,O,2,Hitting Team,Stoppage,stoppage,20998,21.570000000000004,7.125187902314549
-ALL,O,2,Opponent,Goal,goal,2221,23.775833333333335,0.7536452200705122
-ALL,O,2,Opponent,Other,delayed-penalty,800,27.3025,0.2714615830960872
-ALL,O,2,Opponent,Other,failed-shot-attempt,1,13.0,0.00033932697887010903
-ALL,O,2,Opponent,Other,game-end,246,21.059166666666666,0.08347443680204682
-ALL,O,2,Opponent,Physical Battle,hit,25879,29.82166666666667,8.781442886179551
-ALL,O,2,Opponent,Possession Change,giveaway,10119,30.6725,3.4336496991866334
-ALL,O,2,Opponent,Possession Change,takeaway,6028,32.35916666666667,2.045463028629017
-ALL,O,2,Opponent,Shot Attempt,blocked-shot,11888,31.785,4.0339191248078565
-ALL,O,2,Opponent,Shot Attempt,missed-shot,10419,31.892500000000002,3.5354477928476657
-ALL,O,2,Opponent,Shot Attempt,shot-on-goal,22800,30.558333333333334,7.736655118238486
-ALL,O,2,Opponent,Stoppage,faceoff,24585,17.349999999999998,8.34235377552163
-ALL,O,2,Opponent,Stoppage,penalty,3283,16.1875,1.1140104716305679
-ALL,O,2,Opponent,Stoppage,period-end,1269,28.305000000000003,0.4306059361861684
-ALL,O,2,Opponent,Stoppage,stoppage,22890,21.736666666666665,7.767194546336796
-ALL,O,3,Hitting Team,Goal,goal,2542,33.5025,0.870130759225029
-ALL,O,3,Hitting Team,Other,delayed-penalty,667,41.32625,0.22831519134661463
-ALL,O,3,Hitting Team,Other,game-end,167,36.24666666666666,0.057164373245704114
-ALL,O,3,Hitting Team,Physical Battle,hit,24937,41.31333333333333,8.535975901964811
-ALL,O,3,Hitting Team,Possession Change,giveaway,9673,43.37833333333333,3.311083726980215
-ALL,O,3,Hitting Team,Possession Change,takeaway,5702,44.175000000000004,1.9518039296227836
-ALL,O,3,Hitting Team,Shot Attempt,blocked-shot,14583,39.47,4.991784760731156
-ALL,O,3,Hitting Team,Shot Attempt,missed-shot,11866,40.35583333333333,4.061751215170808
-ALL,O,3,Hitting Team,Shot Attempt,shot-on-goal,25309,39.711666666666666,8.663312110631889
-ALL,O,3,Hitting Team,Stoppage,faceoff,27356,27.334999999999997,9.364003559937016
-ALL,O,3,Hitting Team,Stoppage,penalty,3802,26.035,1.3014308208393235
-ALL,O,3,Hitting Team,Stoppage,period-end,1137,38.07416666666666,0.38919696036147056
-ALL,O,3,Hitting Team,Stoppage,stoppage,21217,32.714999999999996,7.262613815294038
-ALL,O,3,Opponent,Goal,goal,2247,36.597500000000004,0.7691517765454919
-ALL,O,3,Opponent,Other,delayed-penalty,730,40.63875,0.2498801944273294
-ALL,O,3,Opponent,Other,game-end,169,36.130833333333335,0.057848976518107754
-ALL,O,3,Opponent,Physical Battle,hit,23779,41.865833333333335,8.139590607243102
-ALL,O,3,Opponent,Possession Change,giveaway,9524,42.473333333333336,3.260080783186144
-ALL,O,3,Opponent,Possession Change,takeaway,5816,44.29416666666666,1.9908263161497912
-ALL,O,3,Opponent,Shot Attempt,blocked-shot,12168,43.0925,4.1651263093037585
-ALL,O,3,Opponent,Shot Attempt,missed-shot,10318,42.7925,3.5318682823303895
-ALL,O,3,Opponent,Shot Attempt,shot-on-goal,22612,42.160000000000004,7.740124597795578
-ALL,O,3,Opponent,Stoppage,faceoff,27210,27.375,9.31402752105155
-ALL,O,3,Opponent,Stoppage,penalty,3919,24.75916666666667,1.3414801122749367
-ALL,O,3,Opponent,Stoppage,period-end,1179,39.895833333333336,0.403573629081947
-ALL,O,3,Opponent,Stoppage,stoppage,23511,32.30166666666667,8.047853768741014
-ALL,O,4,Hitting Team,Goal,goal,2451,45.05083333333334,0.8455806251293728
-ALL,O,4,Hitting Team,Other,delayed-penalty,657,51.71625,0.22666114676050506
-ALL,O,4,Hitting Team,Other,game-end,182,40.7,0.062788932588146
-ALL,O,4,Hitting Team,Physical Battle,hit,24148,52.2125,8.330918374387636
-ALL,O,4,Hitting Team,Possession Change,giveaway,9896,53.25,3.4140619609466643
-ALL,O,4,Hitting Team,Possession Change,takeaway,5850,53.315,2.0182156903332644
-ALL,O,4,Hitting Team,Shot Attempt,blocked-shot,14540,50.468333333333334,5.016214724349686
-ALL,O,4,Hitting Team,Shot Attempt,missed-shot,12036,50.63333333333333,4.1523494100600296
-ALL,O,4,Hitting Team,Shot Attempt,shot-on-goal,25570,50.93333333333334,8.821500034499413
-ALL,O,4,Hitting Team,Stoppage,faceoff,25839,39.416666666666664,8.914303456841234
-ALL,O,4,Hitting Team,Stoppage,penalty,3848,35.43,1.3275374318636584
-ALL,O,4,Hitting Team,Stoppage,period-end,1180,52.25333333333333,0.40709307941764994
-ALL,O,4,Hitting Team,Stoppage,stoppage,20427,44.515833333333326,7.047195197681639
-ALL,O,4,Opponent,Goal,goal,2341,47.9175,0.8076312702684054
-ALL,O,4,Opponent,Other,delayed-penalty,731,53.39375,0.25219071275788313
-ALL,O,4,Opponent,Other,game-end,171,44.72833333333333,0.05899399710204927
-ALL,O,4,Opponent,Physical Battle,hit,23359,52.54583333333333,8.05871800179397
-ALL,O,4,Opponent,Possession Change,giveaway,9633,52.751666666666665,3.323328503415442
-ALL,O,4,Opponent,Possession Change,takeaway,5985,54.67166666666666,2.0647898985717243
-ALL,O,4,Opponent,Shot Attempt,blocked-shot,12954,52.682500000000005,4.469054026081556
-ALL,O,4,Opponent,Shot Attempt,missed-shot,10980,52.089166666666664,3.7880356033947424
-ALL,O,4,Opponent,Shot Attempt,shot-on-goal,23502,52.387499999999996,8.108052163113227
-ALL,O,4,Opponent,Stoppage,faceoff,25684,40.18333333333333,8.86082936590078
-ALL,O,4,Opponent,Stoppage,penalty,3984,34.58,1.374456634237218
-ALL,O,4,Opponent,Stoppage,period-end,1178,50.110833333333325,0.4064030911474505
-ALL,O,4,Opponent,Stoppage,stoppage,22734,44.526666666666664,7.843096667356655
+20262027,D,2,Opponent,Shot Attempt,shot-on-goal,937,28.05,9.221
+20262027,D,2,Hitting Team,Stoppage,stoppage,832,23.7,8.187
+20262027,D,2,Opponent,Physical Battle,hit,804,28.46,7.912
+20262027,D,2,Opponent,Stoppage,stoppage,804,24.67,7.912
+20262027,D,2,Hitting Team,Physical Battle,hit,800,30.19,7.872
+20262027,D,2,Hitting Team,Stoppage,faceoff,728,16.82,7.164
+20262027,D,2,Opponent,Stoppage,faceoff,709,19.14,6.977
+20262027,D,2,Hitting Team,Shot Attempt,shot-on-goal,634,33.35,6.239
+20262027,D,2,Opponent,Shot Attempt,blocked-shot,618,25.56,6.081
+20262027,D,2,Hitting Team,Possession Change,giveaway,591,28.72,5.816
+20262027,D,2,Opponent,Shot Attempt,missed-shot,588,26.74,5.786
+20262027,D,2,Opponent,Possession Change,giveaway,519,29.72,5.107
+20262027,D,2,Hitting Team,Shot Attempt,missed-shot,362,35.23,3.562
+20262027,D,2,Hitting Team,Shot Attempt,blocked-shot,356,35.19,3.503
+20262027,D,2,Opponent,Possession Change,takeaway,146,32.01,1.437
+20262027,D,2,Opponent,Goal,goal,137,28.75,1.348
+20262027,D,2,Hitting Team,Possession Change,takeaway,129,33.25,1.269
+20262027,D,2,Hitting Team,Stoppage,penalty,98,12.42,0.964
+20262027,D,2,Opponent,Stoppage,penalty,84,18.61,0.827
+20262027,D,2,Hitting Team,Goal,goal,80,34.1,0.787
+20262027,D,2,Opponent,Other,delayed-penalty,52,28.87,0.512
+20262027,D,2,Hitting Team,Other,delayed-penalty,51,28.76,0.502
+20262027,D,2,Hitting Team,Stoppage,period-end,48,31.42,0.472
+20262027,D,2,Opponent,Stoppage,period-end,38,28.5,0.374
+20262027,D,2,Opponent,Other,game-end,9,22.78,0.089
+20262027,D,2,Hitting Team,Other,game-end,8,36.38,0.079
+20262027,D,3,Hitting Team,Stoppage,faceoff,1014,25.97,10.067
+20262027,D,3,Opponent,Stoppage,faceoff,970,26.57,9.63
+20262027,D,3,Opponent,Shot Attempt,shot-on-goal,804,40.68,7.982
+20262027,D,3,Hitting Team,Stoppage,stoppage,792,35.31,7.863
+20262027,D,3,Opponent,Stoppage,stoppage,781,37.09,7.753
+20262027,D,3,Hitting Team,Physical Battle,hit,710,41.73,7.049
+20262027,D,3,Opponent,Physical Battle,hit,701,43.09,6.959
+20262027,D,3,Hitting Team,Shot Attempt,shot-on-goal,621,45.74,6.165
+20262027,D,3,Opponent,Shot Attempt,blocked-shot,534,40.14,5.301
+20262027,D,3,Opponent,Possession Change,giveaway,520,42.6,5.162
+20262027,D,3,Opponent,Shot Attempt,missed-shot,486,40.13,4.825
+20262027,D,3,Hitting Team,Possession Change,giveaway,482,43.01,4.785
+20262027,D,3,Hitting Team,Shot Attempt,blocked-shot,379,46.42,3.763
+20262027,D,3,Hitting Team,Shot Attempt,missed-shot,368,46.05,3.653
+20262027,D,3,Opponent,Stoppage,penalty,143,20.82,1.42
+20262027,D,3,Hitting Team,Stoppage,penalty,135,20.96,1.34
+20262027,D,3,Hitting Team,Possession Change,takeaway,129,45.53,1.281
+20262027,D,3,Opponent,Possession Change,takeaway,129,42.51,1.281
+20262027,D,3,Opponent,Goal,goal,104,35.81,1.032
+20262027,D,3,Hitting Team,Goal,goal,81,45.41,0.804
+20262027,D,3,Hitting Team,Other,delayed-penalty,52,41.31,0.516
+20262027,D,3,Hitting Team,Stoppage,period-end,49,40.06,0.486
+20262027,D,3,Opponent,Other,delayed-penalty,39,37.74,0.387
+20262027,D,3,Opponent,Stoppage,period-end,39,45.79,0.387
+20262027,D,3,Hitting Team,Other,game-end,6,44.17,0.06
+20262027,D,3,Opponent,Other,game-end,5,21.2,0.05
+20262027,D,4,Opponent,Stoppage,faceoff,909,39.3,9.103
+20262027,D,4,Hitting Team,Stoppage,faceoff,888,39.42,8.892
+20262027,D,4,Hitting Team,Stoppage,stoppage,815,45.54,8.161
+20262027,D,4,Opponent,Shot Attempt,shot-on-goal,802,50.96,8.031
+20262027,D,4,Hitting Team,Physical Battle,hit,749,53.36,7.501
+20262027,D,4,Opponent,Stoppage,stoppage,740,48.77,7.41
+20262027,D,4,Hitting Team,Shot Attempt,shot-on-goal,714,54.38,7.15
+20262027,D,4,Opponent,Physical Battle,hit,697,53.22,6.98
+20262027,D,4,Opponent,Shot Attempt,blocked-shot,543,49.55,5.438
+20262027,D,4,Hitting Team,Possession Change,giveaway,509,55.88,5.097
+20262027,D,4,Opponent,Shot Attempt,missed-shot,499,51.6,4.997
+20262027,D,4,Opponent,Possession Change,giveaway,451,52.69,4.516
+20262027,D,4,Hitting Team,Shot Attempt,missed-shot,417,52.96,4.176
+20262027,D,4,Hitting Team,Shot Attempt,blocked-shot,399,57.16,3.996
+20262027,D,4,Hitting Team,Stoppage,penalty,141,27.21,1.412
+20262027,D,4,Opponent,Stoppage,penalty,135,32.17,1.352
+20262027,D,4,Hitting Team,Possession Change,takeaway,131,55.89,1.312
+20262027,D,4,Opponent,Possession Change,takeaway,110,52.34,1.102
+20262027,D,4,Opponent,Goal,goal,106,52.54,1.061
+20262027,D,4,Hitting Team,Goal,goal,65,56.31,0.651
+20262027,D,4,Opponent,Stoppage,period-end,49,57.57,0.491
+20262027,D,4,Opponent,Other,delayed-penalty,38,52.76,0.381
+20262027,D,4,Hitting Team,Other,delayed-penalty,34,55.53,0.34
+20262027,D,4,Hitting Team,Stoppage,period-end,30,54.43,0.3
+20262027,D,4,Opponent,Other,game-end,8,56.13,0.08
+20262027,D,4,Hitting Team,Other,game-end,7,52.14,0.07
+20262027,N,1,Opponent,Physical Battle,hit,562,13.44,13.588
+20262027,N,1,Hitting Team,Physical Battle,hit,458,17.11,11.074
+20262027,N,1,Opponent,Shot Attempt,shot-on-goal,379,14.33,9.163
+20262027,N,1,Hitting Team,Possession Change,giveaway,333,14.06,8.051
+20262027,N,1,Opponent,Possession Change,giveaway,324,13.44,7.834
+20262027,N,1,Hitting Team,Shot Attempt,shot-on-goal,319,19.41,7.713
+20262027,N,1,Hitting Team,Stoppage,stoppage,298,13.84,7.205
+20262027,N,1,Opponent,Stoppage,stoppage,276,12.95,6.673
+20262027,N,1,Opponent,Shot Attempt,blocked-shot,247,16.66,5.972
+20262027,N,1,Opponent,Shot Attempt,missed-shot,186,16.4,4.497
+20262027,N,1,Hitting Team,Shot Attempt,blocked-shot,176,22.09,4.255
+20262027,N,1,Hitting Team,Shot Attempt,missed-shot,167,19.54,4.038
+20262027,N,1,Hitting Team,Possession Change,takeaway,88,14.15,2.128
+20262027,N,1,Opponent,Possession Change,takeaway,84,13.99,2.031
+20262027,N,1,Opponent,Stoppage,faceoff,41,17.1,0.991
+20262027,N,1,Opponent,Goal,goal,41,20.05,0.991
+20262027,N,1,Hitting Team,Stoppage,faceoff,34,13.62,0.822
+20262027,N,1,Opponent,Other,delayed-penalty,28,18.21,0.677
+20262027,N,1,Hitting Team,Goal,goal,24,22.29,0.58
+20262027,N,1,Hitting Team,Stoppage,period-end,20,22.55,0.484
+20262027,N,1,Opponent,Stoppage,penalty,15,8.27,0.363
+20262027,N,1,Hitting Team,Other,delayed-penalty,15,13.33,0.363
+20262027,N,1,Opponent,Stoppage,period-end,14,24.43,0.338
+20262027,N,1,Hitting Team,Stoppage,penalty,3,24.67,0.073
+20262027,N,1,Opponent,Other,game-end,3,26.33,0.073
+20262027,N,1,Hitting Team,Other,game-end,1,15.0,0.024
+20262027,N,2,Hitting Team,Physical Battle,hit,383,31.1,9.326
+20262027,N,2,Hitting Team,Stoppage,faceoff,371,15.53,9.033
+20262027,N,2,Opponent,Stoppage,faceoff,350,15.08,8.522
+20262027,N,2,Opponent,Physical Battle,hit,333,27.66,8.108
+20262027,N,2,Opponent,Stoppage,stoppage,314,25.15,7.645
+20262027,N,2,Opponent,Shot Attempt,shot-on-goal,308,29.37,7.499
+20262027,N,2,Hitting Team,Stoppage,stoppage,303,25.87,7.378
+20262027,N,2,Hitting Team,Shot Attempt,shot-on-goal,284,31.99,6.915
+20262027,N,2,Hitting Team,Possession Change,giveaway,245,29.89,5.965
+20262027,N,2,Opponent,Possession Change,giveaway,196,35.01,4.772
+20262027,N,2,Opponent,Shot Attempt,missed-shot,195,31.9,4.748
+20262027,N,2,Opponent,Shot Attempt,blocked-shot,185,31.51,4.505
+20262027,N,2,Hitting Team,Shot Attempt,blocked-shot,152,33.63,3.701
+20262027,N,2,Hitting Team,Shot Attempt,missed-shot,148,32.87,3.604
+20262027,N,2,Hitting Team,Possession Change,takeaway,57,32.4,1.388
+20262027,N,2,Opponent,Possession Change,takeaway,49,31.57,1.193
+20262027,N,2,Opponent,Goal,goal,41,32.05,0.998
+20262027,N,2,Opponent,Stoppage,penalty,38,17.18,0.925
+20262027,N,2,Hitting Team,Goal,goal,37,32.76,0.901
+20262027,N,2,Hitting Team,Stoppage,penalty,34,11.97,0.828
+20262027,N,2,Hitting Team,Other,delayed-penalty,24,34.04,0.584
+20262027,N,2,Hitting Team,Stoppage,period-end,21,29.43,0.511
+20262027,N,2,Opponent,Other,delayed-penalty,18,27.0,0.438
+20262027,N,2,Opponent,Stoppage,period-end,15,27.13,0.365
+20262027,N,2,Hitting Team,Other,game-end,6,32.33,0.146
+20262027,N,3,Opponent,Stoppage,faceoff,385,28.84,9.459
+20262027,N,3,Hitting Team,Stoppage,faceoff,370,27.42,9.091
+20262027,N,3,Opponent,Physical Battle,hit,337,42.8,8.28
+20262027,N,3,Hitting Team,Physical Battle,hit,331,41.26,8.133
+20262027,N,3,Opponent,Stoppage,stoppage,312,37.91,7.666
+20262027,N,3,Hitting Team,Stoppage,stoppage,310,37.3,7.617
+20262027,N,3,Opponent,Shot Attempt,shot-on-goal,291,44.14,7.15
+20262027,N,3,Hitting Team,Shot Attempt,shot-on-goal,272,42.52,6.683
+20262027,N,3,Opponent,Possession Change,giveaway,206,41.93,5.061
+20262027,N,3,Hitting Team,Possession Change,giveaway,199,39.09,4.889
+20262027,N,3,Opponent,Shot Attempt,blocked-shot,182,43.63,4.472
+20262027,N,3,Hitting Team,Shot Attempt,blocked-shot,181,47.24,4.447
+20262027,N,3,Hitting Team,Shot Attempt,missed-shot,175,46.8,4.3
+20262027,N,3,Opponent,Shot Attempt,missed-shot,173,40.19,4.251
+20262027,N,3,Opponent,Stoppage,penalty,59,22.37,1.45
+20262027,N,3,Hitting Team,Stoppage,penalty,49,20.27,1.204
+20262027,N,3,Opponent,Possession Change,takeaway,48,37.33,1.179
+20262027,N,3,Hitting Team,Goal,goal,43,43.28,1.057
+20262027,N,3,Hitting Team,Possession Change,takeaway,42,46.17,1.032
+20262027,N,3,Opponent,Goal,goal,35,41.03,0.86
+20262027,N,3,Opponent,Stoppage,period-end,19,44.84,0.467
+20262027,N,3,Hitting Team,Stoppage,period-end,16,49.31,0.393
+20262027,N,3,Hitting Team,Other,delayed-penalty,16,32.75,0.393
+20262027,N,3,Opponent,Other,delayed-penalty,16,46.94,0.393
+20262027,N,3,Hitting Team,Other,game-end,2,59.0,0.049
+20262027,N,3,Opponent,Other,game-end,1,22.0,0.025
+20262027,N,4,Hitting Team,Stoppage,faceoff,364,39.87,9.021
+20262027,N,4,Opponent,Stoppage,faceoff,343,42.1,8.501
+20262027,N,4,Opponent,Stoppage,stoppage,318,48.37,7.881
+20262027,N,4,Hitting Team,Stoppage,stoppage,313,48.45,7.757
+20262027,N,4,Opponent,Physical Battle,hit,310,53.86,7.683
+20262027,N,4,Hitting Team,Physical Battle,hit,304,54.53,7.534
+20262027,N,4,Opponent,Shot Attempt,shot-on-goal,302,51.61,7.485
+20262027,N,4,Hitting Team,Shot Attempt,shot-on-goal,297,56.03,7.361
+20262027,N,4,Opponent,Possession Change,giveaway,211,55.83,5.229
+20262027,N,4,Opponent,Shot Attempt,blocked-shot,210,52.38,5.204
+20262027,N,4,Hitting Team,Shot Attempt,blocked-shot,189,52.1,4.684
+20262027,N,4,Opponent,Shot Attempt,missed-shot,179,51.01,4.436
+20262027,N,4,Hitting Team,Possession Change,giveaway,175,56.82,4.337
+20262027,N,4,Hitting Team,Shot Attempt,missed-shot,175,52.91,4.337
+20262027,N,4,Opponent,Stoppage,penalty,65,30.6,1.611
+20262027,N,4,Opponent,Possession Change,takeaway,53,51.06,1.314
+20262027,N,4,Hitting Team,Possession Change,takeaway,52,52.02,1.289
+20262027,N,4,Hitting Team,Stoppage,penalty,50,29.86,1.239
+20262027,N,4,Opponent,Goal,goal,33,51.0,0.818
+20262027,N,4,Hitting Team,Goal,goal,27,46.33,0.669
+20262027,N,4,Opponent,Other,delayed-penalty,19,53.42,0.471
+20262027,N,4,Hitting Team,Stoppage,period-end,17,53.24,0.421
+20262027,N,4,Hitting Team,Other,delayed-penalty,15,57.47,0.372
+20262027,N,4,Opponent,Stoppage,period-end,10,67.8,0.248
+20262027,N,4,Opponent,Other,game-end,3,39.33,0.074
+20262027,N,4,Hitting Team,Other,game-end,1,54.0,0.025
+20262027,O,1,Hitting Team,Physical Battle,hit,1718,13.57,13.368
+20262027,O,1,Hitting Team,Shot Attempt,shot-on-goal,1278,15.77,9.944
+20262027,O,1,Opponent,Possession Change,giveaway,1276,11.01,9.928
+20262027,O,1,Opponent,Physical Battle,hit,1275,16.58,9.921
+20262027,O,1,Opponent,Shot Attempt,shot-on-goal,1027,17.26,7.991
+20262027,O,1,Opponent,Stoppage,stoppage,850,14.69,6.614
+20262027,O,1,Hitting Team,Shot Attempt,blocked-shot,840,14.97,6.536
+20262027,O,1,Hitting Team,Stoppage,stoppage,804,14.6,6.256
+20262027,O,1,Hitting Team,Possession Change,giveaway,762,17.04,5.929
+20262027,O,1,Hitting Team,Shot Attempt,missed-shot,712,16.31,5.54
+20262027,O,1,Opponent,Shot Attempt,missed-shot,546,18.34,4.248
+20262027,O,1,Opponent,Shot Attempt,blocked-shot,533,20.4,4.147
+20262027,O,1,Hitting Team,Possession Change,takeaway,296,12.48,2.303
+20262027,O,1,Opponent,Possession Change,takeaway,197,18.36,1.533
+20262027,O,1,Opponent,Stoppage,faceoff,122,13.78,0.949
+20262027,O,1,Hitting Team,Goal,goal,107,18.5,0.833
+20262027,O,1,Hitting Team,Stoppage,faceoff,101,12.28,0.786
+20262027,O,1,Opponent,Goal,goal,96,18.63,0.747
+20262027,O,1,Hitting Team,Other,delayed-penalty,70,13.51,0.545
+20262027,O,1,Opponent,Other,delayed-penalty,68,15.47,0.529
+20262027,O,1,Hitting Team,Stoppage,period-end,64,19.06,0.498
+20262027,O,1,Opponent,Stoppage,period-end,58,19.79,0.451
+20262027,O,1,Opponent,Stoppage,penalty,20,11.05,0.156
+20262027,O,1,Hitting Team,Stoppage,penalty,18,11.72,0.14
+20262027,O,1,Hitting Team,Other,game-end,8,34.75,0.062
+20262027,O,1,Opponent,Other,game-end,6,21.5,0.047
+20262027,O,2,Hitting Team,Physical Battle,hit,1107,28.19,8.682
+20262027,O,2,Hitting Team,Stoppage,faceoff,1074,16.07,8.423
+20262027,O,2,Opponent,Stoppage,faceoff,1045,16.43,8.195
+20262027,O,2,Opponent,Physical Battle,hit,1034,29.22,8.109
+20262027,O,2,Hitting Team,Shot Attempt,shot-on-goal,1033,28.75,8.101
+20262027,O,2,Opponent,Stoppage,stoppage,980,25.41,7.686
+20262027,O,2,Hitting Team,Stoppage,stoppage,940,25.26,7.372
+20262027,O,2,Opponent,Shot Attempt,shot-on-goal,883,32.32,6.925
+20262027,O,2,Hitting Team,Shot Attempt,blocked-shot,687,29.08,5.388
+20262027,O,2,Hitting Team,Possession Change,giveaway,682,30.34,5.349
+20262027,O,2,Opponent,Possession Change,giveaway,626,28.28,4.909
+20262027,O,2,Hitting Team,Shot Attempt,missed-shot,623,27.89,4.886
+20262027,O,2,Opponent,Shot Attempt,blocked-shot,522,34.02,4.094
+20262027,O,2,Opponent,Shot Attempt,missed-shot,492,33.72,3.859
+20262027,O,2,Opponent,Possession Change,takeaway,185,28.39,1.451
+20262027,O,2,Hitting Team,Possession Change,takeaway,180,30.54,1.412
+20262027,O,2,Hitting Team,Stoppage,penalty,107,15.07,0.839
+20262027,O,2,Hitting Team,Goal,goal,107,31.24,0.839
+20262027,O,2,Opponent,Stoppage,penalty,107,13.38,0.839
+20262027,O,2,Opponent,Goal,goal,106,29.82,0.831
+20262027,O,2,Opponent,Other,delayed-penalty,63,25.89,0.494
+20262027,O,2,Hitting Team,Other,delayed-penalty,56,24.21,0.439
+20262027,O,2,Opponent,Stoppage,period-end,49,29.41,0.384
+20262027,O,2,Hitting Team,Stoppage,period-end,44,31.64,0.345
+20262027,O,2,Hitting Team,Other,game-end,12,22.75,0.094
+20262027,O,2,Opponent,Other,game-end,7,41.29,0.055
+20262027,O,3,Opponent,Stoppage,faceoff,1185,27.53,9.366
+20262027,O,3,Hitting Team,Stoppage,faceoff,1139,26.56,9.003
+20262027,O,3,Opponent,Stoppage,stoppage,1009,36.13,7.975
+20262027,O,3,Hitting Team,Shot Attempt,shot-on-goal,986,40.54,7.793
+20262027,O,3,Hitting Team,Physical Battle,hit,976,41.1,7.714
+20262027,O,3,Hitting Team,Stoppage,stoppage,955,36.41,7.548
+20262027,O,3,Opponent,Physical Battle,hit,936,41.15,7.398
+20262027,O,3,Opponent,Shot Attempt,shot-on-goal,841,41.91,6.647
+20262027,O,3,Hitting Team,Shot Attempt,blocked-shot,685,39.17,5.414
+20262027,O,3,Opponent,Possession Change,giveaway,640,42.8,5.058
+20262027,O,3,Hitting Team,Possession Change,giveaway,612,43.13,4.837
+20262027,O,3,Hitting Team,Shot Attempt,missed-shot,607,40.71,4.798
+20262027,O,3,Opponent,Shot Attempt,blocked-shot,529,41.98,4.181
+20262027,O,3,Opponent,Shot Attempt,missed-shot,485,42.94,3.833
+20262027,O,3,Opponent,Possession Change,takeaway,177,44.56,1.399
+20262027,O,3,Hitting Team,Stoppage,penalty,173,19.82,1.367
+20262027,O,3,Opponent,Stoppage,penalty,164,21.09,1.296
+20262027,O,3,Hitting Team,Possession Change,takeaway,148,46.67,1.17
+20262027,O,3,Hitting Team,Goal,goal,106,40.31,0.838
+20262027,O,3,Opponent,Goal,goal,89,46.54,0.703
+20262027,O,3,Opponent,Other,delayed-penalty,56,41.09,0.443
+20262027,O,3,Hitting Team,Stoppage,period-end,52,39.0,0.411
+20262027,O,3,Hitting Team,Other,delayed-penalty,50,44.34,0.395
+20262027,O,3,Opponent,Stoppage,period-end,36,36.0,0.285
+20262027,O,3,Hitting Team,Other,game-end,8,51.63,0.063
+20262027,O,3,Opponent,Other,game-end,8,44.63,0.063
+20262027,O,4,Hitting Team,Stoppage,faceoff,1110,38.17,8.831
+20262027,O,4,Opponent,Stoppage,faceoff,1105,40.36,8.791
+20262027,O,4,Opponent,Stoppage,stoppage,1002,47.17,7.971
+20262027,O,4,Hitting Team,Stoppage,stoppage,985,46.9,7.836
+20262027,O,4,Hitting Team,Physical Battle,hit,971,52.89,7.725
+20262027,O,4,Hitting Team,Shot Attempt,shot-on-goal,971,51.37,7.725
+20262027,O,4,Opponent,Physical Battle,hit,905,53.71,7.2
+20262027,O,4,Opponent,Shot Attempt,shot-on-goal,886,52.57,7.049
+20262027,O,4,Hitting Team,Shot Attempt,blocked-shot,655,51.88,5.211
+20262027,O,4,Hitting Team,Possession Change,giveaway,602,52.58,4.789
+20262027,O,4,Opponent,Possession Change,giveaway,600,52.03,4.773
+20262027,O,4,Hitting Team,Shot Attempt,missed-shot,572,52.05,4.551
+20262027,O,4,Opponent,Shot Attempt,missed-shot,550,52.76,4.375
+20262027,O,4,Opponent,Shot Attempt,blocked-shot,544,52.43,4.328
+20262027,O,4,Opponent,Stoppage,penalty,184,27.8,1.464
+20262027,O,4,Hitting Team,Stoppage,penalty,174,29.38,1.384
+20262027,O,4,Hitting Team,Possession Change,takeaway,143,51.11,1.138
+20262027,O,4,Opponent,Possession Change,takeaway,138,52.75,1.098
+20262027,O,4,Opponent,Goal,goal,118,57.38,0.939
+20262027,O,4,Hitting Team,Goal,goal,111,53.12,0.883
+20262027,O,4,Hitting Team,Other,delayed-penalty,68,51.13,0.541
+20262027,O,4,Opponent,Other,delayed-penalty,62,53.74,0.493
+20262027,O,4,Opponent,Stoppage,period-end,48,52.94,0.382
+20262027,O,4,Hitting Team,Stoppage,period-end,46,52.63,0.366
+20262027,O,4,Hitting Team,Other,game-end,15,55.2,0.119
+20262027,O,4,Opponent,Other,game-end,5,36.6,0.04
+ALL,D,1,Hitting Team,Goal,goal,1059,19.412499999999998,0.34683216794668154
+ALL,D,1,Hitting Team,Other,delayed-penalty,993,14.23375,0.32521656541176086
+ALL,D,1,Hitting Team,Other,game-end,6,22.17,0.0019650547759018783
+ALL,D,1,Hitting Team,Physical Battle,hit,33332,16.175,10.916534298393568
+ALL,D,1,Hitting Team,Possession Change,giveaway,13640,15.92,4.467224523883603
+ALL,D,1,Hitting Team,Possession Change,takeaway,8994,16.642500000000002,2.9456171090769154
+ALL,D,1,Hitting Team,Shot Attempt,blocked-shot,9629,21.790833333333335,3.1535854061931974
+ALL,D,1,Hitting Team,Shot Attempt,missed-shot,8602,20.875,2.817233530384659
+ALL,D,1,Hitting Team,Shot Attempt,shot-on-goal,21570,19.063333333333333,7.064371919367253
+ALL,D,1,Hitting Team,Stoppage,faceoff,7769,13.914166666666667,2.5444184256636153
+ALL,D,1,Hitting Team,Stoppage,penalty,1822,11.17,0.596721633615537
+ALL,D,1,Hitting Team,Stoppage,period-end,1405,14.771666666666667,0.4601503266903565
+ALL,D,1,Hitting Team,Stoppage,stoppage,13154,14.931666666666667,4.308055087035552
+ALL,D,1,Opponent,Goal,goal,2227,12.771666666666667,0.7293628309889139
+ALL,D,1,Opponent,Other,delayed-penalty,858,15.82375,0.2810028329539686
+ALL,D,1,Opponent,Other,game-end,2,18.0,0.0006550182586339594
+ALL,D,1,Opponent,Physical Battle,hit,35246,14.920833333333334,11.543386771906267
+ALL,D,1,Opponent,Possession Change,giveaway,12915,16.936666666666667,4.229780405128793
+ALL,D,1,Opponent,Possession Change,takeaway,8962,16.174166666666668,2.935136816938772
+ALL,D,1,Opponent,Shot Attempt,blocked-shot,30005,12.236666666666666,9.826911425155977
+ALL,D,1,Opponent,Shot Attempt,missed-shot,24383,12.284166666666666,7.985655100135916
+ALL,D,1,Opponent,Shot Attempt,shot-on-goal,44964,12.735,14.726120490608677
+ALL,D,1,Opponent,Stoppage,faceoff,7845,14.167499999999999,2.569309119491706
+ALL,D,1,Opponent,Stoppage,penalty,1460,11.907499999999999,0.4781633288027904
+ALL,D,1,Opponent,Stoppage,period-end,1468,14.685833333333333,0.48078340183732626
+ALL,D,1,Opponent,Stoppage,stoppage,13025,14.9525,4.265806409353661
+ALL,D,2,Hitting Team,Goal,goal,2157,25.781666666666666,0.7118529959209536
+ALL,D,2,Hitting Team,Other,delayed-penalty,843,26.44375,0.27820680369094297
+ALL,D,2,Hitting Team,Other,game-end,232,21.01,0.07656462450332001
+ALL,D,2,Hitting Team,Physical Battle,hit,26494,30.054166666666664,8.743548110305863
+ALL,D,2,Hitting Team,Possession Change,giveaway,10159,30.405,3.352672501419086
+ALL,D,2,Hitting Team,Possession Change,takeaway,6697,32.9525,2.210143492666957
+ALL,D,2,Hitting Team,Shot Attempt,blocked-shot,11013,34.159166666666664,3.634509524375272
+ALL,D,2,Hitting Team,Shot Attempt,missed-shot,9491,33.25,3.132219186038837
+ALL,D,2,Hitting Team,Shot Attempt,shot-on-goal,22036,31.698333333333334,7.272319248082584
+ALL,D,2,Hitting Team,Stoppage,faceoff,23445,18.393333333333334,7.737317333966971
+ALL,D,2,Hitting Team,Stoppage,penalty,3703,15.43,1.2220638126542842
+ALL,D,2,Hitting Team,Stoppage,period-end,1246,27.5525,0.4112048367721411
+ALL,D,2,Hitting Team,Stoppage,stoppage,22393,21.750833333333333,7.390136364236399
+ALL,D,2,Opponent,Goal,goal,3570,19.9425,1.178171161538157
+ALL,D,2,Opponent,Other,delayed-penalty,680,29.90875,0.22441355457869655
+ALL,D,2,Opponent,Other,game-end,267,17.724999999999998,0.08811532216545878
+ALL,D,2,Opponent,Physical Battle,hit,25970,29.955,8.570617665306985
+ALL,D,2,Opponent,Possession Change,giveaway,10040,31.969166666666666,3.313400129367814
+ALL,D,2,Opponent,Possession Change,takeaway,6489,31.518333333333334,2.1414993465605323
+ALL,D,2,Opponent,Shot Attempt,blocked-shot,18197,27.17,6.0053727245125605
+ALL,D,2,Opponent,Shot Attempt,missed-shot,14912,27.6725,4.921257243937534
+ALL,D,2,Opponent,Shot Attempt,shot-on-goal,32405,26.71083333333333,10.694295935474504
+ALL,D,2,Opponent,Stoppage,faceoff,24321,18.621666666666666,8.026414795453645
+ALL,D,2,Opponent,Stoppage,penalty,3081,17.982499999999998,1.0167914142014178
+ALL,D,2,Opponent,Stoppage,period-end,1218,28.314999999999998,0.40196427864243
+ALL,D,2,Opponent,Stoppage,stoppage,21953,22.075,7.244927593626654
+ALL,D,3,Hitting Team,Goal,goal,2211,38.04083333333333,0.7357125031195408
+ALL,D,3,Hitting Team,Other,delayed-penalty,694,40.345,0.2309292072206971
+ALL,D,3,Hitting Team,Other,failed-shot-attempt,1,7.0,0.00033275101904999585
+ALL,D,3,Hitting Team,Other,game-end,220,34.75833333333333,0.07320522419099908
+ALL,D,3,Hitting Team,Physical Battle,hit,24168,42.855,8.041926628400299
+ALL,D,3,Hitting Team,Possession Change,giveaway,9390,43.126666666666665,3.1245320688794607
+ALL,D,3,Hitting Team,Possession Change,takeaway,6213,44.94833333333333,2.067382081357624
+ALL,D,3,Hitting Team,Shot Attempt,blocked-shot,11468,45.68166666666667,3.8159886864653525
+ALL,D,3,Hitting Team,Shot Attempt,missed-shot,9615,45.1275,3.19940104816571
+ALL,D,3,Hitting Team,Shot Attempt,shot-on-goal,22159,43.70916666666667,7.373429831128858
+ALL,D,3,Hitting Team,Stoppage,faceoff,29160,26.7975,9.703019715497879
+ALL,D,3,Hitting Team,Stoppage,penalty,4158,24.03333333333333,1.383578737209883
+ALL,D,3,Hitting Team,Stoppage,period-end,1239,41.53,0.41227851260294485
+ALL,D,3,Hitting Team,Stoppage,stoppage,23907,32.278333333333336,7.95507861242825
+ALL,D,3,Opponent,Goal,goal,3059,32.35583333333333,1.0178853672739372
+ALL,D,3,Opponent,Other,delayed-penalty,622,42.43875,0.2069711338490974
+ALL,D,3,Opponent,Other,game-end,215,30.93166666666667,0.0715414690957491
+ALL,D,3,Opponent,Physical Battle,hit,23088,42.803333333333335,7.682555527826304
+ALL,D,3,Opponent,Possession Change,giveaway,9443,43.99333333333333,3.142167872889111
+ALL,D,3,Opponent,Possession Change,takeaway,5945,44.62083333333334,1.9782048082522252
+ALL,D,3,Opponent,Shot Attempt,blocked-shot,15490,40.152499999999996,5.154313285084436
+ALL,D,3,Opponent,Shot Attempt,missed-shot,12510,40.88666666666666,4.162715248315449
+ALL,D,3,Opponent,Shot Attempt,shot-on-goal,27785,39.87416666666667,9.245487064304134
+ALL,D,3,Opponent,Stoppage,faceoff,29246,27.026666666666667,9.731636303136177
+ALL,D,3,Opponent,Stoppage,penalty,3899,25.745833333333334,1.2973962232759337
+ALL,D,3,Opponent,Stoppage,period-end,1304,40.19,0.4339073288411946
+ALL,D,3,Opponent,Stoppage,stoppage,23316,32.60333333333333,7.758422760169703
+ALL,D,4,Hitting Team,Goal,goal,2246,48.195,0.7536988627402289
+ALL,D,4,Hitting Team,Other,delayed-penalty,638,52.5775,0.214096115061561
+ALL,D,4,Hitting Team,Other,failed-shot-attempt,1,9.0,0.0003355738480588731
+ALL,D,4,Hitting Team,Other,game-end,228,48.67250000000001,0.07651083735742306
+ALL,D,4,Hitting Team,Physical Battle,hit,24264,53.531666666666666,8.142363849300496
+ALL,D,4,Hitting Team,Possession Change,giveaway,9798,53.12916666666666,3.287952563280838
+ALL,D,4,Hitting Team,Possession Change,takeaway,6434,55.2075,2.159082138410789
+ALL,D,4,Hitting Team,Shot Attempt,blocked-shot,12515,54.439166666666665,4.199706708456796
+ALL,D,4,Hitting Team,Shot Attempt,missed-shot,10497,54.55916666666667,3.5225186830739905
+ALL,D,4,Hitting Team,Shot Attempt,shot-on-goal,23576,53.580000000000005,7.911489041835992
+ALL,D,4,Hitting Team,Stoppage,faceoff,26727,40.1725,8.9688822370695
+ALL,D,4,Hitting Team,Stoppage,penalty,4126,34.428333333333335,1.3845776970909103
+ALL,D,4,Hitting Team,Stoppage,period-end,1241,51.48,0.41644714544106143
+ALL,D,4,Hitting Team,Stoppage,stoppage,22498,44.635,7.549740433628527
+ALL,D,4,Opponent,Goal,goal,2833,45.4675,0.9506807115507875
+ALL,D,4,Opponent,Other,delayed-penalty,632,53.415,0.2120826719732078
+ALL,D,4,Opponent,Other,game-end,250,45.9925,0.08389346201471827
+ALL,D,4,Opponent,Physical Battle,hit,23653,53.605,7.937328228136526
+ALL,D,4,Opponent,Possession Change,giveaway,9557,54.428333333333335,3.20707926589865
+ALL,D,4,Opponent,Possession Change,takeaway,6101,54.410833333333336,2.0473360470071844
+ALL,D,4,Opponent,Shot Attempt,blocked-shot,15868,49.79916666666667,5.3248858209981975
+ALL,D,4,Opponent,Shot Attempt,missed-shot,12842,50.6225,4.309439356772049
+ALL,D,4,Opponent,Shot Attempt,shot-on-goal,27376,50.120000000000005,9.186669664459709
+ALL,D,4,Opponent,Stoppage,faceoff,26916,40.137499999999996,9.032305694352628
+ALL,D,4,Opponent,Stoppage,penalty,3979,36.14083333333333,1.335248341426256
+ALL,D,4,Opponent,Stoppage,period-end,1240,52.479166666666664,0.4161115715930026
+ALL,D,4,Opponent,Stoppage,stoppage,21961,44.90416666666667,7.369537277220911
+ALL,N,1,Hitting Team,Goal,goal,348,17.55,0.3999770128153554
+ALL,N,1,Hitting Team,Other,delayed-penalty,224,15.76875,0.25745646801907934
+ALL,N,1,Hitting Team,Other,game-end,1,15.0,0.0011493592322280328
+ALL,N,1,Hitting Team,Physical Battle,hit,10309,17.129166666666666,11.84874432503879
+ALL,N,1,Hitting Team,Possession Change,giveaway,4451,16.515833333333333,5.115797942646974
+ALL,N,1,Hitting Team,Possession Change,takeaway,2405,18.24,2.764208953508419
+ALL,N,1,Hitting Team,Shot Attempt,blocked-shot,3795,20.13,4.361818286305385
+ALL,N,1,Hitting Team,Shot Attempt,missed-shot,3313,19.221666666666668,3.807827136371473
+ALL,N,1,Hitting Team,Shot Attempt,shot-on-goal,7650,18.150000000000002,8.792598126544451
+ALL,N,1,Hitting Team,Stoppage,faceoff,2584,13.725833333333334,2.969944256077237
+ALL,N,1,Hitting Team,Stoppage,penalty,496,13.030833333333334,0.5700821791851043
+ALL,N,1,Hitting Team,Stoppage,period-end,475,14.5875,0.5459456353083156
+ALL,N,1,Hitting Team,Stoppage,stoppage,4808,12.950000000000001,5.526119188552382
+ALL,N,1,Opponent,Goal,goal,436,17.609166666666667,0.5011206252514223
+ALL,N,1,Opponent,Other,delayed-penalty,305,15.370000000000001,0.35055456582955
+ALL,N,1,Opponent,Other,game-end,3,26.33,0.0034480776966840983
+ALL,N,1,Opponent,Physical Battle,hit,12472,14.614166666666668,14.334808344348026
+ALL,N,1,Opponent,Possession Change,giveaway,3787,18.020833333333332,4.352623412447561
+ALL,N,1,Opponent,Possession Change,takeaway,2697,17.14,3.0998218493190044
+ALL,N,1,Opponent,Shot Attempt,blocked-shot,4746,17.31,5.454858916154244
+ALL,N,1,Opponent,Shot Attempt,missed-shot,4093,16.865833333333335,4.704327337509338
+ALL,N,1,Opponent,Shot Attempt,shot-on-goal,8813,15.498333333333333,10.129302913625654
+ALL,N,1,Opponent,Stoppage,faceoff,2604,13.716666666666667,2.9929314407217977
+ALL,N,1,Opponent,Stoppage,penalty,494,10.5725,0.5677834607206482
+ALL,N,1,Opponent,Stoppage,period-end,510,15.805,0.5861732084362967
+ALL,N,1,Opponent,Stoppage,stoppage,5186,12.724166666666667,5.960576978334578
+ALL,N,2,Hitting Team,Goal,goal,621,25.1925,0.7205513784461153
+ALL,N,2,Hitting Team,Other,delayed-penalty,203,31.5625,0.2355425601039636
+ALL,N,2,Hitting Team,Other,game-end,79,20.625,0.09166434605031096
+ALL,N,2,Hitting Team,Physical Battle,hit,7803,30.739166666666666,9.05388471177945
+ALL,N,2,Hitting Team,Possession Change,giveaway,2916,31.623333333333335,3.3834586466165413
+ALL,N,2,Hitting Team,Possession Change,takeaway,1791,33.99,2.078111946532999
+ALL,N,2,Hitting Team,Shot Attempt,blocked-shot,3670,32.780833333333334,4.258331012716978
+ALL,N,2,Hitting Team,Shot Attempt,missed-shot,2951,32.8325,3.4240694328413626
+ALL,N,2,Hitting Team,Shot Attempt,shot-on-goal,6947,30.81833333333333,8.060660911538104
+ALL,N,2,Hitting Team,Stoppage,faceoff,7660,16.970833333333335,8.887960642346608
+ALL,N,2,Hitting Team,Stoppage,penalty,970,15.941666666666668,1.1254989325164764
+ALL,N,2,Hitting Team,Stoppage,period-end,324,29.879166666666666,0.37593984962406013
+ALL,N,2,Hitting Team,Stoppage,stoppage,6354,22.195833333333336,7.372598162071846
+ALL,N,2,Opponent,Goal,goal,741,24.544166666666666,0.8597883597883598
+ALL,N,2,Opponent,Other,delayed-penalty,202,28.9475,0.23438225192611156
+ALL,N,2,Opponent,Other,game-end,71,21.316363636363636,0.08238188062749466
+ALL,N,2,Opponent,Physical Battle,hit,7788,30.215,9.036480089111668
+ALL,N,2,Opponent,Possession Change,giveaway,2924,33.265,3.3927411120393574
+ALL,N,2,Opponent,Possession Change,takeaway,1630,33.718333333333334,1.891302329898821
+ALL,N,2,Opponent,Shot Attempt,blocked-shot,4095,30.888333333333335,4.751461988304094
+ALL,N,2,Opponent,Shot Attempt,missed-shot,3391,30.4975,3.934605031096259
+ALL,N,2,Opponent,Shot Attempt,shot-on-goal,7319,29.8475,8.492295553699062
+ALL,N,2,Opponent,Stoppage,faceoff,7620,17.221666666666668,8.841548315232526
+ALL,N,2,Opponent,Stoppage,penalty,1070,16.25583333333333,1.24152975030168
+ALL,N,2,Opponent,Stoppage,period-end,346,28.339166666666667,0.40146662953680495
+ALL,N,2,Opponent,Stoppage,stoppage,6698,22.28333333333333,7.771744175252946
+ALL,N,3,Hitting Team,Goal,goal,627,38.315,0.7335134945425192
+ALL,N,3,Hitting Team,Other,delayed-penalty,208,40.975,0.24333462019911326
+ALL,N,3,Hitting Team,Other,game-end,50,36.57833333333333,0.0584938990863253
+ALL,N,3,Hitting Team,Physical Battle,hit,7340,42.02916666666667,8.586904385872554
+ALL,N,3,Hitting Team,Possession Change,giveaway,2867,43.4675,3.354040173609892
+ALL,N,3,Hitting Team,Possession Change,takeaway,1690,45.336666666666666,1.9770937891177949
+ALL,N,3,Hitting Team,Shot Attempt,blocked-shot,3769,43.5225,4.4092701131272
+ALL,N,3,Hitting Team,Shot Attempt,missed-shot,3186,43.20666666666667,3.727231249780648
+ALL,N,3,Hitting Team,Shot Attempt,shot-on-goal,6742,42.468333333333334,7.887317352800102
+ALL,N,3,Hitting Team,Stoppage,faceoff,8084,28.379166666666666,9.457293604277075
+ALL,N,3,Hitting Team,Stoppage,penalty,1121,24.706666666666667,1.311433217515413
+ALL,N,3,Hitting Team,Stoppage,period-end,365,40.19166666666667,0.42700546333017464
+ALL,N,3,Hitting Team,Stoppage,stoppage,6340,33.18833333333333,7.417026404146047
+ALL,N,3,Opponent,Goal,goal,732,34.895,0.8563506826238023
+ALL,N,3,Opponent,Other,delayed-penalty,195,43.19125,0.22812620643666864
+ALL,N,3,Opponent,Other,game-end,50,35.98583333333333,0.0584938990863253
+ALL,N,3,Opponent,Physical Battle,hit,7295,42.3525,8.534259876694861
+ALL,N,3,Opponent,Possession Change,giveaway,2756,43.655833333333334,3.22418371763825
+ALL,N,3,Opponent,Possession Change,takeaway,1635,43.805,1.912750500122837
+ALL,N,3,Opponent,Shot Attempt,blocked-shot,4053,42.06666666666667,4.741515459937529
+ALL,N,3,Opponent,Shot Attempt,missed-shot,3242,41.58416666666667,3.792744416757332
+ALL,N,3,Opponent,Shot Attempt,shot-on-goal,7039,41.9825,8.234771113372876
+ALL,N,3,Opponent,Stoppage,faceoff,7863,28.746666666666666,9.198750570315516
+ALL,N,3,Opponent,Stoppage,penalty,1223,23.962500000000002,1.4307607716515167
+ALL,N,3,Opponent,Stoppage,period-end,352,40.7825,0.41179704956773006
+ALL,N,3,Opponent,Stoppage,stoppage,6655,33.615,7.785537968389897
+ALL,N,4,Hitting Team,Goal,goal,640,46.68666666666667,0.7549128311590272
+ALL,N,4,Hitting Team,Other,delayed-penalty,192,55.20375,0.22647384934770814
+ALL,N,4,Hitting Team,Other,game-end,47,39.649166666666666,0.05543891103824106
+ALL,N,4,Hitting Team,Physical Battle,hit,7143,52.86833333333333,8.425534926513954
+ALL,N,4,Hitting Team,Possession Change,giveaway,2821,54.4725,3.327514213593149
+ALL,N,4,Hitting Team,Possession Change,takeaway,1793,55.38166666666667,2.114935478543962
+ALL,N,4,Hitting Team,Shot Attempt,blocked-shot,4028,52.703333333333326,4.7512326311071265
+ALL,N,4,Hitting Team,Shot Attempt,missed-shot,3330,52.564166666666665,3.927905824624313
+ALL,N,4,Hitting Team,Shot Attempt,shot-on-goal,7199,53.237500000000004,8.49158979924037
+ALL,N,4,Hitting Team,Stoppage,faceoff,7377,40.9325,8.701549930406474
+ALL,N,4,Hitting Team,Stoppage,penalty,1205,34.90833333333333,1.4213593149166057
+ALL,N,4,Hitting Team,Stoppage,period-end,326,51.2825,0.38453372337162944
+ALL,N,4,Hitting Team,Stoppage,stoppage,6054,45.33416666666667,7.141003562244921
+ALL,N,4,Opponent,Goal,goal,676,46.8475,0.7973766779117224
+ALL,N,4,Opponent,Other,delayed-penalty,194,56.515,0.2288329519450801
+ALL,N,4,Opponent,Other,game-end,67,43.035833333333336,0.07902993701196065
+ALL,N,4,Opponent,Physical Battle,hit,7059,53.4775,8.326452617424332
+ALL,N,4,Opponent,Possession Change,giveaway,2924,53.7125,3.449007997357805
+ALL,N,4,Opponent,Possession Change,takeaway,1664,54.517500000000005,1.9627733610134706
+ALL,N,4,Opponent,Shot Attempt,blocked-shot,4053,51.145833333333336,4.780721413574277
+ALL,N,4,Opponent,Shot Attempt,missed-shot,3397,51.25833333333333,4.0069357616362735
+ALL,N,4,Opponent,Shot Attempt,shot-on-goal,6992,51.85999999999999,8.24742268041237
+ALL,N,4,Opponent,Stoppage,faceoff,7483,41.03416666666667,8.826582368067188
+ALL,N,4,Opponent,Stoppage,penalty,1201,33.873333333333335,1.4166411097218619
+ALL,N,4,Opponent,Stoppage,period-end,352,52.784166666666664,0.41520205713746494
+ALL,N,4,Opponent,Stoppage,stoppage,6561,45.92583333333334,7.739036070678713
+ALL,O,1,Hitting Team,Goal,goal,1489,15.739166666666668,0.4996040746755426
+ALL,O,1,Hitting Team,Other,delayed-penalty,863,15.93625,0.2895623347515065
+ALL,O,1,Hitting Team,Other,game-end,8,34.75,0.0026842394878471058
+ALL,O,1,Hitting Team,Physical Battle,hit,40667,14.438333333333333,13.644995906534781
+ALL,O,1,Hitting Team,Possession Change,giveaway,12149,18.05666666666667,4.076353192231811
+ALL,O,1,Hitting Team,Possession Change,takeaway,9668,14.281666666666666,3.2439034210632274
+ALL,O,1,Hitting Team,Shot Attempt,blocked-shot,20213,14.3075,6.782066595981694
+ALL,O,1,Hitting Team,Shot Attempt,missed-shot,17017,14.185,5.709712920586775
+ALL,O,1,Hitting Team,Shot Attempt,shot-on-goal,33174,14.740833333333333,11.130870096229986
+ALL,O,1,Hitting Team,Stoppage,faceoff,8413,13.378333333333332,2.8228133514072122
+ALL,O,1,Hitting Team,Stoppage,penalty,1527,12.4425,0.5123542122428163
+ALL,O,1,Hitting Team,Stoppage,period-end,1519,13.54,0.5096699727549692
+ALL,O,1,Hitting Team,Stoppage,stoppage,14469,13.239166666666668,4.8547826437074715
+ALL,O,1,Opponent,Goal,goal,1321,15.157499999999999,0.4432350454307533
+ALL,O,1,Opponent,Other,delayed-penalty,886,14.8175,0.2972795232790669
+ALL,O,1,Opponent,Other,game-end,7,36.25,0.0023487095518662173
+ALL,O,1,Opponent,Other,period-start,1,0.0,0.0003355299359808882
+ALL,O,1,Opponent,Physical Battle,hit,32987,16.5475,11.068125998201559
+ALL,O,1,Opponent,Possession Change,giveaway,16539,13.71,5.54932961118791
+ALL,O,1,Opponent,Possession Change,takeaway,7589,18.499166666666667,2.5463366841589608
+ALL,O,1,Opponent,Shot Attempt,blocked-shot,12730,18.840833333333332,4.271296085036707
+ALL,O,1,Opponent,Shot Attempt,missed-shot,11180,18.12,3.75122468426633
+ALL,O,1,Opponent,Shot Attempt,shot-on-goal,26280,16.760833333333334,8.817726717577742
+ALL,O,1,Opponent,Stoppage,faceoff,8179,13.680833333333334,2.7442993463876846
+ALL,O,1,Opponent,Stoppage,penalty,1606,11.4775,0.5388610771853064
+ALL,O,1,Opponent,Stoppage,period-end,1644,13.731666666666667,0.5516112147525802
+ALL,O,1,Opponent,Stoppage,stoppage,15911,13.336666666666666,5.338616811391912
+ALL,O,2,Hitting Team,Goal,goal,2713,21.709166666666665,0.9182633889436079
+ALL,O,2,Hitting Team,Other,delayed-penalty,742,27.82375,0.25114317530267494
+ALL,O,2,Hitting Team,Other,game-end,270,18.088333333333335,0.09138633063574425
+ALL,O,2,Hitting Team,Physical Battle,hit,27208,29.287499999999998,9.209034384953071
+ALL,O,2,Hitting Team,Possession Change,giveaway,10039,31.727500000000003,3.3978791601934684
+ALL,O,2,Hitting Team,Possession Change,takeaway,6053,32.0,2.0487461456968883
+ALL,O,2,Hitting Team,Shot Attempt,blocked-shot,15247,28.4725,5.160619937789602
+ALL,O,2,Hitting Team,Shot Attempt,missed-shot,12593,28.324166666666667,4.26232615442936
+ALL,O,2,Hitting Team,Shot Attempt,shot-on-goal,27383,27.89916666666667,9.268266265920683
+ALL,O,2,Hitting Team,Stoppage,faceoff,25047,17.209166666666665,8.477605271975875
+ALL,O,2,Hitting Team,Stoppage,penalty,3183,17.260833333333334,1.0773432978280515
+ALL,O,2,Hitting Team,Stoppage,period-end,1143,27.33,0.38686879969131727
+ALL,O,2,Hitting Team,Stoppage,stoppage,21042,21.570000000000004,7.122041367545667
+ALL,O,2,Opponent,Goal,goal,2227,23.829166666666666,0.7537679937992682
+ALL,O,2,Opponent,Other,delayed-penalty,807,27.1525,0.2731435882335022
+ALL,O,2,Opponent,Other,failed-shot-attempt,1,13.0,0.0003384678912434972
+ALL,O,2,Opponent,Other,game-end,247,20.514166666666668,0.0836015691371438
+ALL,O,2,Opponent,Physical Battle,hit,25937,29.845,8.778841695182587
+ALL,O,2,Opponent,Possession Change,giveaway,10155,30.673333333333332,3.437141435577714
+ALL,O,2,Opponent,Possession Change,takeaway,6035,32.321666666666665,2.0426537236545057
+ALL,O,2,Opponent,Shot Attempt,blocked-shot,11917,31.7925,4.033521859948756
+ALL,O,2,Opponent,Shot Attempt,missed-shot,10454,31.875833333333333,3.53834333505952
+ALL,O,2,Opponent,Shot Attempt,shot-on-goal,22857,30.5725,7.736360590152615
+ALL,O,2,Opponent,Stoppage,faceoff,24649,17.3425,8.342895051260962
+ALL,O,2,Opponent,Stoppage,penalty,3291,16.194166666666668,1.1138978300823492
+ALL,O,2,Opponent,Stoppage,period-end,1270,28.28,0.42985422187924144
+ALL,O,2,Opponent,Stoppage,stoppage,22939,21.721666666666664,7.764114957234582
+ALL,O,3,Hitting Team,Goal,goal,2548,33.483333333333334,0.8699689979650647
+ALL,O,3,Hitting Team,Other,delayed-penalty,669,41.35625,0.22841807678125126
+ALL,O,3,Hitting Team,Other,game-end,168,35.91833333333333,0.05736059327242184
+ALL,O,3,Hitting Team,Physical Battle,hit,24986,41.32333333333333,8.531022520861502
+ALL,O,3,Hitting Team,Possession Change,giveaway,9707,43.41916666666666,3.314281421996422
+ALL,O,3,Hitting Team,Possession Change,takeaway,5712,44.20249999999999,1.9502601712623426
+ALL,O,3,Hitting Team,Shot Attempt,blocked-shot,14625,39.4975,4.993444503626009
+ALL,O,3,Hitting Team,Shot Attempt,missed-shot,11890,40.350833333333334,4.059627702435094
+ALL,O,3,Hitting Team,Shot Attempt,shot-on-goal,25373,39.71,8.66315674464976
+ALL,O,3,Hitting Team,Stoppage,faceoff,27425,27.33583333333333,9.363775419620055
+ALL,O,3,Hitting Team,Stoppage,penalty,3816,26.0625,1.3029049043307248
+ALL,O,3,Hitting Team,Stoppage,period-end,1139,38.079166666666666,0.3888911651029076
+ALL,O,3,Hitting Team,Stoppage,stoppage,21265,32.7075,7.26055366629792
+ALL,O,3,Opponent,Goal,goal,2253,36.564166666666665,0.7692465276355145
+ALL,O,3,Opponent,Other,delayed-penalty,734,40.60625,0.25061116346403356
+ALL,O,3,Opponent,Other,game-end,170,36.15916666666667,0.058043457478045915
+ALL,O,3,Opponent,Physical Battle,hit,23839,41.8725,8.139399898936098
+ALL,O,3,Opponent,Possession Change,giveaway,9557,42.47666666666667,3.263066606574617
+ALL,O,3,Opponent,Possession Change,takeaway,5830,44.27666666666667,1.9905491593941629
+ALL,O,3,Opponent,Shot Attempt,blocked-shot,12207,43.10583333333333,4.167861679026509
+ALL,O,3,Opponent,Shot Attempt,missed-shot,10345,42.778333333333336,3.5321151035905003
+ALL,O,3,Opponent,Shot Attempt,shot-on-goal,22667,42.1625,7.7392414744403935
+ALL,O,3,Opponent,Stoppage,faceoff,27268,27.378333333333334,9.310170579478564
+ALL,O,3,Opponent,Stoppage,penalty,3933,24.724166666666665,1.342852460359733
+ALL,O,3,Opponent,Stoppage,period-end,1179,39.895833333333336,0.402548449215389
+ALL,O,3,Opponent,Stoppage,stoppage,23579,32.31666666666667,8.050627552204968
+ALL,O,4,Hitting Team,Goal,goal,2454,45.00416666666666,0.8444510208084569
+ALL,O,4,Hitting Team,Other,delayed-penalty,664,51.59875,0.2284904147582785
+ALL,O,4,Hitting Team,Other,game-end,184,40.69083333333334,0.06331662095711331
+ALL,O,4,Hitting Team,Physical Battle,hit,24200,52.2825,8.327512104142077
+ALL,O,4,Hitting Team,Possession Change,giveaway,9929,53.26916666666667,3.416688747191185
+ALL,O,4,Hitting Team,Possession Change,takeaway,5857,53.365,2.015464396444634
+ALL,O,4,Hitting Team,Shot Attempt,blocked-shot,14579,50.471666666666664,5.016809874639973
+ALL,O,4,Hitting Team,Shot Attempt,missed-shot,12069,50.67249999999999,4.153088577888046
+ALL,O,4,Hitting Team,Shot Attempt,shot-on-goal,25628,50.92166666666666,8.818904140700544
+ALL,O,4,Hitting Team,Stoppage,faceoff,25908,39.39833333333333,8.915255520417888
+ALL,O,4,Hitting Team,Stoppage,penalty,3866,35.39666666666667,1.3303372642402178
+ALL,O,4,Hitting Team,Stoppage,period-end,1184,52.182500000000005,0.40742869137620735
+ALL,O,4,Hitting Team,Stoppage,stoppage,20492,44.48833333333334,7.051544547028075
+ALL,O,4,Opponent,Goal,goal,2347,47.95249999999999,0.8076310292736139
+ALL,O,4,Opponent,Other,delayed-penalty,735,53.4175,0.25292237175803417
+ALL,O,4,Opponent,Other,game-end,171,44.72833333333333,0.058843164041665084
+ALL,O,4,Opponent,Physical Battle,hit,23410,52.54416666666666,8.055663568510992
+ALL,O,4,Opponent,Possession Change,giveaway,9666,52.7725,3.3261872726709636
+ALL,O,4,Opponent,Possession Change,takeaway,5990,54.69,2.061231301810374
+ALL,O,4,Opponent,Shot Attempt,blocked-shot,12987,52.66583333333333,4.468983458532775
+ALL,O,4,Opponent,Shot Attempt,missed-shot,11010,52.094166666666666,3.7886738953142265
+ALL,O,4,Opponent,Shot Attempt,shot-on-goal,23553,52.4125,8.104871594580922
+ALL,O,4,Opponent,Stoppage,faceoff,25746,40.19833333333333,8.859509365009997
+ALL,O,4,Opponent,Stoppage,penalty,3993,34.60916666666667,1.3740394971834426
+ALL,O,4,Opponent,Stoppage,period-end,1183,50.06916666666666,0.40708457930578834
+ALL,O,4,Opponent,Stoppage,stoppage,22798,44.52916666666667,7.845066981414507
