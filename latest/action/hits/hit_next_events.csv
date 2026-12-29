@@ -430,8 +430,8 @@ season,zoneCode,next_category,next_owner_rel,event_count,avg_delta_sec,median_de
 20262027,O,Stoppage,Hitting Team,977,14.82,10.0,7.6
 20262027,O,Goal,Hitting Team,107,18.5,15.0,0.83
 20262027,O,Goal,Opponent,96,18.63,13.5,0.75
-20262027,O,Penalty,Hitting Team,88,13.15,9.0,0.68
 20262027,O,Penalty,Opponent,88,14.47,12.0,0.68
+20262027,O,Penalty,Hitting Team,88,13.15,9.0,0.68
 ALL,D,Goal,Hitting Team,1059,19.412499999999998,14.333333333333334,0.34683216794668154
 ALL,D,Goal,Opponent,2227,12.771666666666667,7.791666666666667,0.7293628309889139
 ALL,D,Penalty,Hitting Team,2815,12.5475,7.916666666666667,0.9219381990272979
