@@ -174,10 +174,13 @@ def main(argv=None):
     ap.add_argument("--seasons", type=int, nargs="+", default=[2023, 2024, 2025, 2026])
     ap.add_argument("--calibration", action="store_true")
     ap.add_argument("--no-card", action="store_true", help="don't write model_card.json")
+    ap.add_argument("--projected-starters", action="store_true",
+                    help="goalie features from projected starters for every game (no look-ahead at who started)")
     args = ap.parse_args(argv)
 
     df = build_features(load_games())
-    df = add_shot_goalie_features(df, load_player_box(BOX), team_xg=load_team_xg(BOX))
+    df = add_shot_goalie_features(df, load_player_box(BOX), team_xg=load_team_xg(BOX),
+                                  project_all=args.projected_starters)
     full = FEATURES + STAT_FEATURES
     withxg = full + XG_FEATURES
     totf = full + TOTALS_EXTRA
@@ -259,7 +262,9 @@ def main(argv=None):
         print("\n== Totals vs the market's O/U line: P(over) log loss (lower is better) ==")
         print(pd.DataFrame(totals).round(4).to_string(index=False))
 
-    card = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "seasons": args.seasons}
+    card = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "seasons": args.seasons,
+            "data_as_of": pd.to_datetime(df["game_date"], utc=True).max().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "starters": "projected" if args.projected_starters else "actual"}
     if stack:
         allm = pd.concat(stack)
         info = market_information_test(allm)
