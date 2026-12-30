@@ -7,7 +7,8 @@ disagreements with the market have historically been mostly noise. A side qualif
   * EV = p_blend * decimal_price - 1 >= min_ev (after the bookmaker's margin, which is in the price),
   * the raw model is not 8+ points away from the market (those gaps usually mean missing news),
   * both starting goalies are Confirmed (Daily Faceoff or ESPN) or entered manually,
-  * the game has not started.
+  * the game has not started,
+  * the run's data passed src/health.py (fresh box data, NHL schedule, a model card, no kill switch).
 
 Most slates produce no qualifying side. That is the expected result for a model with no proven edge:
 with a 10% model weight the blend moves the fair price by about a tenth of the model's disagreement,
@@ -25,6 +26,7 @@ from .evaluate import american_to_decimal
 MIN_EV = 0.02
 FLAG_GAP = 0.08
 CONFIRMED = ("Confirmed", "manual")
+CLOSED = ("game already final", "game already started")  # statuses left out of picks and callouts alike
 
 # ── Callouts: favorites and value ────────────────────────────────────────────────────────────────
 # Tags describing each side, separate from the bet screen above: a tag never makes a side a pick.
@@ -89,7 +91,7 @@ def callouts(c: pd.DataFrame, n: int = 3) -> dict:
     favorites: tag favorite or fav_value, by win prob. value: tag value or fav_value, by model edge (a side
     tagged fav_value appears in both). avoid / news: everything with that tag.
     """
-    live = c.loc[~c["status"].eq("game already final")] if len(c) else c
+    live = c.loc[~c["status"].isin(CLOSED)] if len(c) else c
     out = {}
     for market in ("Moneyline", "Total"):
         m = live.loc[live["market"].eq(market)] if len(live) else live
@@ -119,15 +121,17 @@ def candidates(slate: pd.DataFrame, w_ml: float, w_tot: float, min_ev: float = M
 
     slate needs: game_pk, home_team, away_team, pred_home_win_prob, market_home, dk_home, dk_away and,
     for totals, ou_line, p_over_market, p_over_model, over_odds, under_odds. Optional: already_final,
-    goalie_source_home/away.
+    started (puck has dropped; the captured price is gone), goalie_source_home/away.
     """
     out = []
     for _, r in slate.iterrows():
         matchup = f"{r['away_team']} @ {r['home_team']}"
         final = bool(r.get("already_final", False)) if pd.notna(r.get("already_final", False)) else False
+        started = bool(r.get("started", False)) if pd.notna(r.get("started", False)) else False
         srcs = [str(r.get(f"goalie_source_{s}", "") or "") for s in ("home", "away")]
         has_src = any(f"goalie_source_{s}" in r for s in ("home", "away"))
         unconfirmed = has_src and any(s not in CONFIRMED for s in srcs)
+        blocked = bool(r.get("picks_blocked", False)) if pd.notna(r.get("picks_blocked", False)) else False
 
         def add(market, pick, price, p_fair, p_model, w):
             dec = float(american_to_decimal(price))
@@ -136,6 +140,10 @@ def candidates(slate: pd.DataFrame, w_ml: float, w_tot: float, min_ev: float = M
             gap = p_model - p_fair
             if final:
                 status = "game already final"
+            elif started:
+                status = "game already started"
+            elif blocked:
+                status = "picks paused: data problem (see the banner)"
             elif abs(gap) >= flag_gap:
                 status = f"model {100 * abs(gap):.0f} pts off the market: check news, not a bet"
             elif unconfirmed:

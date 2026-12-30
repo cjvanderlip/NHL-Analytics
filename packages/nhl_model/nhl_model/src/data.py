@@ -1,6 +1,7 @@
-﻿import requests
+import requests
 import logging
 from .http import get_session
+import numpy as np
 import pandas as pd
 from datetime import datetime
 from typing import Optional
@@ -18,7 +19,7 @@ def fetch_schedule(start_date: str, end_date: str) -> pd.DataFrame:
         data = fetch_schedule_nhle(start_date, end_date)
         if data is None:
             logging.warning("NHLe schedule unavailable; falling back to ESPN")
-            return fetch_schedule_espn(start_date, end_date)
+            return _espn_fallback(start_date, end_date)
         rows = []
         for date_block in data.get("dates", []):
             for game in date_block.get("games", []):
@@ -50,11 +51,19 @@ def fetch_schedule(start_date: str, end_date: str) -> pd.DataFrame:
         df = pd.DataFrame(rows)
         if df.empty:
             # NHLe reachable but returned nothing usable -> try ESPN rather than silently training on nothing
-            return fetch_schedule_espn(start_date, end_date)
-        return df
+            logging.warning("NHLe schedule empty; falling back to ESPN")
+            return _espn_fallback(start_date, end_date)
+        return df.assign(schedule_source="nhle")
     except Exception:
         # Fall back to ESPN scoreboard API if NHL API fails
-        return fetch_schedule_espn(start_date, end_date)
+        logging.exception("NHLe schedule failed; falling back to ESPN")
+        return _espn_fallback(start_date, end_date)
+
+
+def _espn_fallback(start_date: str, end_date: str) -> pd.DataFrame:
+    """ESPN schedule, tagged so src/health.py pauses picks: ESPN event ids match no box stats or NHL odds."""
+    df = fetch_schedule_espn(start_date, end_date)
+    return df.assign(schedule_source="espn") if len(df) else df
 
 
 def fetch_schedule_espn(start_date: str, end_date: str) -> pd.DataFrame:
@@ -168,7 +177,11 @@ def combine_history(box_games: pd.DataFrame, api_games: pd.DataFrame) -> pd.Data
     api["game_date"] = pd.to_datetime(api["game_date"], utc=True)
     hist = box_games[~box_games["game_pk"].isin(api["game_pk"])]
     df = pd.concat([hist, api], ignore_index=True)
-    df["season"] = infer_season(df["game_date"])
+    # NHL game ids carry the season (2019030111 -> 2019), which is right for the Aug-Sep 2020 bubble playoffs
+    # where the calendar rule says 2020. The calendar rule is only for ids that aren't NHL ids (ESPN fallback).
+    pk = pd.to_numeric(df["game_pk"], errors="coerce")
+    nhl_id = pk.between(1_990_000_000, 2_200_000_000) & (pk // 10000 % 100).isin([1, 2, 3, 4])
+    df["season"] = np.where(nhl_id, pk // 1_000_000, infer_season(df["game_date"])).astype(int)
     if "game_type" in df:
         df["game_type"] = df["game_type"].fillna(df["game_pk"].astype("int64") // 10000 % 100)
     return df.drop_duplicates("game_pk", keep="last")

@@ -77,8 +77,12 @@ def _gsaa(prior_saves, prior_sa):
 
 def add_shot_goalie_features(df: pd.DataFrame, players: pd.DataFrame,
                              starters: Optional[Dict[int, Tuple[int, int]]] = None,
-                             team_xg: Optional[pd.DataFrame] = None) -> pd.DataFrame:
-    """df must already be sorted/prepared by features.build_features (has season, game_date, b2b_*)."""
+                             team_xg: Optional[pd.DataFrame] = None, project_all: bool = False) -> pd.DataFrame:
+    """df must already be sorted/prepared by features.build_features (has season, game_date, b2b_*).
+
+    project_all: use the projected starter (recent usage) for every game, even played ones, as a run
+    without confirmed starters would. The default uses the actual starter of played games, which a live
+    run can't know (backtest look-ahead; costs ~0.0003-0.0013 log loss per season, Dec 2026 audit)."""
     df = df.copy()
     tg = team_game_stats(players) if len(players) else pd.DataFrame(columns=["gameid", "teamloc", "sog", "starter_id"])
     wide = tg.pivot_table(index="gameid", columns="teamloc", values=["sog", "starter_id"], aggfunc="first")
@@ -122,7 +126,9 @@ def add_shot_goalie_features(df: pd.DataFrame, players: pd.DataFrame,
             if pid is not None and not pd.isna(pid):  # an override may cover only one side
                 logs.iloc[i, logs.columns.get_loc("starter")] = pid
                 logs.iloc[i, logs.columns.get_loc("known")] = True
-    logs = _project_starters(logs, df)
+    if project_all:
+        logs["known"] = False
+    logs = _project_starters(logs, df, project_all)
 
     # ---- goalie quality: starter's cumulative saves/shots from appearances strictly before this game ----
     g = players[players["position"] == "G"][["gameid", "playerId", "saves", "shotsAgainst"]].dropna()
@@ -150,10 +156,12 @@ def add_shot_goalie_features(df: pd.DataFrame, players: pd.DataFrame,
     return df.drop(columns=["xg_home", "xg_away"])
 
 
-def _project_starters(logs: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
-    """Fill missing starters for unplayed games from recent usage."""
+def _project_starters(logs: pd.DataFrame, df: pd.DataFrame, project_all: bool = False) -> pd.DataFrame:
+    """Fill missing starters for unplayed games from recent usage (with project_all: every game's, from
+    the actual starters of earlier games)."""
     logs = logs.sort_values(["d", "row"], kind="mergesort").reset_index(drop=True)
-    need = logs["starter"].isna()
+    actual = logs["starter"].copy()
+    need = pd.Series(True, index=logs.index) if project_all else logs["starter"].isna()
     if not need.any():
         return logs
     b2b = np.where(logs["side"] == "home", df.loc[logs["row"], "b2b_home"].to_numpy(),
@@ -169,6 +177,7 @@ def _project_starters(logs: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
             if b2b[i] and hist[-1] == pick and len(ranked) > 1:
                 pick = ranked[1]  # backup usually starts the second night of a back-to-back
             logs.at[i, "starter"] = pick
-        if pd.notna(logs.at[i, "starter"]):
-            hist.append(logs.at[i, "starter"])
+        seen = actual.iat[i] if pd.notna(actual.iat[i]) else logs.at[i, "starter"]
+        if pd.notna(seen):
+            hist.append(seen)
     return logs

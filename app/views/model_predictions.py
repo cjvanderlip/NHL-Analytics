@@ -326,12 +326,36 @@ df["final"] = df.get("already_final", False)
 df["final"] = df["final"].fillna(False).astype(bool)
 df = df.merge(load_scores(day), on="game_pk", how="left")
 df["final"] = df["final"] | df["res_status"].isin(["FINAL", "OFF"])
+# The screen reads these, so picks, callouts and the KPI strip agree with the live scores, not only with
+# what was final when the prediction file was written.
+df["already_final"] = df["final"]
+df["started"] = df["res_status"].isin(["LIVE", "CRIT"]) | (
+    pd.to_datetime(df["game_date"], utc=True, errors="coerce") <= pd.Timestamp.now(tz="UTC"))
+
+# Run health (src/health.py): problems recorded by the prediction run, plus the kill switch and the model
+# card's age checked now, so outputs/PICKS_DISABLED pauses picks without re-running anything.
+H = _import("health")
+now_issues = H.check_kill_switch(OUT_DIR) + H.check_card(CARD)
+run_msgs = [m for m in df.get("data_warnings", pd.Series(dtype=object)).dropna().unique()]
+if any(i["level"] == "block" for i in now_issues):
+    df["picks_blocked"] = True
+if "picks_blocked" not in df:
+    df["picks_blocked"] = False
+df["picks_blocked"] = df["picks_blocked"].fillna(False).astype(bool)
+msgs = [m for r in run_msgs for m in str(r).split(" | ")] + [i["message"] for i in now_issues]
+if df["picks_blocked"].any():
+    st.error("**Picks paused.** " + " ".join(dict.fromkeys(msgs)), icon=":material/block:")
+elif msgs:
+    st.warning(" ".join(dict.fromkeys(msgs)), icon=":material/warning:")
+box_as_of = H.box_data_as_of(BOX)
 
 P = _import("picks")
 cand = P.candidates(df, w_model, w_tot)
 picks = P.top_picks(cand, 5)
 co = P.callouts(cand, 3)
-n_callouts = sum(len(co[m][k]) for m in co for k in ("favorites", "value"))
+tagged = pd.concat([co[m][k] for m in co for k in ("favorites", "value")]).drop_duplicates(["game_pk", "pick"])
+n_callouts = len(tagged)  # a ⭐💰 side sits in both lists; count it once
+n_tagged_picks = int(tagged["qualifies"].astype(bool).sum()) if n_callouts else 0
 
 # ── Summary line + KPI strip ──────────────────────────────────────────────────────────────────────
 upd = pd.to_datetime(df["odds_updated_utc"].dropna(), utc=True, errors="coerce").dropna()
@@ -345,18 +369,23 @@ st.caption(
     + f"{market_src}"
     + (f", updated {upd.max().tz_convert('America/New_York').strftime('%I:%M %p').lstrip('0')} ET" if len(upd) else
        " (no line found)")
-    + f" · trained on {int(df['n_train_games'].iloc[0]):,} games · headline = market blended with "
+    + f" · trained on {int(df['n_train_games'].iloc[0]):,} games"
+    + (f" · box data through {box_as_of.tz_convert('America/New_York'):%b %d}" if box_as_of is not None else "")
+    + f" · headline = market blended with "
     f"{w_model:.0%} model weight. The model has shown no edge over the market; see **Model quality**.")
 KPI_W = 165  # fixed card width: the row wraps instead of squeezing labels into "Goa…"
 with st.container(horizontal=True, wrap=True, gap="small"):
     st.metric("Games", len(df), border=True, width=KPI_W,
               help=f"{int(df['final'].sum())} already final" if df["final"].any() else None)
     st.metric("Qualifying picks", len(picks), border=True, width=KPI_W,
-              help="Sides clearing the top-picks screen (tab)")
+              help=f"Sides clearing the top-picks screen (EV {100 * P.MIN_EV:.0f}%+ at the price, using the blend). "
+                   f"Favorites & value tags use the raw model's edge instead, so they rarely match: "
+                   f"{n_tagged_picks} of the {n_callouts} tagged sides clear the screen. The Bet screen column "
+                   "there says why the others don't.")
     st.metric("Check news", int(df["flagged"].sum()), border=True, width=KPI_W,
               help=f"Model {100 * FLAG_GAP:.0f}+ pts from the market: usually missing news, not value")
     st.metric("Goalies confirmed", f"{int((srcs == 'Confirmed').sum())} / {2 * len(df)}", border=True, width=KPI_W,
-              help="Daily Faceoff + ESPN. The goalie watch rechecks every 30 min until the last puck drop and "
+              help="Daily Faceoff + ESPN. The goalie watch rechecks every 30 min (every 10 in the last hour before a game) until the last puck drop and "
                    "re-runs the slate when a starter changes. Picks need both goalies confirmed.")
 
 props_path = os.path.join(OUT_DIR, f"props_{day}.csv")
@@ -520,8 +549,16 @@ def _callout_table(t):
     st.dataframe(pd.DataFrame({
         "Pick": t["pick"], "Matchup": t["matchup"], "Price": t["price"].map(lambda v: f"{v:+d}"),
         "Win %": (100 * t["p_blend"]).round(1), "Model edge": (100 * t["model_edge"]).round(1),
-        "Tag": t["tag"].map(P.TAGS)}), hide_index=True, width="stretch",
+        "Tag": t["tag"].map(P.TAGS),
+        # EV first: a "goalie not confirmed" side below the bar won't become a pick once the goalie is known
+        "Bet screen": [f"◆ Top pick · EV {100 * r.ev:+.1f}%" if r.qualifies else
+                       r.status if r.status.startswith("EV") else f"EV {100 * r.ev:+.1f}% · {r.status}"
+                       for r in t.itertuples()]}),
+        hide_index=True, width="stretch",
         column_config={"Win %": st.column_config.NumberColumn(help="Blend (market nudged by the model)"),
+                       "Bet screen": st.column_config.TextColumn(
+                           width="medium", help="The same side on the Top picks screen: ◆ = it qualifies, "
+                                                "otherwise the reason it doesn't"),
                        "Model edge": st.column_config.NumberColumn(
                            format="%+.1f", help="Raw model % minus the price's implied % (margin included)")})
 
@@ -591,6 +628,10 @@ with tab_picks:
                 f"about **{100 * need:.0f} points** to reach {100 * P.MIN_EV:.0f}% EV, far beyond the "
                 f"{100 * FLAG_GAP:.0f}-point news filter. Closest sides:")
             _picks_table(P.closest(cand, 5))
+            if n_callouts:
+                st.caption(f"The {n_callouts} side{'s' if n_callouts > 1 else ''} tagged on **Favorites & value** "
+                           "are scored on the raw model's edge, not on EV at the price, so a tag is not a pick. "
+                           "Their Bet screen column shows where each one failed this screen.")
 
         facts = f"Slate: today's games on {day}.\n" + P.summary_facts(cand, picks, w_model, w_tot)
         hist = card.get("pick_rule", [])
@@ -797,6 +838,10 @@ with tab_quality:
     if not card:
         st.write("Run `python scripts/backtest.py` from packages/nhl_model/nhl_model to generate model_card.json.")
     else:
+        st.caption(f"Backtest card generated {str(card.get('generated_utc', '?'))[:10]}"
+                   + (f" on data through {card['data_as_of'][:10]}" if card.get("data_as_of") else "")
+                   + ". Seasons up to the current one were used to choose features and settings, so only games "
+                     "after the card's date and the live prediction log are truly out-of-sample.")
         q1, q2 = st.columns(2)
         mg = card.get("market_games", {})
         cov = {str(c["season"]): c for c in card.get("coverage", [])}

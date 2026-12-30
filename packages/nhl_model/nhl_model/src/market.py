@@ -14,13 +14,48 @@ from .evaluate import american_to_decimal, devig_two_way
 LIVE_URL = "https://api-web.nhle.com/v1/partner-game/{country}/now"
 
 
-def _pregame(o: pd.DataFrame) -> pd.DataFrame:
+MAX_LEAD_HOURS = 24.0      # a price older than this is not a closing line (preseason / original-date rows)
+MAX_START_SHIFT_MIN = 60.0  # odds start vs the game's actual start: a bigger gap is a postponed game's old price
+TOTAL_LINES = (4.5, 8.0)    # NHL full-game totals; smaller lines in the feed are period / alternate markets
+
+
+def _pregame(o: pd.DataFrame, max_lead_hours: float = MAX_LEAD_HOURS) -> pd.DataFrame:
     if not {"lastUpdatedUTC", "startTimeUTC"} <= set(o.columns):
         return o
     upd = pd.to_datetime(o["lastUpdatedUTC"], utc=True, errors="coerce")
     start = pd.to_datetime(o["startTimeUTC"], utc=True, errors="coerce")
     o = o.assign(lead_hours=(start - upd).dt.total_seconds() / 3600)
-    return o[o["lead_hours"] >= 0]
+    keep = o["lead_hours"] >= 0
+    if max_lead_hours is not None:
+        keep &= o["lead_hours"] <= max_lead_hours
+    return o[keep]
+
+
+def _box_starts(box: Path) -> pd.Series:
+    """game_pk -> actual start time from latest/box/<season>_box.csv (empty when there is no box data)."""
+    frames = []
+    for f in sorted(box.glob("*_box.csv")):
+        try:
+            b = pd.read_csv(f, usecols=["gameid", "time_start"])
+        except (ValueError, OSError):
+            continue
+        frames.append(b)
+    if not frames:
+        return pd.Series(dtype="datetime64[ns, UTC]")
+    b = pd.concat(frames, ignore_index=True).drop_duplicates("gameid", keep="last")
+    return pd.Series(pd.to_datetime(b["time_start"], utc=True, errors="coerce").to_numpy(), index=b["gameid"])
+
+
+def drop_rescheduled(o: pd.DataFrame, starts: pd.Series) -> pd.DataFrame:
+    """Drop rows whose start time is far from the game's actual start: prices for a postponed game's
+    original date (e.g. LAK-CGY 2024020653, priced for 2025-01-08, played 2025-04-18). Games without
+    box data (not played yet) are kept."""
+    if starts is None or starts.empty or "startTimeUTC" not in o:
+        return o
+    actual = o["game_pk"].map(starts)
+    odds_start = pd.to_datetime(o["startTimeUTC"], utc=True, errors="coerce")
+    gap = (odds_start - actual).abs().dt.total_seconds() / 60
+    return o[actual.isna() | (gap <= MAX_START_SHIFT_MIN)]
 
 
 def wide(o: pd.DataFrame) -> pd.DataFrame:
@@ -35,14 +70,15 @@ def wide(o: pd.DataFrame) -> pd.DataFrame:
     o["dec_h"] = american_to_decimal(o["home_odds_value"])
     o["dec_a"] = american_to_decimal(o["away_odds_value"])
     o["p_h"], o["overround"] = devig_two_way(o["dec_h"], o["dec_a"])
-    keep = [c for c in ("lastUpdatedUTC", "startTimeUTC", "lead_hours") if c in o]
+    keep = [c for c in ("lastUpdatedUTC", "startTimeUTC", "lead_hours", "bettingPartner") if c in o]
 
     ml = o[o["odds_description"] == "MONEY_LINE_2_WAY"].drop_duplicates("game_pk", keep="last")
     out = ml[["game_pk", "home_odds_value", "away_odds_value", "dec_h", "dec_a", "p_h", "overround"] + keep].rename(
         columns={"dec_h": "dec_home", "dec_a": "dec_away", "p_h": "p_market",
                  "lastUpdatedUTC": "odds_updated_utc"})
     if "line" in o:
-        ou = o[(o["odds_description"] == "OVER_UNDER") & o["line"].notna()].drop_duplicates("game_pk", keep="last")
+        line = pd.to_numeric(o["line"], errors="coerce")
+        ou = o[(o["odds_description"] == "OVER_UNDER") & line.between(*TOTAL_LINES)].drop_duplicates("game_pk", keep="last")
         # In the feed the home side of OVER_UNDER is the Over and the away side is the Under
         ou = ou[["game_pk", "line", "p_h", "home_odds_value", "away_odds_value"]].rename(
             columns={"line": "ou_line", "p_h": "p_over_market", "home_odds_value": "over_odds",
@@ -62,11 +98,12 @@ def load_market(box_dir, country: str = "US", seasons=None) -> pd.DataFrame:
     if country == "US":
         files = sorted(box.glob("*_odds.csv")) + files  # 2024 file predates the country suffix (DraftKings)
     frames = []
+    starts = _box_starts(box)
     for f in files:
         if seasons is not None and int(f.name[:4]) not in seasons:
             continue
         o = pd.read_csv(f, low_memory=False).rename(columns={"gameId": "game_pk", "gameid": "game_pk"})
-        frames.append(_pregame(o))
+        frames.append(drop_rescheduled(_pregame(o), starts))
     if not frames:
         return pd.DataFrame(columns=["game_pk", "p_market"])
     return wide(pd.concat(frames, ignore_index=True)).drop_duplicates("game_pk", keep="last")
@@ -95,7 +132,7 @@ def fetch_live_market(country: str = "US", timeout: float = 15.0) -> pd.DataFram
     rows = [row for g in data.get("games", [])
             for row in game_rows(g, last_updated=data.get("lastUpdatedUTC"),
                                  partner=(data.get("bettingPartner") or {}).get("name"))]
-    return wide(_pregame(pd.DataFrame(rows)))
+    return wide(_pregame(pd.DataFrame(rows), max_lead_hours=None))
 
 
 def fetch_odds_api_market(day, partner: str = "DraftKings") -> pd.DataFrame:
@@ -108,7 +145,7 @@ def fetch_odds_api_market(day, partner: str = "DraftKings") -> pd.DataFrame:
     rows = [r for rr in by_country.values() for r in rr]
     if not rows:
         return pd.DataFrame(columns=["game_pk"])
-    return wide(_pregame(pd.DataFrame(rows))).assign(odds_source=f"The Odds API ({partner})")
+    return wide(_pregame(pd.DataFrame(rows), max_lead_hours=None)).assign(odds_source=f"The Odds API ({partner})")
 
 
 def poisson_over_prob(mu, line) -> np.ndarray:
