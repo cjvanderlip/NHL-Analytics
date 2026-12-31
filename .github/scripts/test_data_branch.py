@@ -169,12 +169,12 @@ class DataBranchTests(unittest.TestCase):
     def test_conflicting_main_change_fails_before_collection(self):
         first = self.checkout("first")
         self.prepare(first)
-        (first / "data.csv").write_text("branch change\n")
-        self.run_cmd(first, "git", "add", "data.csv")
+        (first / "latest" / "data.csv").write_text("branch change\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
         self.publish(first)
 
-        (self.seed / "data.csv").write_text("main change\n")
-        self.run_cmd(self.seed, "git", "add", "data.csv")
+        (self.seed / "latest" / "data.csv").write_text("main change\n")
+        self.run_cmd(self.seed, "git", "add", "latest/data.csv")
         self.run_cmd(self.seed, "git", "commit", "-m", "Main change")
         self.run_cmd(self.seed, "git", "push")
         second = self.checkout("second")
@@ -185,8 +185,8 @@ class DataBranchTests(unittest.TestCase):
     def test_merges_new_main_without_dropping_pending_outputs(self):
         first = self.checkout("first")
         self.prepare(first)
-        (first / "pending.csv").write_text("pending data\n")
-        self.run_cmd(first, "git", "add", "pending.csv")
+        (first / "latest" / "pending.csv").write_text("pending data\n")
+        self.run_cmd(first, "git", "add", "latest/pending.csv")
         self.publish(first)
 
         (self.seed / "other.csv").write_text("main update\n")
@@ -195,7 +195,7 @@ class DataBranchTests(unittest.TestCase):
         self.run_cmd(self.seed, "git", "push")
         second = self.checkout("second")
         self.prepare(second)
-        self.assertEqual((second / "pending.csv").read_text(), "pending data\n")
+        self.assertEqual((second / "latest" / "pending.csv").read_text(), "pending data\n")
         self.assertEqual((second / "other.csv").read_text(), "main update\n")
         self.env["GH_PR_EXISTS"] = "1"
         self.publish(second)
@@ -214,6 +214,69 @@ class DataBranchTests(unittest.TestCase):
         self.publish(collector)
         self.assertEqual((collector / "data.csv").read_text(), "selected output\n")
         self.assertEqual((collector / "other.csv").read_text(), "main update\n")
+
+    def test_rejects_code_from_data_branch_before_checkout(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "data.csv").write_text("unreviewed code\n")
+        self.run_cmd(first, "git", "add", "data.csv")
+        self.publish(first)
+
+        second = self.checkout("second")
+        result = self.prepare(second, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected data branch change", result.stderr)
+        self.assertEqual((second / "data.csv").read_text(), "initial\n")
+
+    def test_rejects_symlink_from_data_branch_before_checkout(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "data.csv").unlink()
+        (first / "latest" / "data.csv").symlink_to("../data.csv")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
+        self.publish(first)
+
+        second = self.checkout("second")
+        result = self.prepare(second, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unsafe data branch file mode", result.stderr)
+        self.assertFalse((second / "latest" / "data.csv").is_symlink())
+
+    def test_rejects_symlink_with_pathspec_metacharacters(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "dataa.csv").write_text("data\n")
+        (first / "latest" / "data[ab].csv").symlink_to("../data.csv")
+        self.run_cmd(first, "git", "add", "--", "latest")
+        self.publish(first)
+
+        second = self.checkout("second")
+        result = self.prepare(second, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unsafe data branch file mode", result.stderr)
+
+    def test_preserves_each_collector_data_directory(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        for path in (
+            "latest/state.json",
+            "app/data/hit_eda/hits.csv",
+            "dev/decision_science/impact_of_hits/data/hits.csv",
+        ):
+            output = first / path
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text("pending data\n")
+            self.run_cmd(first, "git", "add", path)
+        self.publish(first)
+
+        second = self.checkout("second")
+        self.prepare(second)
+        for path in (
+            "latest/state.json",
+            "app/data/hit_eda/hits.csv",
+            "dev/decision_science/impact_of_hits/data/hits.csv",
+        ):
+            self.assertEqual((second / path).read_text(), "pending data\n")
 
 
 if __name__ == "__main__":

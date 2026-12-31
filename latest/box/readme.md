@@ -3,7 +3,7 @@ This directory stores game-level box scores, betting odds, and processed game su
 
 ### Automated publishing
 
-The odds, game and player collectors share the `automation/data` branch and one data-update pull request to `main`. Runs are queued so each starts with the previous run's unmerged data, including odds API state. A run merges current `main` into the data branch; a conflict fails the run and requires manual resolution. Updates reach `main` and its consumers only after the pull request is merged. A delayed or failed run can miss a closing-line snapshot; an unmerged PR delays its availability on `main`.
+The odds, game and player collectors share the `automation/data` branch and one data-update pull request to `main`. Runs are queued so each starts with the previous run's unmerged data, including odds API state. Before checkout, a run rejects branch-only changes outside regular CSV and JSON files in `latest/`, or regular CSV files in `app/data/hit_eda/` and `dev/decision_science/impact_of_hits/data/`. It then merges current `main` into the data branch; a rejected change or conflict fails the run and requires manual resolution. Updates reach `main` and its consumers only after the pull request is merged. A delayed or failed run can miss a closing-line snapshot; an unmerged PR delays its availability on `main`.
 
 Data-only pushes to `main` do not start collectors; scheduled and manual runs remain available. Checkout uses a read-only token, and the App token is created only for publishing.
 
