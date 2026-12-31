@@ -7,6 +7,8 @@ The odds, game and player collectors share the `automation/data` branch and one 
 
 Data-only pushes to `main` do not start collectors; scheduled and manual runs remain available. Checkout uses a read-only token, and the App token is created only for publishing.
 
+Data-only pushes to `main` do not start collectors; scheduled and manual runs remain available. Checkout uses a read-only token, and the App token is created only for publishing.
+
 An administrator must configure the following before the workflows can publish:
 
 1. Install a GitHub App on this repository with **Contents: read and write** and **Pull requests: read and write** permissions. In the `data-collection` environment (or repository settings), set the `DATA_COLLECTION_APP_ID` variable and `DATA_COLLECTION_APP_PRIVATE_KEY` secret. The App token lets PR updates trigger checks, unlike the default Actions token.
