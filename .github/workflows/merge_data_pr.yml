@@ -1,0 +1,35 @@
+name: Merge data PR
+
+# Merge the automated data PR once "Data checks" passes, so main (and local runs) do not go stale.
+# workflow_run uses this file and the scripts from main, never code from the data branch. GITHUB_TOKEN is
+# used rather than the collector App's token so main's branch rules (CodeQL) still apply to the merge.
+# To pause: disable this workflow in the Actions tab.
+
+on:
+  workflow_run:
+    workflows: ['Data checks']
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_branch == 'automation/data' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        fetch-depth: 0
+    - name: Merge the checked commit
+      run: bash .github/scripts/merge-data-pr.sh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
