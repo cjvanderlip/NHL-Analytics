@@ -1,4 +1,4 @@
-﻿"""Pre-game feature engineering.
+"""Pre-game feature engineering.
 
 Every feature for a game is computed only from games that finished *before* it.
 Games without a final score (unplayed / future) still receive features built from
@@ -151,10 +151,19 @@ def rolling_team_stats(df: pd.DataFrame, window: int = 5, halflife: float = 10.0
 
 
 def add_league_rates(df: pd.DataFrame, n: int = LEAGUE_RATE_GAMES) -> pd.DataFrame:
-    """league_goals_rate: mean total goals over the previous n played games league-wide (prior-only)."""
+    """league_goals_rate: mean total goals over the previous n played games league-wide (prior-only).
+
+    Only games on earlier (Eastern) dates count: every game of a day gets the rate as of that day's first
+    game. A row-level shift() let the early games of a slate leak into the later ones, which a live run
+    the evening before can never see."""
     df = df.copy()
-    total = (df["home_score"] + df["away_score"]).where(_played(df))
-    df["league_goals_rate"] = total.shift().rolling(n, min_periods=100).mean().ffill().fillna(2 * LEAGUE_MEAN_GOALS)
+    order = np.argsort(pd.to_datetime(df["game_date"], utc=True).to_numpy(), kind="stable")
+    d = df.iloc[order]
+    total = (d["home_score"] + d["away_score"]).where(_played(d))
+    rate = total.shift().rolling(n, min_periods=100).mean()
+    day = pd.to_datetime(d["game_date"], utc=True).dt.tz_convert("America/New_York").dt.date
+    rate = rate.where(~day.duplicated()).ffill().fillna(2 * LEAGUE_MEAN_GOALS)
+    df["league_goals_rate"] = rate.reindex(df.index)
     return df
 
 

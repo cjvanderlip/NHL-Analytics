@@ -22,12 +22,12 @@ class nhl_api_datapull:
     def datacall(self, postseason=False):     
         if postseason:
             # By default don't include
-            ssn = ['02']
+            season_types = ['02']
         else: 
-            ssn = ['02', '03']; # Regular season and playoff, respectively
+            season_types = ['02', '03']; # Regular season and playoff, respectively
         
         max_game_ID = 3000; # just to be conservative in case there are data not accounted
-        for season_type in ssn:
+        for season_type in season_types:
             game_data = []
             for i in range(0,max_game_ID):
                 r = requests.get(url='http://statsapi.web.nhl.com/api/v1/game/'

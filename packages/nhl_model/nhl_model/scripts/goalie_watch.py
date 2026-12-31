@@ -1,4 +1,5 @@
-"""Check starting goalies every 30 minutes until the last game of the slate starts.
+"""Check starting goalies every 30 minutes (every 10 within 75 minutes of a puck drop, plus a check ~10
+minutes before each start) until the last game of the slate starts.
 
 Each check fetches Daily Faceoff + ESPN probables (src/starters.fetch_probables) for the games that
 have not started. If any goalie or status differs from what the current predictions file used, it
@@ -148,10 +149,32 @@ def check(day: str, baseline: dict | None, state: dict, force: bool = False) -> 
     return baseline, pending
 
 
+def next_check_time(now: pd.Timestamp, starts: pd.Series, interval: float, near_interval: float = 10,
+                    near_window: float = 75, lead: float = 10) -> pd.Timestamp:
+    """When to check next: every `interval` minutes, every `near_interval` once a puck drop is within
+    `near_window` minutes, and always once about `lead` minutes before each start (late scratches are
+    usually announced in warmups). Never later than 2 minutes before the last start, never sooner than 1."""
+    starts = pd.to_datetime(starts, utc=True)
+    upcoming = starts[starts > now]
+    step = interval
+    if len(upcoming) and (upcoming.min() - now) <= pd.Timedelta(minutes=near_window):
+        step = min(interval, near_interval)
+    nxt = now + pd.Timedelta(minutes=step)
+    pre = upcoming - pd.Timedelta(minutes=lead)
+    pre = pre[pre > now + pd.Timedelta(minutes=1)]
+    if len(pre):
+        nxt = min(nxt, pre.min())
+    if len(starts):
+        nxt = min(nxt, starts.max() - pd.Timedelta(minutes=2))
+    return max(nxt, now + pd.Timedelta(minutes=1))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=None, help="Eastern date YYYY-MM-DD (default: today)")
     ap.add_argument("--interval", type=float, default=30, help="minutes between checks (default 30)")
+    ap.add_argument("--near-interval", type=float, default=10,
+                    help="minutes between checks once the next puck drop is within 75 minutes (default 10)")
     ap.add_argument("--once", action="store_true", help="one check, then exit")
     ap.add_argument("--force", action="store_true", help="re-run predictions on the first check even if unchanged")
     args = ap.parse_args(argv)
@@ -176,8 +199,7 @@ def main(argv=None):
             if args.once:
                 break
             last_start = pending["game_date"].max()
-            nxt = min(_now() + pd.Timedelta(minutes=args.interval), last_start - pd.Timedelta(minutes=2))
-            nxt = max(nxt, _now() + pd.Timedelta(minutes=1))
+            nxt = next_check_time(_now(), pending["game_date"], args.interval, args.near_interval)
             state.update(next_check=nxt.isoformat(), last_start=last_start.isoformat())
             write_state(state)
             time.sleep(max((nxt - _now()).total_seconds(), 0))

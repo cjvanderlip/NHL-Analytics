@@ -567,6 +567,14 @@ def render_game_recaps_view():
 
     # Check if background ZeroGPU auto-synthesis worker is currently active
     lock_file = store.local_dir / ".synthesis.lock"
+    synthesis_active = False
+    if lock_file.exists():
+        try:
+            import time as _time
+            _lock = json.loads(lock_file.read_text(encoding="utf-8"))
+            synthesis_active = _time.time() - float(_lock.get("started_at", 0)) < 600
+        except Exception:
+            synthesis_active = False
     if not is_local and lock_file.exists():
         try:
             import time as _time
@@ -585,7 +593,9 @@ def render_game_recaps_view():
     # Check for direct URL trigger parameter (?trigger=true or ?run=true)
     try:
         if "trigger" in st.query_params or "run" in st.query_params:
-            trigger_generate = True
+            # Only honor URL-triggered generation in local mode, when recaps are
+            # missing and no synthesis job is already running (CWE-770).
+            trigger_generate = is_local and not has_narratives and not synthesis_active
             for k in ("trigger", "run"):
                 if k in st.query_params:
                     del st.query_params[k]

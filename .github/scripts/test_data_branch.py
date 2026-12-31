@@ -44,7 +44,9 @@ class DataBranchTests(unittest.TestCase):
         self.run_cmd(self.seed, "git", "config", "user.email", "test@example.com")
         (self.seed / "data.csv").write_text("initial\n")
         (self.seed / "other.csv").write_text("initial\n")
-        self.run_cmd(self.seed, "git", "add", "data.csv", "other.csv")
+        (self.seed / "latest").mkdir()
+        (self.seed / "latest" / "data.csv").write_text("initial\n")
+        self.run_cmd(self.seed, "git", "add", "data.csv", "other.csv", "latest/data.csv")
         self.run_cmd(self.seed, "git", "commit", "-m", "Initial")
         self.run_cmd(self.seed, "git", "remote", "add", "origin", str(self.origin))
         self.run_cmd(self.seed, "git", "push", "-u", "origin", "main")
@@ -74,27 +76,95 @@ class DataBranchTests(unittest.TestCase):
         self.publish(first)
         self.assertFalse(self.log.exists())
 
-        (first / "data.csv").write_text("first update\n")
-        self.run_cmd(first, "git", "add", "data.csv")
+        (first / "latest" / "data.csv").write_text("first update\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
         self.publish(first)
         self.assertIn("pr create", self.log.read_text())
 
         second = self.checkout("second")
         self.prepare(second)
-        self.assertEqual((second / "data.csv").read_text(), "first update\n")
-        (second / "extra.csv").write_text("second update\n")
-        self.run_cmd(second, "git", "add", "extra.csv")
+        self.assertEqual((second / "latest" / "data.csv").read_text(), "first update\n")
+        (second / "latest" / "extra.csv").write_text("second update\n")
+        self.run_cmd(second, "git", "add", "latest/extra.csv")
         self.env["GH_PR_EXISTS"] = "1"
         self.publish(second)
         self.assertEqual(self.log.read_text().count("pr create"), 1)
 
         third = self.checkout("third")
         self.prepare(third)
-        self.assertEqual((third / "data.csv").read_text(), "first update\n")
-        self.assertEqual((third / "extra.csv").read_text(), "second update\n")
+        self.assertEqual((third / "latest" / "data.csv").read_text(), "first update\n")
+        self.assertEqual((third / "latest" / "extra.csv").read_text(), "second update\n")
         self.env["GH_PR_EXISTS"] = "0"
         self.publish(third)
         self.assertEqual(self.log.read_text().count("pr create"), 2)
+
+    def test_replaces_squash_merged_data_branch(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "data.csv").write_text("first update\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
+        self.publish(first)
+
+        (self.seed / "latest" / "data.csv").write_text("first update\n")
+        self.run_cmd(self.seed, "git", "add", "latest/data.csv")
+        self.run_cmd(self.seed, "git", "commit", "-m", "Squash-merged data update")
+        self.run_cmd(self.seed, "git", "push")
+        second = self.checkout("second")
+        self.prepare(second)
+        (second / "latest" / "data.csv").write_text("second update\n")
+        self.run_cmd(second, "git", "add", "latest/data.csv")
+        self.publish(second)
+
+        third = self.checkout("third")
+        self.prepare(third)
+        self.assertEqual((third / "latest" / "data.csv").read_text(), "second update\n")
+
+    def test_merged_branch_does_not_overwrite_fixes_on_main(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "data.csv").write_text("collected\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
+        self.publish(first)
+
+        # main merges the data branch (merge commit), then fixes the data by hand
+        self.run_cmd(self.seed, "git", "fetch", "origin", "automation/data")
+        self.run_cmd(self.seed, "git", "merge", "--no-ff", "-m", "Merge data", "FETCH_HEAD")
+        (self.seed / "latest" / "data.csv").write_text("repaired on main\n")
+        self.run_cmd(self.seed, "git", "commit", "-am", "Repair data")
+        self.run_cmd(self.seed, "git", "push")
+
+        second = self.checkout("second")
+        self.prepare(second)
+        self.assertEqual((second / "latest" / "data.csv").read_text(), "repaired on main\n")
+
+    def test_force_with_lease_rejects_concurrent_branch_update(self):
+        first = self.checkout("first")
+        self.prepare(first)
+        (first / "latest" / "data.csv").write_text("first update\n")
+        self.run_cmd(first, "git", "add", "latest/data.csv")
+        self.publish(first)
+
+        second = self.checkout("second")
+        self.prepare(second)
+        (second / "latest" / "data.csv").write_text("second update\n")
+        self.run_cmd(second, "git", "add", "latest/data.csv")
+
+        racer = self.root / "racer"
+        self.run_cmd(
+            self.root, "git", "clone", "--branch", "automation/data", str(self.origin), str(racer)
+        )
+        self.run_cmd(racer, "git", "config", "user.name", "Test")
+        self.run_cmd(racer, "git", "config", "user.email", "test@example.com")
+        (racer / "latest" / "concurrent.csv").write_text("concurrent update\n")
+        self.run_cmd(racer, "git", "add", "latest/concurrent.csv")
+        self.run_cmd(racer, "git", "commit", "-m", "Concurrent update")
+        self.run_cmd(racer, "git", "push", "origin", "automation/data")
+
+        result = self.run_cmd(
+            second, "bash", str(SCRIPTS / "publish-data-branch.sh"), "Data update", check=False
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("stale info", result.stderr)
 
     def test_conflicting_main_change_fails_before_collection(self):
         first = self.checkout("first")
