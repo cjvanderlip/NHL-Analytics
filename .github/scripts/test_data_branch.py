@@ -35,6 +35,8 @@ class DataBranchTests(unittest.TestCase):
             "  [ \"${GH_PR_EXISTS:-0}\" = 1 ] && echo 42\n"
             "  exit 0\n"
             "fi\n"
+            "[ \"$2\" = view ] && { echo \"$GH_VIEW\"; exit 0; }\n"
+            "[ \"$2\" = merge ] && exit 0\n"
             "cat >/dev/null\n"
         )
         gh.chmod(0o755)
@@ -277,6 +279,58 @@ class DataBranchTests(unittest.TestCase):
             "dev/decision_science/impact_of_hits/data/hits.csv",
         ):
             self.assertEqual((second / path).read_text(), "pending data\n")
+
+    def data_pr(self, change):
+        """Publish a data branch and return a main checkout plus the branch head."""
+        first = self.checkout("first")
+        self.prepare(first)
+        change(first)
+        self.run_cmd(first, "git", "add", "-A")
+        self.publish(first)
+        sha = self.run_cmd(first, "git", "rev-parse", "HEAD").stdout.strip()
+        self.env.update(GH_PR_EXISTS="1", CHECKED_SHA=sha, GH_VIEW=f"{sha} CLEAN",
+                        MERGE_ATTEMPTS="2", MERGE_DELAY="0")
+        return self.checkout("merger"), sha
+
+    def merge(self, path):
+        return self.run_cmd(path, "bash", str(SCRIPTS / "merge-data-pr.sh"), check=False)
+
+    def update_data(self, path):
+        (path / "latest" / "data.csv").write_text("update\n")
+
+    def test_merges_checked_commit(self):
+        merger, sha = self.data_pr(self.update_data)
+        result = self.merge(merger)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"pr merge 42 --repo owner/repo --merge --match-head-commit {sha}", self.log.read_text())
+
+    def test_does_not_merge_when_not_ready(self):
+        merger, sha = self.data_pr(self.update_data)
+        for view, code in ((f"{sha} BLOCKED", 1), (f"{sha} DIRTY", 1), ("newer CLEAN", 0)):
+            with self.subTest(view=view):
+                self.env["GH_VIEW"] = view
+                self.assertEqual(self.merge(merger).returncode, code)
+        self.assertNotIn("pr merge", self.log.read_text())
+
+    def test_does_not_merge_superseded_commit(self):
+        merger, _ = self.data_pr(self.update_data)
+        self.env["CHECKED_SHA"] = self.run_cmd(merger, "git", "rev-parse", "HEAD").stdout.strip()
+        self.assertEqual(self.merge(merger).returncode, 0)
+        self.assertNotIn("pr merge", self.log.read_text())
+
+    def test_does_not_merge_code_changes(self):
+        merger, _ = self.data_pr(lambda p: (p / "data.csv").write_text("code\n"))
+        result = self.merge(merger)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unexpected data branch change", result.stderr)
+        self.assertNotIn("pr merge", self.log.read_text())
+
+    def test_does_not_merge_deletions(self):
+        merger, _ = self.data_pr(lambda p: (p / "latest" / "data.csv").unlink())
+        result = self.merge(merger)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("deletes files", result.stdout)
+        self.assertNotIn("pr merge", self.log.read_text())
 
 
 if __name__ == "__main__":
