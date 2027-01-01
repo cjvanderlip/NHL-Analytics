@@ -1,18 +1,8 @@
-# Security Policy
+# Security policy
 
-If you believe you've found a security vulnerability in our project, please follow the responsible disclosure process:
+Please do not report security problems in a public issue. [Report them privately](https://github.com/cjvanderlip/NHL-Analytics/security/advisories/new) and include:
 
-* Private Disclosure: Please report security vulnerabilities by directly DM @justinjjlee instead of creating a public issue.
-* Provide Details: Clearly describe the vulnerability and provide steps to reproduce it.
-* Stay Informed: We will acknowledge your report within 3 business days and will keep you informed of the progress.
-* Responsible Disclosure: We kindly ask that you do not disclose the vulnerability until we have had time to address it.
+- what the problem is and what it affects
+- the steps to reproduce it
 
-## Supported Versions
-
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.1   | :white_check_mark: |
-| < 1.0   | :x:                |
+Please allow time for a fix before sharing details publicly. Only the current `main` branch receives security fixes.

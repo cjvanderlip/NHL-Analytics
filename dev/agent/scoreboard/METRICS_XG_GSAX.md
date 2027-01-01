@@ -5,16 +5,16 @@
 This document defines the mathematical formulation, empirical calibration, data pipeline architecture, and future model-based estimation roadmap for **Expected Goals ($xG$)**, **Individual Expected Goals ($ixG$)**, **High-Danger Chances ($HDCF$)**, and **Goals Saved Above Expected ($GSAx$)** across **NHL Analytics (Rinklytics)**.
 
 ### Canonical Source Code Locations
-- **Core Measurement & Estimation Engine**: [`src/data/apinhle/function/procs_xg.py`](../../src/data/apinhle/function/procs_xg.py)
+- **Core Measurement & Estimation Engine**: [`src/data/apinhle/function/procs_xg.py`](../../../src/data/apinhle/function/procs_xg.py)
   - Houses all shot-level coordinate geometry, Dual-Stage Conditional Logistic Calibration, game-level team & player aggregation, season-level rolling/finalized aggregation, and historical panel enrichment.
-- **Standalone & Pipeline CLI Runner**: [`src/data/apinhle/data_proc_xg.py`](../../src/data/apinhle/data_proc_xg.py)
+- **Standalone & Pipeline CLI Runner**: [`src/data/apinhle/data_proc_xg.py`](../../../src/data/apinhle/data_proc_xg.py)
   - Enriches `latest/box/{year}_box.csv`, `latest/box/{year}_box_team.csv`, `latest/box/{year}_box_gameStats.csv`, `latest/team/season/{year}_team_season.csv`, `latest/box/{year}_box_player.csv`, and `latest/player/{year}_player.csv`.
 - **Automated Ingestion Hooks**:
-  - [`src/data/apinhle/data_proc_gameSummary.py`](../../src/data/apinhle/data_proc_gameSummary.py) (enriches team box, game stats, and team season KPIs)
-  - [`src/data/apinhle/data_pull_player.py`](../../src/data/apinhle/data_pull_player.py) (enriches player game logs and rolling/season-ending player tables)
-  - [`.github/workflows/proc_pull_box.yml`](../../.github/workflows/proc_pull_box.yml) (daily GitHub Actions workflow)
+  - [`src/data/apinhle/data_proc_gameSummary.py`](../../../src/data/apinhle/data_proc_gameSummary.py) (enriches team box, game stats, and team season KPIs)
+  - [`src/data/apinhle/data_pull_player.py`](../../../src/data/apinhle/data_pull_player.py) (enriches player game logs and rolling/season-ending player tables)
+  - [`.github/workflows/proc_pull_box.yml`](../../../.github/workflows/proc_pull_box.yml) (daily GitHub Actions workflow)
 - **Scoreboard Agent Re-Export**: [`dev/agent/scoreboard/metrics_xg.py`](metrics_xg.py)
-  - Cleanly re-exports all functions and constants from `src.data.apinhle.function.procs_xg` for backward compatibility with [`ScoreboardAgent`](scoreboard_agent.py) and [`game_recaps.py`](../../app/views/game_recaps.py).
+  - Cleanly re-exports all functions and constants from `src.data.apinhle.function.procs_xg` for backward compatibility with [`ScoreboardAgent`](agent.py) and [`game_recaps.py`](../../../app/views/game_recaps.py).
 
 ---
 
@@ -32,7 +32,7 @@ If a single probability model is applied simultaneously to all Fenwick attempts 
 - Conversely, calibrating to **Fenwick conversion rates (~6.82%)** causes goaltender on-target $xGA$ to **under-predict non-empty-net goals against by -20.8%**, forcing league-wide $\sum GSAx \ll 0$ (`-1,726.5` goals across a season instead of `0.0`).
 
 ### 2.2 Dual-Stage Conditional Logistic Specification
-To guarantee zero-sum calibration across both offensive shot creation and goaltending evaluation, [`procs_xg.py`](../../src/data/apinhle/function/procs_xg.py) implements a **Dual-Stage Conditional Logistic Model**:
+To guarantee zero-sum calibration across both offensive shot creation and goaltending evaluation, [`procs_xg.py`](../../../src/data/apinhle/function/procs_xg.py) implements a **Dual-Stage Conditional Logistic Model**:
 
 #### Spatial Coordinate Normalization & Effective Crease Distance
 Given NHL API coordinates $(x, y)$ in feet (rink $[-100, 100] \times [-42.5, 42.5]$, goal line at $|x| = 89\text{ ft}$):

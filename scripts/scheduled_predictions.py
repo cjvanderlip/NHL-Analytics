@@ -9,8 +9,10 @@ from datetime import datetime, timedelta
 import requests
 import pandas as pd
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Add project to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'packages/nhl_model/nhl_model'))
+sys.path.insert(0, os.path.join(ROOT, 'packages/nhl_model/nhl_model'))
 
 def fetch_nhle_schedule(target_date):
     """Fetch schedule from NHLE API for target date."""
@@ -55,7 +57,7 @@ def fetch_nhle_schedule(target_date):
 
 def main():
     """Run daily predictions."""
-    log_file = os.path.join(os.path.dirname(__file__), 'logs', f'predictions_{datetime.now().strftime("%Y-%m-%d")}.log')
+    log_file = os.path.join(ROOT, 'logs', f'predictions_{datetime.now().strftime("%Y-%m-%d")}.log')
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
     
     with open(log_file, 'w', encoding='utf-8') as log:
@@ -90,9 +92,9 @@ def main():
                 log.write(f"[{timestamp}] Tomorrow has {len(tomorrow_games)} games scheduled\n")
             
             # Actually generate predictions (previously this job only counted games)
-            sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'packages/nhl_model/nhl_model/scripts'))
+            sys.path.insert(0, os.path.join(ROOT, 'packages/nhl_model/nhl_model/scripts'))
             import predict_tomorrow
-            out = os.path.join(os.path.dirname(__file__), 'outputs', f'predictions_{today}.csv')
+            out = os.path.join(ROOT, 'outputs', f'predictions_{today}.csv')
             try:
                 predict_tomorrow.main(["--date", today, "--out", out])
                 log.write(f"[{timestamp}] Predictions written to {out}\n")

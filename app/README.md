@@ -1,34 +1,13 @@
-# NHL Analytics Web Application with Streamlit
-Building web application with `Streamlit` and Community Cloud.
+# Dashboard
 
-Current plan:
- - [x] Introduction to Geospatial Mapping & Distance Between the Teams
- - [ ] Integrating Game Records and Update 'Real-time'
+The Streamlit dashboard. To run it, follow the [quick start](../README.md#quick-start).
 
-<details>
-<summary><strong><em>Streamlit Set-up</em></strong></summary>
+| Path | Contents |
+| :--- | :--- |
+| `app.py` | Entry point and navigation |
+| `views/` | One file per page |
+| `exe/` | Data loading, charts and the link to the prediction model |
+| `i18n.py` | Interface translations |
+| `data/`, `assets/` | Static data and images |
 
-## Streamlit Host via Community Cloud
-
-## Application Design
-
- * Team selectors
- * Map visualizations
- * Data Visualizations
-
-</details>
-
-<details>
-<summary><strong><em>(A) Team Selector</em></strong></summary>
-
-</details>
-
-<details>
-<summary><strong><em>(B) Geospatial Visualization</em></strong></summary>
-
-</details>
-
-<details>
-<summary><strong><em>(C) Data Visualization</em></strong></summary>
-
-</details>
+Set `RINKLYTICS_DATA_DIR` to a folder built by [`bootstrap_dataset.py`](../deploy/huggingface/bootstrap_dataset.py) to read local data. Without it, the app reads the original author's [public dataset](https://huggingface.co/datasets/jjerlee/nhl-analytics).
