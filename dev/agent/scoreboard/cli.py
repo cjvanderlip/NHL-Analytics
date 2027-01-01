@@ -22,31 +22,6 @@ if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
 
 
-def _redact_sensitive_values(text, narrator):
-    sensitive_values = [getattr(narrator, "token", None)]
-    sensitive_values.extend(
-        value
-        for name, value in os.environ.items()
-        if name.upper().endswith(
-            ("_TOKEN", "_SECRET", "_API_KEY", "_PASSWORD", "_CREDENTIAL", "_ACCESS_KEY", "_PRIVATE_KEY")
-        )
-        or name.upper() in {"TOKEN", "SECRET", "API_KEY", "PASSWORD", "CREDENTIAL"}
-    )
-    for value in sensitive_values:
-        if value:
-            parts = []
-            offset = 0
-            while True:
-                match = text.find(value, offset)
-                if match == -1:
-                    parts.append(text[offset:])
-                    break
-                parts.extend((text[offset:match], "[REDACTED]"))
-                offset = match + len(value)
-            text = "".join(parts)
-    return text
-
-
 def main():
     try:
         from dev.agent.scoreboard.agent import ScoreboardAgent
@@ -61,7 +36,11 @@ def main():
     parser.add_argument("--game-id", type=int, default=None, help="Analyze a specific single game ID (e.g., 2026020090).")
     parser.add_argument("--output-dir", type=str, default=None, help="Directory to save generated markdown recaps.")
     parser.add_argument("--no-save", action="store_true", help="Do not write markdown reports to disk.")
-    parser.add_argument("--print-recap", action="store_true", help="Print the generated narrative directly to stdout.")
+    parser.add_argument(
+        "--print-recap",
+        action="store_true",
+        help="Deprecated: generated recap content is no longer printed to stdout.",
+    )
     parser.add_argument("--llm-prompt", action="store_true", help="Generate and print an LLM synthesis prompt.")
     parser.add_argument("--record-hf", action="store_true", help="Record recaps to the local dataset store cache (no upload).")
     parser.add_argument("--mode", type=str, choices=["auto", "lm-studio", "local-llm", "llm", "router-llm", "algorithmic"], default="auto", help="Narrative generator mode: 'lm-studio' (Local LM Studio at http://127.0.0.1:1234), 'router-llm' (Meta-Llama-3.2-3B via router), 'algorithmic' (deterministic guardrails), or 'auto' (LM Studio with fallback).")
@@ -106,8 +85,7 @@ def main():
 
         if args.print_recap:
             print("\n" + "=" * 70)
-            recap = agent.narrator.generate_single_game_markdown(game)
-            print(_redact_sensitive_values(recap, agent.narrator))
+            print("Recap content is not printed to stdout.")
             print("=" * 70)
         return
 
@@ -163,8 +141,7 @@ def main():
 
     if args.print_recap:
         print("\n" + "=" * 70)
-        recap = agent.narrator.generate_slate_markdown(slate)
-        print(_redact_sensitive_values(recap, agent.narrator))
+        print("Recap content is not printed to stdout.")
         print("=" * 70)
 
 
