@@ -34,7 +34,16 @@ def _redact_sensitive_values(text, narrator):
     )
     for value in sensitive_values:
         if value:
-            text = text.replace(value, "[REDACTED]")
+            parts = []
+            offset = 0
+            while True:
+                match = text.find(value, offset)
+                if match == -1:
+                    parts.append(text[offset:])
+                    break
+                parts.extend((text[offset:match], "[REDACTED]"))
+                offset = match + len(value)
+            text = "".join(parts)
     return text
 
 
