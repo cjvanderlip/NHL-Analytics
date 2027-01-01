@@ -81,7 +81,7 @@ def main():
 
         if args.print_recap:
             print("\n" + "=" * 70)
-            print(agent.narrator.generate_single_game_markdown(game))
+            print(_redact_credentials(agent.narrator.generate_single_game_markdown(game), agent.narrator))
             print("=" * 70)
         return
 
@@ -137,8 +137,20 @@ def main():
 
     if args.print_recap:
         print("\n" + "=" * 70)
-        print(agent.narrator.generate_slate_markdown(slate))
+        print(_redact_credentials(agent.narrator.generate_slate_markdown(slate), agent.narrator))
         print("=" * 70)
+
+
+def _redact_credentials(text, narrator):
+    credentials = (
+        narrator.token,
+        os.environ.get("OPENAI_API_KEY"),
+        os.environ.get("GROQ_API_KEY"),
+    )
+    for credential in credentials:
+        if isinstance(credential, str) and credential:
+            text = text.replace(credential, "[REDACTED]")
+    return text
 
 
 if __name__ == "__main__":
