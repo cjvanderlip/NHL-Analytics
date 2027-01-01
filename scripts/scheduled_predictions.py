@@ -1,10 +1,12 @@
 """
 Daily NHL Predictions Runner - Scheduled for 6 AM daily
-Fetches today's games and generates predictions for tomorrow
+Pulls the latest collected data, then writes predictions for today's games.
+Exits 1 if predictions fail, so Task Scheduler shows the failure.
 """
 
 import sys
 import os
+import subprocess
 from datetime import datetime, timedelta
 import requests
 import pandas as pd
@@ -55,14 +57,33 @@ def fetch_nhle_schedule(target_date):
         return None
 
 
+def pull_latest():
+    """Fast-forward main so the run uses the newest collected data. Returns a line for the log."""
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', timeout=600, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
+    try:
+        branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+        if branch != 'main':
+            return f"⚠️ On branch '{branch}', not main: skipped git pull, using existing data"
+        r = git('pull', '--ff-only', 'origin', 'main')
+        if r.returncode != 0:
+            return f"⚠️ git pull failed, using existing data: {r.stderr.strip()[-500:]}"
+        return f"Data up to date at {git('rev-parse', '--short', 'HEAD').stdout.strip()}"
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return f"⚠️ git pull failed, using existing data: {e}"
+
+
 def main():
-    """Run daily predictions."""
+    """Run daily predictions. Returns the process exit code."""
+    failed = False
     log_file = os.path.join(ROOT, 'logs', f'predictions_{datetime.now().strftime("%Y-%m-%d")}.log')
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
     
     with open(log_file, 'w', encoding='utf-8') as log:
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         log.write(f"[{timestamp}] Daily NHL Predictions Started\n")
+        log.write(f"[{timestamp}] {pull_latest()}\n")
         
         try:
             # Get today's and tomorrow's dates
@@ -100,16 +121,22 @@ def main():
                 log.write(f"[{timestamp}] Predictions written to {out}\n")
             except SystemExit as e:
                 log.write(f"[{timestamp}] predict_tomorrow exited with code {e.code}\n")
+                failed = e.code not in (None, 0)
 
-            log.write(f"[{timestamp}] ✅ Daily check completed successfully\n")
+            if failed:
+                log.write(f"[{timestamp}] ❌ Predictions failed\n")
+            else:
+                log.write(f"[{timestamp}] ✅ Daily predictions completed successfully\n")
             
         except Exception as e:
+            failed = True
             log.write(f"[{timestamp}] ❌ Error: {e}\n")
             import traceback
             log.write(traceback.format_exc())
     
     print(f"Log written to {log_file}")
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
