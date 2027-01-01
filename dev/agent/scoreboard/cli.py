@@ -21,13 +21,29 @@ repo_root = current_dir.parent.parent.parent
 if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
 
-try:
-    from dev.agent.scoreboard.agent import ScoreboardAgent
-except (ImportError, ValueError):
-    from agent import ScoreboardAgent
+
+def _redact_sensitive_values(text, narrator):
+    sensitive_values = [getattr(narrator, "token", None)]
+    sensitive_values.extend(
+        value
+        for name, value in os.environ.items()
+        if name.upper().endswith(
+            ("_TOKEN", "_SECRET", "_API_KEY", "_PASSWORD", "_CREDENTIAL", "_ACCESS_KEY", "_PRIVATE_KEY")
+        )
+        or name.upper() in {"TOKEN", "SECRET", "API_KEY", "PASSWORD", "CREDENTIAL"}
+    )
+    for value in sensitive_values:
+        if value:
+            text = text.replace(value, "[REDACTED]")
+    return text
 
 
 def main():
+    try:
+        from dev.agent.scoreboard.agent import ScoreboardAgent
+    except (ImportError, ValueError):
+        from agent import ScoreboardAgent
+
     parser = argparse.ArgumentParser(
         description="NHL Scoreboard Agent — Automated game recaps, player standouts, and slate analytics."
     )
@@ -81,7 +97,8 @@ def main():
 
         if args.print_recap:
             print("\n" + "=" * 70)
-            print(agent.narrator.generate_single_game_markdown(game))
+            recap = agent.narrator.generate_single_game_markdown(game)
+            print(_redact_sensitive_values(recap, agent.narrator))
             print("=" * 70)
         return
 
@@ -137,7 +154,8 @@ def main():
 
     if args.print_recap:
         print("\n" + "=" * 70)
-        print(agent.narrator.generate_slate_markdown(slate))
+        recap = agent.narrator.generate_slate_markdown(slate)
+        print(_redact_sensitive_values(recap, agent.narrator))
         print("=" * 70)
 
 
