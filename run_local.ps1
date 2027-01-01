@@ -1,3 +1,4 @@
+
 <#
 Run the whole project locally: refresh data, rebuild the dashboard tables, predict today's slate,
 and serve the Rinklytics dashboard at http://localhost:8501 (Model Predictions page included).
@@ -52,11 +53,20 @@ if (-not $NoRefresh) {
         & $Py src\data\apinhle\data_proc_gameSummary.py
         & $Py src\data\apinhle\data_pull_box_odds.py
     } else {
-        Write-Host "Pulling latest data from your fork (git pull --ff-only) ..."
-        git pull --ff-only
-        if ($LASTEXITCODE -ne 0) { Write-Warning "git pull failed (local changes or diverged branch); using existing data" }
-        # The Actions bot commits data to main only; on a feature branch, `git pull` never sees it.
         $branch = (git rev-parse --abbrev-ref HEAD).Trim()
+        if ($branch -eq "main") {
+            Write-Host "Pulling latest data from your fork (git rebase origin/main) ..."
+            git pull --rebase --autostash origin main
+            if ($LASTEXITCODE -ne 0) {
+                git rebase --abort 2>$null
+                Write-Warning "git pull failed (local changes or diverged branch); using existing data"
+            }
+        } else {
+            Write-Host "Pulling latest data from your fork (git pull --ff-only) ..."
+            git pull --ff-only
+            if ($LASTEXITCODE -ne 0) { Write-Warning "git pull failed (local changes or diverged branch); using existing data" }
+        }
+        # The Actions bot commits data to main only; on a feature branch, `git pull` never sees it.
         if ($branch -ne "main") {
             Write-Host "On branch '$branch': merging the daily data from origin/main ..."
             git fetch origin main
