@@ -217,83 +217,6 @@ def get_latest_table_game_date() -> str:
     return sorted_dates[0]
 
 
-def run_generation_pipeline(target_date: str, store: HFScoreboardStore, is_local: bool) -> bool:
-    """Executes full slate analysis, LLM journalistic synthesis, and stores recaps."""
-    with st.spinner(f"Analyzing NHL slate and synthesizing narratives for {target_date}..."):
-        agent = ScoreboardAgent()
-        if is_local:
-            is_healthy, lm_model, alarm_err = agent.narrator.check_lm_studio_health()
-            if not is_healthy and agent.narrator.model_mode in ("lm-studio", "auto"):
-                st.warning(
-                    f"⚠️ **LM Studio Offline**: Cannot reach local server at `{agent.narrator.lm_studio_url}` ({alarm_err}). "
-                    "Recaps will be generated using the deterministic Algorithmic Guardrail Engine."
-                )
-        else:
-            import os
-            is_space_up, space_name, space_note = agent.narrator.check_hf_space_health()
-            if agent.narrator._can_use_zerogpu():
-                active_space_model = discover_model_name(getattr(agent.narrator, "zerogpu_model_id", "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8"))
-                st.info(f"⚡ **Hugging Face Space Runtime ({space_name})**: Connected to ZeroGPU. Synthesizing verified recaps via in-process `{active_space_model}`.")
-            else:
-                custom_endpoint = (
-                    agent.narrator.hf_llm_endpoint
-                    or os.environ.get("HF_LLM_URL")
-                    or os.environ.get("OPENAI_BASE_URL")
-                    or os.environ.get("LLM_BASE_URL")
-                )
-                if custom_endpoint:
-                    st.info(f"🌐 **Remote LLM Endpoint Connected**: Synthesizing recaps via `{custom_endpoint}`.")
-                else:
-                    st.info(
-                        f"ℹ️ **Production Runtime ({space_name})**: Connected. "
-                        "Reading pre-generated LLM recaps from dataset; on-demand runs use the deterministic Algorithmic Guardrail Engine (set `HF_LLM_URL` in Space Secrets for remote LLM inference)."
-                    )
-
-        try:
-            analyzed_slate = agent.analyze_slate(target_date)
-            analyzed_games = analyzed_slate.games
-        except Exception as e:
-            st.error(f"Error fetching data for {target_date}: {e}")
-            return False
-
-        if not analyzed_games:
-            st.warning(
-                f"ℹ️ No completed NHL games were found for **{target_date}**. "
-                "This date may have been an off-day, holiday break, or off-season."
-            )
-            return False
-
-        # Record to the local dataset store cache (uploads to Hugging Face were removed)
-        store._load_tables(refresh_remote=True)
-        slate_model = getattr(analyzed_slate, "generator_model", "algorithmic-guardrails-v1")
-        game_model = (
-            getattr(analyzed_games[0], "generator_model", "algorithmic-guardrails-v1")
-            if analyzed_games
-            else "algorithmic-guardrails-v1"
-        )
-        store.record_slate(analyzed_slate, generator_model=slate_model)
-        store.record_games(analyzed_games, generator_model=game_model)
-
-        # Free temporary GPU and CPU memory
-        try:
-            import gc
-            import torch
-            gc.collect()
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-        except Exception:
-            pass
-
-        if not is_local and getattr(agent.narrator, "last_zerogpu_error", None):
-            st.warning(f"⚠️ Note on ZeroGPU execution: {agent.narrator.last_zerogpu_error}")
-
-        st.success(f"Successfully generated recaps for {target_date}!")
-        return True
-
-
-
-
-
 def render_editorial_guide_expander():
     """Renders the educational guide, partial skillsets, and statistical aggregation rules."""
     with st.expander("📖 AI Editorial Guide, Skillsets & Statistical Aggregation Rules", expanded=False):
@@ -567,14 +490,6 @@ def render_game_recaps_view():
 
     # Check if background ZeroGPU auto-synthesis worker is currently active
     lock_file = store.local_dir / ".synthesis.lock"
-    synthesis_active = False
-    if lock_file.exists():
-        try:
-            import time as _time
-            _lock = json.loads(lock_file.read_text(encoding="utf-8"))
-            synthesis_active = _time.time() - float(_lock.get("started_at", 0)) < 600
-        except Exception:
-            synthesis_active = False
     if not is_local and lock_file.exists():
         try:
             import time as _time
@@ -586,22 +501,6 @@ def render_game_recaps_view():
                 )
         except Exception:
             pass
-
-
-    trigger_generate = False
-
-    # Check for direct URL trigger parameter (?trigger=true or ?run=true)
-    try:
-        if "trigger" in st.query_params or "run" in st.query_params:
-            # Only honor URL-triggered generation in local mode, when recaps are
-            # missing and no synthesis job is already running (CWE-770).
-            trigger_generate = is_local and not has_narratives and not synthesis_active
-            for k in ("trigger", "run"):
-                if k in st.query_params:
-                    del st.query_params[k]
-    except Exception:
-        pass
-
     # -------------------------------------------------------------------------
     # 2. Season Selector + Date Selector
     # -------------------------------------------------------------------------
@@ -632,13 +531,6 @@ def render_game_recaps_view():
         )
         if selected_date_str != st.session_state.recap_target_date:
             st.session_state.recap_target_date = selected_date_str
-            st.rerun()
-
-    # Trigger generation pipeline if requested via query parameter
-    if trigger_generate:
-        success = run_generation_pipeline(target_date, store, is_local)
-        if success:
-            store._load_tables()
             st.rerun()
 
     # -------------------------------------------------------------------------

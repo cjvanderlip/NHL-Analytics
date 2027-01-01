@@ -3,6 +3,8 @@
 > Comprehensive technical specification of the autonomous sports journalism and analytical recap pipeline within the **Rinklytics** Scoreboard Agent framework.
 >
 > **Note (December 2026):** uploading to Hugging Face was removed. `sync_to_huggingface`, the nightly `scoreboard_agent.yml` workflow and the Space restart no longer exist; recaps stay in the local store cache. Sections below that describe the sync are historical.
+>
+> The dashboard does not start recap generation from URL parameters. To generate a recap locally, run `python dev/agent/scoreboard/cli.py --date YYYY-MM-DD --record-hf`. Newly generated ZeroGPU recaps use the generic `hf-space/ZeroGPU` stamp; older records may still contain their original model identifiers.
 
 ---
 
@@ -511,7 +513,7 @@ graph LR
 | `goalie_performance_json`| `string` | Winning/losing goalie stats and assessments |
 | `season_standings_json` | `string` | Standings, point %, Pythagorean expectation |
 | `validation_report_json` | `string` | Reconciliation audit results |
-| `generator_model` | `string` | Model identifier (e.g., `hf-space/nvidia/Nemotron-Mini-4B-Instruct`) |
+| `generator_model` | `string` | Generator identifier (e.g., `hf-space/ZeroGPU` for newly generated Space recaps; the configured model name is not recorded) |
 | `generated_at` | `string` | UTC timestamp of generation |
 
 #### `slate_recaps.parquet`
@@ -549,7 +551,7 @@ flowchart TD
 1. **LLM Overwrites Algorithmic**: When an existing game or slate recap was generated using `algorithmic-guardrails-v1` (Tier 1) or is blank (Tier 0), any newly generated narrative from an LLM (`lm-studio/*`, `hf-space/*`, `remote-endpoint/*`, `meta-llama/*`) **unconditionally overwrites** the algorithmic record. This ensures that the latest available stored recap in the Lakehouse is always LLM-generated.
 2. **Protection Against Downgrades**: If a date already contains verified LLM-generated recaps (Tier 2), an automated job, offline fallback, or manual run with the algorithmic engine **will NOT overwrite or downgrade** the existing LLM recap (unless `force=True` is explicitly passed).
 3. **Deduplication Order**: During merge operations (e.g. combining remote parquet with local cache), `_clean_game_recaps_df` and `_clean_slate_recaps_df` sort records by `[_model_prio, generated_at]` ascending before dropping duplicates with `keep='last'`. Higher-tier LLM models always win over algorithmic models, even if the algorithmic row has a newer timestamp.
-4. **Interactive Dashboard Feedback**: In [`app/views/game_recaps.py`](file:///Users/jjlee/Documents/GitHub/NHL-Analytics/app/views/game_recaps.py), dates with existing algorithmic summaries display a prominent **`✨ Upgrade to LLM Insights`** primary button, prompting one-click neural synthesis. Once upgraded, the button switches to **`Force Re-Analyze Slate`**.
+4. **Dashboard Feedback**: The recap view displays available recaps and reports when narratives are unavailable; it does not initiate synthesis.
 
 ---
 
@@ -586,7 +588,7 @@ def format_engine_badge(model_name: str) -> str:
 
 | Raw `generator_model` Stamp | Rendered Frontend Badge | Compute Environment |
 | :--- | :--- | :--- |
-| `hf-space/nvidia/Nemotron-Mini-4B-Instruct` | `Hugging Face Space - Rinklytics (nvidia/Nemotron-Mini-4B-Instruct)` | Hugging Face ZeroGPU |
+| `hf-space/ZeroGPU` | `Hugging Face Space - Rinklytics (ZeroGPU)` | Hugging Face ZeroGPU |
 | `lm-studio/nvidia/nemotron-3-nano-4b` | `LM Studio (nvidia/nemotron-3-nano-4b)` | Local Host HTTP |
 | `remote-endpoint/gpt-4o-mini` | `Remote Endpoint (gpt-4o-mini)` | Custom Base URL |
 | `algorithmic-guardrails-v1` | `Algorithmic Guardrails (v1)` | In-Memory Deterministic |
