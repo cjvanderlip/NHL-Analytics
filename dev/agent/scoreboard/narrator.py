@@ -59,6 +59,7 @@ DEFAULT_LLM_MODEL = "meta-llama/Llama-3.2-3B-Instruct"
 DEFAULT_LM_STUDIO_URL = os.environ.get("ZAMBONI_LLM_URL") or "http://127.0.0.1:1234/v1"  # any OpenAI-compatible server (LM Studio, Ollama: http://127.0.0.1:11434/v1)
 DEFAULT_HF_SPACE_URL = "https://jjerlee-rinklytics.hf.space"
 DEFAULT_ZEROGPU_MODEL = "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8"
+ZEROGPU_MODEL_STAMP = "hf-space/ZeroGPU"
 
 
 def resolve_zerogpu_model(model_override: Optional[str] = None) -> str:
@@ -642,7 +643,7 @@ class NarratorEngine:
             return False
 
         target_model = resolve_zerogpu_model(self.zerogpu_model_id)
-        model_stamp = f"hf-space/{target_model}"
+        model_stamp = ZEROGPU_MODEL_STAMP
         local_dir = _pre_download_zerogpu_model(target_model)
         system_prompt = self.build_game_llm_system_prompt()
 
@@ -983,14 +984,14 @@ class NarratorEngine:
                     ok, violations = verify_game_narrative_facts(narrative, game, headline=llm_headline)
                     if ok:
                         game.headline = llm_headline
-                        return narrative.strip(), f"hf-space/{target_model}"
+                        return narrative.strip(), ZEROGPU_MODEL_STAMP
                     raw_retry = self._generate_game_narrative_with_zerogpu(
                         game, target_model, temperature=0.15, retry_violations=violations
                     )
                     retry_h, retry_n = extract_headline_and_narrative(raw_retry, default_h, game.period_type)
                     if self._verify_game_narrative_facts(retry_n, game, headline=retry_h):
                         game.headline = retry_h
-                        return retry_n.strip(), f"hf-space/{target_model}"
+                        return retry_n.strip(), ZEROGPU_MODEL_STAMP
                 except Exception as e:
                     self.last_zerogpu_error = f"{type(e).__name__}: {e}"
                     logger.warning("Space ZeroGPU narrative generation failed: %s", e)
@@ -1078,14 +1079,14 @@ class NarratorEngine:
                     ok, violations = verify_slate_narrative_facts(narrative, slate, headline=llm_headline)
                     if ok:
                         slate.executive_headline = default_h if str(slate.total_games) not in llm_headline else llm_headline
-                        return narrative.strip(), f"hf-space/{target_model}"
+                        return narrative.strip(), ZEROGPU_MODEL_STAMP
                     raw_retry = self._generate_slate_narrative_with_zerogpu(
                         slate, target_model, temperature=0.15, retry_violations=violations
                     )
                     retry_h, retry_n = extract_headline_and_narrative(raw_retry, default_h)
                     if self._verify_slate_narrative_facts(retry_n, slate, headline=retry_h):
                         slate.executive_headline = default_h if str(slate.total_games) not in retry_h else retry_h
-                        return retry_n.strip(), f"hf-space/{target_model}"
+                        return retry_n.strip(), ZEROGPU_MODEL_STAMP
                 except Exception as e:
                     self.last_zerogpu_error = f"{type(e).__name__}: {e}"
                     logger.warning("Space ZeroGPU slate generation failed: %s", e)
