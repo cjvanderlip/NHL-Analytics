@@ -15,7 +15,7 @@
 From the repo root:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 python packages/nhl_model/nhl_model/scripts/predict_tomorrow.py --date 2026-11-29
 ```
 
@@ -26,7 +26,7 @@ python packages/nhl_model/nhl_model/scripts/predict_tomorrow.py --date 2026-11-2
   - Goalies: `goalie_name_*` and `goalie_source_*`.
 - **Log:** every run also appends to `outputs/prediction_log.csv`. Use `--log ""` to skip it.
 - **No odds:** `--no-market` skips the live odds fetch.
-- **Scheduled runs:** `scheduled_predictions.py` and `run_local.ps1` run the same thing for today.
+- **Scheduled runs:** `scripts/scheduled_predictions.py` and `run_local.ps1` run the same thing for today.
 
 ### Is it any good? Closing-line value
 
@@ -47,7 +47,7 @@ For each logged game, the report compares three prices:
 
 ### Top picks (page)
 
-The page screens every priced side on the slate: home and away moneyline, over and under. Fixed rules in [src/picks.py](packages/nhl_model/nhl_model/src/picks.py) decide what qualifies.
+The page screens every priced side on the slate: home and away moneyline, over and under. Fixed rules in [src/picks.py](../packages/nhl_model/nhl_model/src/picks.py) decide what qualifies.
 
 | Rule | Why |
 |---|---|
@@ -62,7 +62,7 @@ The page screens every priced side on the slate: home and away moneyline, over a
   - 0 bets in 2025–26 and 2026–27.
   - Without the news filter: 14 moneyline bets in 2025–26, ROI +40% ± 62%. That is noise.
 - **When no side qualifies,** the page shows the five sides closest to qualifying, and why each one failed.
-- **🚜 Explain with Zamboni** sends the screen's facts to the local LLM ([dev/zamboni/picks_explainer.py](dev/zamboni/picks_explainer.py)). The server comes from `ZAMBONI_LLM_URL`, with Ollama as the default.
+- **🚜 Explain with Zamboni** sends the screen's facts to the local LLM ([dev/zamboni/picks_explainer.py](../dev/zamboni/picks_explainer.py)). The server comes from `ZAMBONI_LLM_URL`, with Ollama as the default.
   - The LLM never picks or re-ranks.
   - A reply is dropped, after one retry, if:
     - it cites a number that isn't in the facts;
@@ -76,17 +76,17 @@ The page screens every priced side on the slate: home and away moneyline, over a
 
 | Place | What it shows | Source |
 |---|---|---|
-| **Game Recaps** | "Pre-game model vs result" panel. Cards: favourites won, blend vs market log loss, the model's side when it disagreed with the market, over/under lean, biggest upset. Also a game-by-game table and a code-written summary, and one line on each game card | [src/scorecard.py](packages/nhl_model/nhl_model/src/scorecard.py) |
-| **Model Predictions → Cards** | One card per game: projected score (totals + goal-differential models), blend win bar, FAIR price (from the blend) vs the DraftKings price with EV, total with the model's P(over), goalies with status, data timestamps, ◆ PICK only when the top-picks screen passes, ⚠ CHECK NEWS for 8+ pt gaps, and a Details panel (probabilities, pick-screen reasons, goalie sources, injuries). Only DraftKings prices for now; [`book_prices()`](app/exe/game_cards.py) is where other books plug in | [app/exe/game_cards.py](app/exe/game_cards.py) |
+| **Game Recaps** | "Pre-game model vs result" panel. Cards: favourites won, blend vs market log loss, the model's side when it disagreed with the market, over/under lean, biggest upset. Also a game-by-game table and a code-written summary, and one line on each game card | [src/scorecard.py](../packages/nhl_model/nhl_model/src/scorecard.py) |
+| **Model Predictions → Cards** | One card per game: projected score (totals + goal-differential models), blend win bar, FAIR price (from the blend) vs the DraftKings price with EV, total with the model's P(over), goalies with status, data timestamps, ◆ PICK only when the top-picks screen passes, ⚠ CHECK NEWS for 8+ pt gaps, and a Details panel (probabilities, pick-screen reasons, goalie sources, injuries). Only DraftKings prices for now; [`book_prices()`](../app/exe/game_cards.py) is where other books plug in | [app/exe/game_cards.py](../app/exe/game_cards.py) |
 | **Model Predictions** | `Result` and `Total result` columns as games finish (✓ means the favourite won or the over/under lean was right), plus a running "favourite won x of y" | NHL schedule feed, refreshed every 5 minutes |
-| **Agent Zamboni chat** | Answers questions like "who does the model like tonight", "any picks", "how did the model do last night" and "TOR win probability" from the predictions file, the pick screen and the scorecard | [dev/zamboni/model_skill.py](dev/zamboni/model_skill.py) |
+| **Agent Zamboni chat** | Answers questions like "who does the model like tonight", "any picks", "how did the model do last night" and "TOR win probability" from the predictions file, the pick screen and the scorecard | [dev/zamboni/model_skill.py](../dev/zamboni/model_skill.py) |
 
 - **Pre-game source, best first:**
   1. The last live run before puck drop, from `outputs/prediction_log.csv`.
   2. `backtest_predictions.csv`, written by `backtest.py`. These are walk-forward predictions for 2023-24 onward: trained only on earlier seasons and using actual starters, so they are not live predictions. Recaps label which source a slate used.
 - **Missing files:** if both are missing (for example, a deploy without these files), the model sections are hidden.
 - **The LLM never writes the facts.**
-  - **Game Recaps:** the summary is written by code. "Zamboni's take" only rewrites it in a broadcast voice ([`rewrite_results`](dev/zamboni/picks_explainer.py)).
+  - **Game Recaps:** the summary is written by code. "Zamboni's take" only rewrites it in a broadcast voice ([`rewrite_results`](../dev/zamboni/picks_explainer.py)).
   - **Why only a rewrite:** in testing, the 7B model failed 0 of 7 tries at summarizing the raw numbers. It swapped favourite and underdog counts, did its own arithmetic and graded the model on one night. Rewriting the correct summary passed 6 of 6.
   - **Checks on every reply:**
     - every number has to come from the facts for the game the sentence names;
@@ -108,7 +108,7 @@ The page screens every priced side on the slate: home and away moneyline, over a
 - **Shots, goalies and xG:** `latest/box/*_box_player.csv` and `*_box_team.csv`.
 - **Market:** DraftKings, fetched when the prediction runs.
   - First the NHL partner feed (`api-web.nhle.com/v1/partner-game/US/now`).
-  - Then ESPN's scoreboard for any game the NHL feed lacks ([src/espn_odds.py](packages/nhl_model/nhl_model/src/espn_odds.py)).
+  - Then ESPN's scoreboard for any game the NHL feed lacks ([src/espn_odds.py](../packages/nhl_model/nhl_model/src/espn_odds.py)).
   - Then [The Odds API](https://the-odds-api.com) for any game still missing, only when `THE_ODDS_API_KEY` is set, because each call costs credits. The NHL feed only switches to the next slate around 7 pm ET the evening before, and often lists only part of it. Before December 2026, a morning run or an afternoon game therefore had no line, and the page said "No DraftKings prices on this slate".
   - The source is stored per game in `odds_source` and shown in the page's summary line.
 - **Injuries (page only):** the ESPN injuries endpoint. This is not a model feature; see [rejected features](#tested-and-not-adopted).
@@ -119,14 +119,14 @@ The NHL API does not publish starters before a game. Starters come from one of t
 
 | `--starters` | Source | `goalie_source_*` |
 |---|---|---|
-| `auto` (default) | [Daily Faceoff](https://www.dailyfaceoff.com/starting-goalies), using the JSON embedded in its page, plus the ESPN scoreboard `probables`. Mapped to NHL player IDs ([src/starters.py](packages/nhl_model/nhl_model/src/starters.py)). The higher status wins and ties go to Daily Faceoff. When the sites name different goalies, the page shows ⚡ | `Confirmed`, `Likely`, `Expected` or `Unconfirmed` |
+| `auto` (default) | [Daily Faceoff](https://www.dailyfaceoff.com/starting-goalies), using the JSON embedded in its page, plus the ESPN scoreboard `probables`. Mapped to NHL player IDs ([src/starters.py](../packages/nhl_model/nhl_model/src/starters.py)). The higher status wins and ties go to Daily Faceoff. When the sites name different goalies, the page shows ⚡ | `Confirmed`, `Likely`, `Expected` or `Unconfirmed` |
 | a CSV path (`game_pk,home_goalie_id,away_goalie_id`) | You. Overrides ESPN | `manual` |
 | `none`, or ESPN missing a game | Most frequent starter in the team's last 10 games; the backup on the second night of a back-to-back | `projected` |
 
 - **Why it matters:** the projection was right only 66% of the time (2024–26).
 - **The backtest uses actual starters,** so live predictions only match backtest quality when starters are known.
 - **Run late:** lineups are usually confirmed 1–3 hours before puck drop, and the line is closer to closing then.
-- **Goalie watch:** [scripts/goalie_watch.py](packages/nhl_model/nhl_model/scripts/goalie_watch.py) checks both sources every 30 minutes until the last game starts.
+- **Goalie watch:** [scripts/goalie_watch.py](../packages/nhl_model/nhl_model/scripts/goalie_watch.py) checks both sources every 30 minutes until the last game starts.
   - It only checks games that haven't started.
   - When a starter or status changes, it re-runs the slate, which also refreshes the line and the CLV log.
   - Games already under way keep their last pre-game row (`freeze_started`).
@@ -219,7 +219,7 @@ The totals model is worse than the line. Treat it as context.
 
 ### Tested and not adopted
 
-[scripts/feature_experiments.py](packages/nhl_model/nhl_model/scripts/feature_experiments.py) reruns these tests. Changes are in 2018–26 walk-forward log loss; positive is better.
+[scripts/feature_experiments.py](../packages/nhl_model/nhl_model/scripts/feature_experiments.py) reruns these tests. Changes are in 2018–26 walk-forward log loss; positive is better.
 
 | Candidate | Change | Verdict |
 |---|---|---|
@@ -233,7 +233,7 @@ Tuning the same inputs cannot produce an edge. The remaining room is information
 
 ## Player props
 
-Every run of `predict_tomorrow.py` also writes `outputs/props_<date>.csv` (skip it with `--no-props`). The **Player props** tab on the predictions page reads that file. Goalie-watch re-runs refresh it, and games already under way keep their earlier rows. The code is in [src/props.py](packages/nhl_model/nhl_model/src/props.py).
+Every run of `predict_tomorrow.py` also writes `outputs/props_<date>.csv` (skip it with `--no-props`). The **Player props** tab on the predictions page reads that file. Goalie-watch re-runs refresh it, and games already under way keep their earlier rows. The code is in [src/props.py](../packages/nhl_model/nhl_model/src/props.py).
 
 | Stat | Who | Lines with P(over) |
 |---|---|---|
@@ -277,7 +277,7 @@ Every run of `predict_tomorrow.py` also writes `outputs/props_<date>.csv` (skip 
 
 Every run also writes `outputs/prop_prices_<date>.csv` and appends the same rows to `outputs/prop_odds_log.csv`, stamped with `fetched_utc`. Goalie-watch re-runs every 30 minutes therefore build a price history up to puck drop. The **DraftKings lines** view of the Player props tab reads the file.
 
-- **Source:** DraftKings prop prices from ESPN's public odds API, with no key ([src/espn_odds.py](packages/nhl_model/nhl_model/src/espn_odds.py)). Players are matched to projections by game, team and name. A name shared by two players on one team is dropped.
+- **Source:** DraftKings prop prices from ESPN's public odds API, with no key ([src/espn_odds.py](../packages/nhl_model/nhl_model/src/espn_odds.py)). Players are matched to projections by game, team and name. A name shared by two players on one team is dropped.
 - **Markets:**
   - Over/under: shots on goal, points, assists and saves (saves for only a few goalies).
   - One-sided "N+" milestones: shots, points, assists, goals and saves.
@@ -293,7 +293,7 @@ Every run also writes `outputs/prop_prices_<date>.csv` and appends the same rows
 - **Odds CSV, fixed November 2026.**
   - **Lost data:** the CSV dropped the feed's `qualifier`, so the over/under line and the puck-line side were lost.
   - **Wrong 3-way prices:** about 45% of `MONEY_LINE_3_WAY` rows held the draw price instead of the team price.
-  - **New columns:** `home_odds_qualifier`, `away_odds_qualifier` and `line` (the total, or the home puck-line handicap). The draw is its own market, `MONEY_LINE_3_WAY_DRAW`. The shared parser is [odds_parse.py](src/data/apinhle/odds_parse.py).
+  - **New columns:** `home_odds_qualifier`, `away_odds_qualifier` and `line` (the total, or the home puck-line handicap). The draw is its own market, `MONEY_LINE_3_WAY_DRAW`. The shared parser is [odds_parse.py](../src/data/apinhle/odds_parse.py).
   - **Repair:** `src/data/apinhle/repair_odds.py` rebuilt the 2025 and 2026 US and CA files from the raw JSON. Every row matched a raw snapshot.
   - **2024 file:** `2024_odds.csv` has no raw JSON, so it still has no lines.
 - **Odds snapshots.**
@@ -301,7 +301,7 @@ Every run also writes `outputs/prop_prices_<date>.csv` and appends the same rows
   - The puller keeps the latest pre-game snapshot per game.
   - The workflow pulls at 16:00, 20:00, 22:30, 23:30, 00:30, 01:30 and 02:30 UTC, so the stored line is close to the true close.
   - Raw JSON snapshots carry `lastUpdatedUTC` and `bettingPartner`.
-- **Extra odds sources (December 2026).** The NHL feed only switches to the next slate around 7 pm ET the evening before and often lists only part of it, so many games never got a stored pre-game line. The puller now also takes lines from two other sources, through [odds_sources.py](src/data/apinhle/odds_sources.py):
+- **Extra odds sources (December 2026).** The NHL feed only switches to the next slate around 7 pm ET the evening before and often lists only part of it, so many games never got a stored pre-game line. The puller now also takes lines from two other sources, through [odds_sources.py](../src/data/apinhle/odds_sources.py):
   - **ESPN:** DraftKings moneyline, total and puck line, written to the US file. No key is needed. It covers today's and tomorrow's games (Eastern).
   - **The Odds API:** DraftKings to US and FanDuel to CA (the CA feed is FanDuel). It runs only when the `THE_ODDS_API_KEY` repository secret is set.
     - Each call costs markets × regions credits. The default `h2h,totals` costs 2, about 430 credits a month at this schedule, inside the 500-credit free tier.
@@ -309,7 +309,7 @@ Every run also writes `outputs/prop_prices_<date>.csv` and appends the same rows
   - **Merging:** rows use the same schema and partner names, so the dedupe keeps the newest pre-game price per game, market and partner, whichever source it came from. `market.wide` also orders rows by `lastUpdatedUTC`, so the newest price wins.
   - **The `source` column:** a new column records where each row came from (`nhl`, `espn` or `the-odds-api`). Older rows are `nhl`.
   - **No raw JSON:** only the NHL feed keeps raw JSON. `repair_odds.py` keeps the other rows as they are.
-- **OddsPapi (December 2026).** [oddspapi.py](src/data/apinhle/oddspapi.py) uses the free OddsPapi plan, with `ODDSPAPI_KEY` from the environment or the repo-root `.env`.
+- **OddsPapi (December 2026).** [oddspapi.py](../src/data/apinhle/oddspapi.py) uses the free OddsPapi plan, with `ODDSPAPI_KEY` from the environment or the repo-root `.env`.
   - **Free plan:** 250 requests a month. One `/odds-by-tournaments` request returns every upcoming NHL game for one bookmaker. `/historical-odds`, which holds every price change, is free.
   - **History reaches back to about January 2026.** Pinnacle and FanDuel game lines are there from then. DraftKings game lines and player props are complete from the 2026 playoffs on.
   - **What is stored:**

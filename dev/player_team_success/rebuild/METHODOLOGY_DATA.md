@@ -377,7 +377,7 @@ def compute_age_experience_composition(df_player_season: pd.DataFrame, tau_youth
 ```
 
 #### Layer 2: Hit Sequence Telemetry & `MomentumSSM` Hyperparameter Integration (`Style-Hit` Pipeline)
-To quantify playing style balance without rewarding defensive-zone chasing hits, the pipeline ingests [`dev/decision_science/hit_eda/data/team_season_hit_kpi.csv`](../../decision_science/hit_eda/data/team_season_hit_kpi.csv), [`hit_zone_summary_kpi.csv`](../../decision_science/hit_eda/data/hit_zone_summary_kpi.csv), and the bootstrap posterior tensor [`dev/decision_science/impact_of_hits/data/B_samples.npy`](../../decision_science/impact_of_hits/data/B_samples.npy):
+To quantify playing style balance without rewarding defensive-zone chasing hits, the pipeline ingests [`dev/decision_science/hit_eda/data/team_season_hit_kpi.csv`](../../decision_science/impact_of_hits/deepdive/hit_eda/data/team_season_hit_kpi.csv), [`hit_zone_summary_kpi.csv`](../../decision_science/impact_of_hits/deepdive/hit_eda/data/hit_zone_summary_kpi.csv), and the bootstrap posterior tensor `dev/decision_science/impact_of_hits/data/B_samples.npy`:
 
 ```python
 def compute_playing_style_hit_layer(
@@ -591,7 +591,7 @@ $$
    - Skater games missed are categorized into **traumatic impact injuries** (fractures, deep lacerations, concussions caused by collision/puck impact) versus **endogenous soft-tissue injuries** (groin strains, back spasms, chronic wear). Only verified contact trauma is included in the exogenous injury instrument.
 5. **NHL Experience Tenure Buckets (`year_inNHL`, from [`dev/player/player_draft/`](../../player/player_draft/draftee_lifecycle/eda.py))**:
    - Computes dense-ranked NHL seasons per skater from `all_drafted_players_chronicle.csv` and `player_box.parquet`, partitioning roster TOI into $B_1$ (`0–3 yrs`), $B_2$ (`4–6 yrs`), $B_3$ (`7–9 yrs`), and $B_4$ (`10+ yrs`).
-6. **Hit Sequence Telemetry & `MomentumSSM` Hyperparameters (from [`dev/decision_science/hit_eda/`](../../decision_science/hit_eda/EXPLORATORY.md) & [`impact_of_hits/`](../../decision_science/impact_of_hits/REVIEW.md))**:
+6. **Hit Sequence Telemetry & `MomentumSSM` Hyperparameters (from [`dev/decision_science/hit_eda/`](../../decision_science/impact_of_hits/deepdive/hit_eda/EXPLORATORY.md) & [`impact_of_hits/`](../../decision_science/impact_of_hits/README.md))**:
    - Joins `team_season_hit_kpi.csv`, `hit_zone_summary_kpi.csv`, and `B_samples.npy`, carrying forward the continuous-time Kalman decay rate $\hat{a}_0 = 0.98597$ (event momentum half-life $\tau_{1/2} = 49.1\text{s}$), the 90-second Possession Shift Index rolling window ($W_{\text{PSI}} = 90\text{s}$), the 30-second post-hit scoring conversion window ($W_{\text{goal}} = 30\text{s}$), and the empirical bootstrap impulse vector ($\hat{B}_{\text{hit\_for\_O}} = +0.3765$, $\hat{B}_{\text{hit\_for\_N}} = +0.3346$, $\hat{B}_{\text{hit\_for\_D}} = +0.2950$, $\hat{B}_{\text{takeaway}} = +0.3387$, $\hat{B}_{\text{block\_for}} = +0.4104$).
 7. **Three-Regime Macro Equilibrium Classification & Retrospective Occupancy Aggregation (`Inaction`, `Rebuild`, `Peak`)**:
    - Maps each team-season's operational sub-state (`R0`–`R5`) and Kim (1994) smoothed regime probabilities into the measured three-state macro regime (`macro_regime` $\in \{\text{Inaction}, \text{Rebuild}, \text{Peak}\}$), and aggregates across the 25-year window per franchise to produce `panel_franchise_regime_occupancy.parquet`.
@@ -745,7 +745,7 @@ flowchart LR
 - **Stress-Test**: Validate the pre-2007 backcast model on the 2007–2010 overlap period, ensuring the out-of-sample $R^2 \ge 0.88$ against true shot-coordinate $\text{xG}$.
 
 ### 7.5 Audit 5: Hit Telemetry Scorekeeper Deflation & 30s Window Sensitivity
-- **Vulnerability**: As documented in [`dev/decision_science/impact_of_hits/REVIEW.md`](../../decision_science/impact_of_hits/REVIEW.md), raw NHL hit counts exhibit home-arena off-ice official recording bias, and post-hit conversion could vary across reaction window lengths.
+- **Vulnerability**: As documented in [`dev/decision_science/impact_of_hits/README.md`](../../decision_science/impact_of_hits/README.md), raw NHL hit counts exhibit home-arena off-ice official recording bias, and post-hit conversion could vary across reaction window lengths.
 - **Stress-Test**:
   1. Apply arena-level `is_home` fixed-effect deflation (matching `Z_pad[..., 0]` in [`momentum_ssm.py`](../../decision_science/impact_of_hits/src/model/momentum_ssm.py)) and compute road-only hit shares (`ozone_pct`, `puck_win_pct`).
   2. Re-evaluate post-hit shot and goal differentials across $W_{\text{goal}} \in \{\text{Step } +1, \, 15\text{s}, \, 30\text{s}, \, 45\text{s}\}$.

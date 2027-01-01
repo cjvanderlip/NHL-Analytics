@@ -74,7 +74,7 @@ The agent framework lives in `dev/agent/scoreboard/` and operates across five de
 | [**`agent.py`**](agent.py) | Primary `ScoreboardAgent` orchestrator tying ingestion, analysis, narrative generation, and report persistence. |
 | [**`cli.py`**](cli.py) | Command-line interface with rich flag options (`--latest`, `--date`, `--game-id`, `--print-recap`, `--llm-prompt`). |
 | [**`example_run.py`**](example_run.py) | Standalone demonstration script showing full slate analysis and single-game deep-dives on real NHL game data. |
-| [**`reports/`**](reports/) | Directory storing local markdown copies of generated slate reviews and game reports. |
+| **`reports/`** | Directory storing local markdown copies of generated slate reviews and game reports. |
 
 ---
 

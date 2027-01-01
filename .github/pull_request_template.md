@@ -1,29 +1,11 @@
-# Pull Request Template
-## Description
-Please provide a brief description of the changes introduced by this pull request.
+## What changed and why
 
-## Related Issues
-* Fixes `#[Issue Number]`: Brief description of the issue.
-* Addresses `#[Issue Number]`: Brief description of the issue.
-  
-## Type of Change
-Please check the type of change that applies to this pull request:
+## Related issues
 
-* [x] Bug Fix
-* [x] New Feature
-* [x] Enhancement
-* [x] Documentation Update
-* [x] Other (please specify)
+## How it was tested
 
 ## Checklist
-Before submitting this pull request, please ensure that you have completed the following tasks:
 
-* [x] I have read and followed the [contributing guidelines](https://github.com/justinjjlee/NHL-Analytics/blob/main/.github/CONTRIBUTING.md).
-* [ ] My code follows the coding style guide.
-* [ ] All new and existing tests pass.
-* [ ] I have updated the documentation if necessary.
-* [x] I have added comments to my code, particularly in hard-to-understand areas.
-* [x] I have checked my code for potential [security issues](https://github.com/justinjjlee/NHL-Analytics/blob/main/.github/SECURITY.md).
-
-## Additional Notes
-Please provide any additional information or context that may be helpful for reviewing this pull request.
+- [ ] Tests pass
+- [ ] Documentation is updated where needed
+- [ ] No secrets or hand-edited files in `latest/`

@@ -14,7 +14,6 @@ deploy/
 └── local/                     # Local testing container environment (Port 1901)
     ├── Dockerfile             # Multi-layer build running Streamlit on port 1901
     ├── .dockerignore          # Excludes large raw data and dev caches
-    ├── requirements.txt       # Pinned container runtime dependencies
     ├── docker-compose.yml     # Single-command container orchestration
     └── README.md              # Step-by-step local build and execution guide
 ```

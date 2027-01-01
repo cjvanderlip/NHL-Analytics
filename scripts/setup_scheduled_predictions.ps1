@@ -1,12 +1,12 @@
 # PowerShell script to create a scheduled task for daily NHL predictions
-# Run this with admin privileges: powershell -ExecutionPolicy Bypass -File setup_scheduled_predictions.ps1
+# Run this with admin privileges: powershell -ExecutionPolicy Bypass -File scripts\setup_scheduled_predictions.ps1
 
 $taskName = "NHL_Daily_Predictions"
 $taskDescription = "Run NHL game predictions every morning at 6 AM"
-$scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
-$pythonExe = Join-Path $scriptPath ".venv\Scripts\python.exe"
-$scriptToRun = Join-Path $scriptPath "scheduled_predictions.py"
-$workingDir = $scriptPath
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$pythonExe = Join-Path $repoRoot ".venv\Scripts\python.exe"
+$scriptToRun = Join-Path $PSScriptRoot "scheduled_predictions.py"
+$workingDir = $repoRoot
 
 # Check if Python executable exists
 if (-not (Test-Path $pythonExe)) {
@@ -32,7 +32,7 @@ $trigger = New-ScheduledTaskTrigger -Daily -At 6:00AM
 # Create action (run Python script)
 $action = New-ScheduledTaskAction `
     -Execute $pythonExe `
-    -Argument $scriptToRun `
+    -Argument "`"$scriptToRun`"" `
     -WorkingDirectory $workingDir
 
 # Create task settings (run even if user not logged in, run with highest privileges)
