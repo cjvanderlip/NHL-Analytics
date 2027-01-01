@@ -1,4 +1,5 @@
 import importlib.util
+import itertools
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,29 +25,41 @@ class SecurityRegressions(unittest.TestCase):
     def test_url_parameters_never_start_generation(self):
         date = "2026-10-13"
         season = "2026 - 2027"
-        for is_local in (True, False):
-            for parameter in ("trigger", "run"):
-                with self.subTest(is_local=is_local, parameter=parameter), tempfile.TemporaryDirectory() as tmp:
-                    st = MagicMock()
-                    st.session_state = SessionState(recap_target_date=date)
-                    st.query_params = {parameter: "true"}
-                    st.columns.return_value = (MagicMock(), MagicMock())
-                    st.selectbox.side_effect = [season, date]
-                    store = MagicMock()
-                    store.local_dir = Path(tmp)
-                    store.get_available_historical_dates.return_value = []
-                    store.is_slate_recorded.return_value = False
-                    with (
-                        patch.object(game_recaps, "st", st),
-                        patch.object(game_recaps, "render_editorial_guide_expander"),
-                        patch.object(game_recaps, "get_store", return_value=store),
-                        patch.object(game_recaps, "is_local_streamlit", return_value=is_local),
-                        patch.object(game_recaps, "get_available_game_dates_with_counts",
-                                     return_value=([date], {date: 1}, {season: [date]}, {date: season})),
-                        patch.object(game_recaps, "ScoreboardAgent") as agent,
-                    ):
+        for is_local, parameter, recorded in itertools.product((True, False), ("trigger", "run"), (True, False)):
+            with self.subTest(is_local=is_local, parameter=parameter, recorded=recorded), tempfile.TemporaryDirectory() as tmp:
+                st = MagicMock()
+                st.session_state = SessionState(recap_target_date=date)
+                st.query_params = {parameter: "true"}
+                st.columns.side_effect = lambda spec, **kwargs: [
+                    MagicMock() for _ in range(spec if isinstance(spec, int) else len(spec))
+                ]
+                st.selectbox.side_effect = itertools.cycle((season, date))
+                st.checkbox.return_value = False
+                store = MagicMock()
+                store.local_dir = Path(tmp)
+                store.get_available_historical_dates.return_value = []
+                store.is_slate_recorded.return_value = recorded
+                slate = {"slate_headline": "Saved slate"}
+                games = [{"narrative_recap": "Saved recap"}]
+                store.get_slate_record.return_value = slate
+                store.get_games_for_date.return_value = games
+                with (
+                    patch.object(game_recaps, "st", st),
+                    patch.object(game_recaps, "render_editorial_guide_expander"),
+                    patch.object(game_recaps, "render_model_scorecard", return_value={}),
+                    patch.object(game_recaps, "reconcile_slate_and_games_records", return_value=(slate, games)),
+                    patch.object(game_recaps, "get_store", return_value=store),
+                    patch.object(game_recaps, "is_local_streamlit", return_value=is_local),
+                    patch.object(game_recaps, "get_available_game_dates_with_counts",
+                                 return_value=([date], {date: 1}, {season: [date]}, {date: season})),
+                    patch.object(game_recaps, "ScoreboardAgent") as agent,
+                ):
+                    for _ in range(2):
                         game_recaps.render_game_recaps_view()
-                    agent.assert_not_called()
+                agent.assert_not_called()
+                store.record_slate.assert_not_called()
+                store.record_games.assert_not_called()
+                self.assertEqual(st.success.call_count if recorded else st.warning.call_count, 2)
 
     def test_zerogpu_game_and_slate_reports_do_not_record_model_identifier(self):
         secret_model = "private/model-name"
